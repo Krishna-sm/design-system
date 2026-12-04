@@ -16,7 +16,7 @@ A Storybook of Vasu's visual language, built on Base UI, that he studies and reu
 
 ## Ship
 
-- **Run** — `bun run storybook`, port 6006. The toolbar "Theme" menu switches `dark` and `light` (`data-theme` on `<html>`). A phone or tablet viewport sets `data-touch-device="true"` on `<html>`.
+- **Run** — `bun run storybook`, port 6006; `bun run storybook:native` for the Expo app in `apps/mobile`. The toolbar "Theme" menu switches `dark` and `light` (`data-theme` on `<html>`). A phone or tablet viewport sets `data-touch-device="true"` on `<html>`.
 - **Gate** — `bun run format:check`, `bun run lint`, `bun run typecheck`, `bun run test` and `bun run build-storybook` pass. If tokens change, run `bun run tokens:build` to regenerate web CSS and `tokens.native.ts`. A change to `Chart` also passes `node apps/storybook/checks/chart.check.mjs` against the running Storybook, a change to `RankedBars` passes `node apps/storybook/checks/ranked-bars.check.mjs`, a change to `Donut` passes `node apps/storybook/checks/donut.check.mjs`, and a change to a focus outline or to the layers in `packages/web/src/styles` passes `node apps/storybook/checks/focus-ring.check.mjs`. Look at a changed story in Dark and Light, and at iPhone 14 when it has a phone form.
 - **Ship** — none. Local only; land on `main`.
 
@@ -44,7 +44,8 @@ apps/storybook/ (@base-ds/storybook)
   src/stories/    one folder per Storybook section; consumes @base-ds/web/* (patterns/lead-detail/ composes ResourceDetail)
   checks/         Playwright behaviour and focus-ring checks run against the live Storybook
 apps/mobile/ (@base-ds/mobile)
-  App.tsx         Expo screen verifying shared surfaces, ink, and hues across dark/light color schemes
+  .rnstorybook/   on-device Storybook (@storybook/react-native) config and Dark/Light theme toggle
+  src/stories/    native stories; consumes @base-ds/native/*
 ```
 
 ## Conventions

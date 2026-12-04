@@ -4,5 +4,5 @@
     "lib": ["ES2022"],
     "types": []
   },
-  "include": ["index.ts", "App.tsx"]
+  "include": ["index.ts", "App.tsx", ".rnstorybook", "src"]
 }

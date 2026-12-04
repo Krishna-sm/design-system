@@ -11,7 +11,7 @@
     "tokens:build": "bun run --cwd packages/tokens build",
     "test": "bun run --filter '*' test",
     "storybook": "bun run --cwd apps/storybook storybook",
-    "storybook:native": "bun run --cwd apps/native-storybook start",
+    "storybook:native": "bun run --cwd apps/mobile start",
     "build-storybook": "bun run --cwd apps/storybook build-storybook",
     "typecheck": "bun run --filter '*' typecheck",
     "lint": "oxlint",
