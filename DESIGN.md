@@ -1,12 +1,12 @@
 # Design decisions
 
-The rules live in Storybook. `src/stories/Principles.mdx` holds the design
-principles. `src/stories/Copy.mdx` holds the rules for copy. This file
+The rules live in Storybook. `apps/storybook/src/stories/Principles.mdx` holds the design
+principles. `apps/storybook/src/stories/Copy.mdx` holds the rules for copy. This file
 records the decisions for each pattern.
 
 ## App shell
 
-`src/patterns/AppShell.tsx` is the window: one rail and one canvas on the
+`packages/web/src/patterns/AppShell.tsx` is the window: one rail and one canvas on the
 page background.
 
 - **Desktop.** `SidebarRail` is a 56px column of glyphs on the left. The
@@ -26,7 +26,7 @@ page background.
 
 ## Resource detail
 
-`src/patterns/ResourceDetail.tsx` shows one resource: a document, a task or a
+`packages/web/src/patterns/ResourceDetail.tsx` shows one resource: a document, a task or a
 record. The resource sits in the middle. Its properties sit in an aside on the
 right.
 
@@ -54,7 +54,7 @@ right.
 
 ## Lead detail
 
-`src/stories/patterns/lead-detail/` shows a sales lead. It composes the
+`apps/storybook/src/stories/patterns/lead-detail/` shows a sales lead. It composes the
 resource detail pattern: `Header`, `Body`, `Title`, `Block`, `Fold`, `Aside`,
 `Section` and `Changes` from `ResourceDetail`, and `PropertyGrid` for the
 properties. It draws no layout of its own.
@@ -116,7 +116,7 @@ properties. It draws no layout of its own.
 
 ## Chart
 
-`src/components/Chart.tsx` draws a time series, with the behaviour every chart
+`packages/web/src/components/Chart.tsx` draws a time series, with the behaviour every chart
 shares. A mark says what is drawn: `line()`, `area()` or `bar()`. A chart has
 marks of one kind. `stacked` belongs to the chart, not to a mark, and a line
 chart ignores it.
@@ -198,10 +198,10 @@ chart ignores it.
   fills a readout above the plot, and the legend moves below. No range
   selection. The readout runs left to right, so a stack keeps the legend's
   order there.
-- **Parts.** `src/lib/chart/parts.tsx` holds what other charts reuse: the
+- **Parts.** `packages/web/src/lib/chart/parts.tsx` holds what other charts reuse: the
   hues and their colours, the series key, the legend, the tooltip body and
   the change formatter.
-- **Vendor.** Only the files named `src/lib/chart/tanstack*` import TanStack
+- **Vendor.** Only the files named `packages/web/src/lib/chart/tanstack*` import TanStack
   Charts, pinned at an exact version while it is Alpha. `tanstack.tsx` draws
   marks, axes and the hover tooltip, and reports focus, clicks and the
   resolved scale. `tanstack-bars.ts` is a custom mark: the vendor's own bars
@@ -211,7 +211,7 @@ chart ignores it.
 
 ## Ranked bars
 
-`src/components/RankedBars.tsx` ranks categories by value, as horizontal
+`packages/web/src/components/RankedBars.tsx` ranks categories by value, as horizontal
 bars. It is its own component because it has no time axis: nothing zooms, no
 range is selected, and the header carries no hints. It takes the same `bar()`
 marks and the same `stacked` as `Chart`.
@@ -251,7 +251,7 @@ marks and the same `stacked` as `Chart`.
   Rows are 58px with a 22px bar, and the axis labels every other tick. No
   floating tooltip: a tap fills a readout above the plot, and the legend moves
   below.
-- **Vendor.** `src/lib/chart/tanstack-ranked.tsx` draws the bars with the
+- **Vendor.** `packages/web/src/lib/chart/tanstack-ranked.tsx` draws the bars with the
   vendor's own horizontal bar on a band scale, whose paddings are worked out
   from the row's pixels. Stacked segments are authored as intervals, so the
   2px between them is turned into a value at the plot's width. Focus is a
@@ -263,7 +263,7 @@ marks and the same `stacked` as `Chart`.
 
 ## Donut
 
-`src/components/Donut.tsx` shows parts of one whole: one measure, a handful
+`packages/web/src/components/Donut.tsx` shows parts of one whole: one measure, a handful
 of categories. It takes `data`, `category` and `value`, and no marks. Past six
 categories the caller folds the tail into "Other" first.
 
@@ -303,5 +303,5 @@ categories the caller folds the tail into "Other" first.
   a chart rebuilt on every hover. Its keyboard stops at the ends where this
   one wraps, and its pointer focus ends at the painted shape, so the surface
   between slices belongs to no slice. With the keyboard and the hit test
-  replaced it would draw five paths. `src/lib/chart/ring.ts` holds the maths
+  replaced it would draw five paths. `packages/web/src/lib/chart/ring.ts` holds the maths
   instead: the spans, the sector path and the hit test.
