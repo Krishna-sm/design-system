@@ -1,0 +1,159 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  CenterLine,
+  DepthLadder,
+  EmphasisLadder,
+  GlassSample,
+  HueRow,
+  QuietChrome,
+} from './docs-examples';
+
+<Meta title="Principles" />
+
+# Principles
+
+This system is for tools that people use all day. They read, write and decide in it for hours. So the interface stays calm, and the work stays in front.
+
+Nine rules decide how a screen looks and behaves. Each rule has a reason, the tokens and components that carry it, and a live example. The examples take the theme from the toolbar. Switch between Dark and Light to see both.
+
+## 1. Content is loud, chrome is quiet
+
+The document, the list and the record are what the user came for. Navigation, toolbars and properties sit at the edges in muted ink and ghost controls. A control gets louder only when the user points at it, focuses it or opens it.
+
+**Why.** Chrome that competes with content makes every screen feel busy. A quiet frame lets the one strong element on the screen be the content.
+
+**How.**
+- Chrome text is `text-ink-muted` or `text-ink-subtle`. Content text is `text-ink`.
+- Toolbar and rail actions are `ghost` buttons. Only the icon shows until hover.
+- The canvas is one `bg-panel` pane. The window around it is `bg-page`.
+
+<QuietChrome />
+
+## 2. Depth comes from layers, not from a chosen color
+
+A surface nearer the user is one shade lighter. The window is the darkest step, the canvas the next, and a `Layer` at depth n paints `bg-surface` with step n. You never choose a background color. You set the depth, and the surface follows.
+
+**Why.** Hand-picked grays drift apart across screens and break in the other theme. A depth ladder stays consistent and flips correctly between Dark and Light.
+
+**How.**
+- `bg-page` is the window. `bg-panel` is the canvas.
+- `Layer depth={n}` sets the depth for everything inside it. `bg-surface` and `bg-inset` follow the nearest depth.
+- `Card` takes the depth around it, and its hairline edge carries it. `Card variant="filled"` paints `bg-surface`; give it `depth` or `offset` to step it nearer.
+- `bg-hover` is a 3% wash of ink, so it works on any depth.
+
+<DepthLadder />
+
+## 3. Color is a system, not a choice
+
+Neutral roles carry the interface: `ink`, `edge`, `surface`, `accent`. A hue appears only when it means something. It can mean a status, a kind of item, a source, or one person across the whole product.
+
+**Why.** When color always means something, the user can read a screen before they read the words. Decorative color spends that signal.
+
+**How.**
+- Use role utilities only, never a palette step such as `--gray-280`.
+- Status has its own names: `success`, `failure`, `warning`. A document is `write`.
+- A person or a label gets a stable hue from its name with `hashHue()` in `packages/web/src/lib/hue.ts`. The same name gets the same color everywhere, with nothing stored.
+
+## 4. Every hue carries the same weight
+
+The twelve hues share one lightness and one chroma. Only the angle turns. A label puts the hue's ink on a 15% tint of the same hue. No hue shouts over another.
+
+**Why.** Even hues let a list of tags read as a set. A saturated red next to a pale teal would rank the tags by accident.
+
+**How.**
+- `<hue>` is the fill, `<hue>-bg` the tint, `<hue>-ink` the readable text on that tint.
+- The hue swaps between the two themes: a bright step on dark surfaces, a deeper step on light ones. You do not write that. The theme does it.
+- A solid fill is for a dot or a small mark. The `cta` is the only solid button.
+
+<HueRow />
+
+## 5. Things that float are glass
+
+Menus, popovers, selects, dialogs, sheets and toasts float above the page. They blur what is behind them, use a translucent fill and cast one soft shadow. A raised control, such as an outlined button, uses the same glass. Nothing else on the page is glass. A card or a region has a hairline edge and no shadow.
+
+**Why.** Glass tells the user "this is temporary and above your work". Flat hairlines tell them "this is part of the page". Mixing the two blurs that line.
+
+**How.**
+- A floating surface is `glass bg-menu-glass border border-edge-muted`.
+- Off touch, glass skips the blur and `bg-menu-glass` turns solid. The rim and the shadow stay.
+- Borders are 0.5px hairlines, 1px on iOS.
+- Stacking uses one scale: `z-modal-overlay` (100), `z-modal` (110), `z-action-menu` (150), `z-tool-tip` (200), `z-toast-region` (250). A raw `z-10` is only for a layer inside its own stacking context.
+
+<GlassSample />
+
+## 6. Emphasis is rationed
+
+A screen has one next step. That step is the `cta`. Other actions step down: `accent` for a positive secondary action, `outlined` for a normal one, `ghost` for chrome, `danger` for an action that removes something.
+
+**Why.** Two loud buttons make the user stop and compare. One loud button makes the choice for them.
+
+**How.**
+- One `cta` per screen. A temporary bar, such as the unsaved-changes bar, may add a second while it is up.
+- Destructive actions are `danger` and ask first with `confirmDialog()`.
+
+<EmphasisLadder />
+
+## 7. Things align on their centers
+
+Controls come in fixed heights: 24px for `sm` and 32px for `md`. In touch mode a button grows to at least 36px. Icons, badges and avatars center on the same line as the text beside them. Spacing steps by 4px.
+
+**Why.** Mixed sizes in one row look careless when their tops align and their centers do not. Fixed heights let any two controls sit side by side.
+
+**How.**
+- Use `size="sm"` or `size="md"`. Do not set a height by hand.
+- A component sizes its icons with `[&_svg]:size-*`, so an icon in a button always fits.
+- Use `items-center` on a row of mixed parts.
+
+<CenterLine />
+
+## 8. Motion confirms, it never performs
+
+Motion tells the user what changed and where it came from. A menu grows from its trigger. A dialog fades in and settles. A sheet slides up from the edge. Nothing bounces, and nothing takes longer than a quarter of a second.
+
+**Why.** Motion that performs makes the user wait. Motion that confirms makes the change easy to follow.
+
+**How.**
+- Popups use `menu-open-animation`, dialogs `dialog-content-open-animation`, scrims `dialog-overlay-open-animation`, the phone sheet `motion-sheet`.
+- They run 120 to 160ms on a fast-out curve and play once as the element mounts.
+- Reduced motion turns every transition off. See **Foundations / Motion** to replay each one.
+
+## 9. Touch is a full form, not a smaller desktop
+
+A phone gets its own form of each screen. Controls grow, dialogs become sheets that swipe away, rows get swipe actions, and nothing depends on hover.
+
+**Why.** A layout shrunk to fit a phone keeps desktop targets and hover menus that a thumb cannot use.
+
+**How.**
+- `<html data-touch-device="true">` turns on touch mode. Style it with the `touch:` and `not-touch:` variants, or read it with `useTouch()`.
+- Buttons grow to at least 36px.
+- `Dialog` and `ConfirmDialog` render as a `MobileDrawer` sheet. Bars clear the safe area.
+- The rail renders as `BottomNav`, a bar of tabs under the floating canvas.
+- Check a screen at **iPhone 14** in the toolbar when it has a phone form.
+
+## How a component is built
+
+| Layer | Owns | Where |
+|---|---|---|
+| Base UI | behavior: focus, keyboard, dismissal, positioning, accessibility | `@base-ui/react/*` |
+| Tokens | every color, shadow, layer, motion and the touch variant | `packages/web/src/styles/tokens.css` |
+| Component | the look, the variants and the sizes, in one file | `packages/web/src/components/*` |
+| Pattern | a composition of components for one kind of screen | `packages/web/src/patterns/*` |
+| Story | sample data and the composition, nothing else | `apps/storybook/src/stories/*` |
+
+- A component wraps Base UI when Base UI has the behavior. It does not rebuild focus traps or keyboard handling.
+- Button variants are `ghost`, `outlined`, `accent`, `danger`, `cta`. Sizes are `sm` and `md`, with `icon-sm` and `icon-md`.
+- A pattern is built from components, and a screen is built from patterns. If a part lacks something, add a prop or a slot to it. Do not redraw it.
+
+For example, the lead detail screen uses `ResourceDetail` for its top bar, its article column, its property aside, its fold below 1224px and its unsaved-changes bar. It adds only the lead's own sections.
+
+## Before you ship a screen
+
+- The content is the strongest thing on the screen.
+- Every background comes from a depth, not a chosen gray.
+- Every hue means something.
+- Only floating surfaces and raised controls are glass.
+- There is one `cta`.
+- Controls use `sm` or `md`, and rows align on their centers.
+- It reads in Dark and in Light.
+- It works at iPhone 14 when it has a phone form.
+- Every string follows **Copy**.
