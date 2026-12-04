@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "printWidth": 100,
+  "trailingComma": "es5",
+  "sortImports": {
+    "newlinesBetween": false,
+    "sortSideEffects": false,
+    "internalPattern": ["@/"],
+    "customGroups": [
+      {
+        "groupName": "workspace",
+        "modifiers": ["value"],
+        "elementNamePattern": ["@base-ds/**"]
+      }
+    ],
+    "groups": [
+      ["side_effect", "side_effect_style"],
+      "type",
+      "builtin",
+      "external",
+      "workspace",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      "style",
+      "unknown"
+    ]
+  },
+  "ignorePatterns": [
+    "bun.lock",
+    "storybook-static/**",
+    "packages/web/src/styles/palette.css",
+    "packages/web/src/styles/themes.css",
+    "packages/web/src/styles/tokens.css"
+  ]
+}
