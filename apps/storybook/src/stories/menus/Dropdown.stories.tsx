@@ -1,5 +1,13 @@
-import { CaretRight, Copy, DotsThree, Funnel, Link, PencilSimple, Trash } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import {
+  CaretRight,
+  Copy,
+  DotsThree,
+  Funnel,
+  Link,
+  PencilSimple,
+  Trash,
+} from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
 

@@ -1,5 +1,5 @@
-import { createMark, type ChartPoint, type SceneNode } from '@tanstack/charts';
 import type { PlotSeries } from './tanstack';
+import { createMark, type ChartPoint, type SceneNode } from '@tanstack/charts';
 
 /**
  * Vertical bars on a time scale, as a TanStack custom mark. The vendor's
@@ -45,7 +45,9 @@ export function timeBars({
       const { share, max } = stacked ? STACKED : GROUPED;
       const group = Math.min(band * share, max);
       const showing = series.filter((s) => !s.collapsed);
-      const width = stacked ? group : Math.max(0, (group - GAP * (showing.length - 1)) / showing.length);
+      const width = stacked
+        ? group
+        : Math.max(0, (group - GAP * (showing.length - 1)) / showing.length);
 
       const nodes: SceneNode[] = [];
       const points: ChartPoint<BarDatum, Date, number>[] = [];
@@ -76,7 +78,11 @@ export function timeBars({
           nodes.push({
             kind: 'rect',
             key: point.key,
-            x: stacked ? centre - width / 2 : s.collapsed ? centre : centre - group / 2 + showing.indexOf(s) * (width + GAP),
+            x: stacked
+              ? centre - width / 2
+              : s.collapsed
+                ? centre
+                : centre - group / 2 + showing.indexOf(s) * (width + GAP),
             y: end,
             width: s.collapsed && !stacked ? 0 : width,
             height: Math.max(0, y.map(floor) - end - surfaceBelow),
@@ -87,7 +93,17 @@ export function timeBars({
           });
         });
       });
-      return { nodes: [{ kind: 'group', key: 'bars', className: 'ts-chart__bar ts-chart__bar-y', children: nodes }], points };
+      return {
+        nodes: [
+          {
+            kind: 'group',
+            key: 'bars',
+            className: 'ts-chart__bar ts-chart__bar-y',
+            children: nodes,
+          },
+        ],
+        points,
+      };
     },
   }));
 }

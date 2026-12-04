@@ -19,7 +19,15 @@ export type TimelineEventProps = Omit<ComponentProps<'li'>, 'title'> & {
   meta?: ReactNode;
 };
 
-export function TimelineEvent({ title, time, description, meta, children, className, ...props }: TimelineEventProps) {
+export function TimelineEvent({
+  title,
+  time,
+  description,
+  meta,
+  children,
+  className,
+  ...props
+}: TimelineEventProps) {
   return (
     <li
       {...props}

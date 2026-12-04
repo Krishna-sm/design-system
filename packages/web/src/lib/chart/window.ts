@@ -14,7 +14,13 @@ export const isZoomed = (w: ChartWindow, extent: ChartWindow) => span(w) < span(
  * Zooms by `factor` (below 1 zooms in) while the value under the pointer
  * stays under the pointer. `at` is the pointer's place across the plot, 0 to 1.
  */
-export function zoomAt(w: ChartWindow, extent: ChartWindow, at: number, factor: number, minSpan: number): ChartWindow {
+export function zoomAt(
+  w: ChartWindow,
+  extent: ChartWindow,
+  at: number,
+  factor: number,
+  minSpan: number
+): ChartWindow {
   const next = clamp(span(w) * factor, Math.min(minSpan, span(extent)), span(extent));
   const anchor = w.start + at * span(w);
   const start = clamp(anchor - at * next, extent.start, extent.end - next);

@@ -1,3 +1,3 @@
-@import "@base-ds/web/styles/tokens.css";
+@import '@base-ds/web/styles/tokens.css';
 
 @source "../src/**/*.{ts,tsx,mdx}";

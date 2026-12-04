@@ -53,7 +53,13 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 export function SwipableRow({ children, trailing = [], leading, className }: SwipableRowProps) {
   const touch = useTouch();
   const root = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; y: number; start: number; axis?: 'x' | 'y'; moved: boolean } | null>(null);
+  const drag = useRef<{
+    x: number;
+    y: number;
+    start: number;
+    axis?: 'x' | 'y';
+    moved: boolean;
+  } | null>(null);
   const [offset, setOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [gone, setGone] = useState(false);
@@ -129,7 +135,10 @@ export function SwipableRow({ children, trailing = [], leading, className }: Swi
       <div className="relative min-h-0 overflow-hidden">
         {offset !== 0 && (
           <div
-            className={cn('absolute inset-y-0 flex', offset < 0 ? 'right-0 flex-row-reverse' : 'left-0')}
+            className={cn(
+              'absolute inset-y-0 flex',
+              offset < 0 ? 'right-0 flex-row-reverse' : 'left-0'
+            )}
             style={{ width: Math.abs(offset) }}
           >
             {behind.map((action, index) => {

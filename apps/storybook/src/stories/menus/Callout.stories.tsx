@@ -1,5 +1,5 @@
-import { Info } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Info } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Callout } from '@base-ds/web/components/Callout';
@@ -65,7 +65,9 @@ export const Danger: Story = {
           <TextField.Label>Kind</TextField.Label>
           <TextField.Input spellCheck={false} />
           <TextField.Description>Letters, numbers, dashes and underscores.</TextField.Description>
-          <TextField.ErrorMessage>Use letters, numbers, dashes and underscores.</TextField.ErrorMessage>
+          <TextField.ErrorMessage>
+            Use letters, numbers, dashes and underscores.
+          </TextField.ErrorMessage>
         </TextField>
       </div>
     );
@@ -82,7 +84,14 @@ export const Placements: Story = {
           Anchor
         </div>
         {(['top', 'right', 'bottom', 'left'] as const).map((placement) => (
-          <Callout key={placement} pinned open anchorRef={anchor} placement={placement} flip={false}>
+          <Callout
+            key={placement}
+            pinned
+            open
+            anchorRef={anchor}
+            placement={placement}
+            flip={false}
+          >
             <Callout.Content variant={placement === 'bottom' ? 'danger' : 'default'}>
               Placed {placement}
             </Callout.Content>
@@ -112,7 +121,9 @@ export const InADialog: Story = {
             <TextField validationState="invalid" defaultValue="code owner">
               <TextField.Label>Kind</TextField.Label>
               <TextField.Input spellCheck={false} />
-              <TextField.ErrorMessage>Use letters, numbers, dashes and underscores.</TextField.ErrorMessage>
+              <TextField.ErrorMessage>
+                Use letters, numbers, dashes and underscores.
+              </TextField.ErrorMessage>
             </TextField>
             <div className="flex justify-end gap-2">
               <Button variant="ghost" onClick={() => setOpen(false)}>

@@ -1,5 +1,5 @@
-import { Plus } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Plus } from '@phosphor-icons/react';
 import { Button } from '@base-ds/web/components/Button';
 import { Input } from '@base-ds/web/components/Input';
 import { Section } from './Swatch';
@@ -56,7 +56,10 @@ export const Radius: Story = {
     <div className="flex flex-wrap gap-4">
       {RADII.map((radius) => (
         <div key={radius.name} className="flex w-36 flex-col gap-1.5">
-          <div className="h-16 border border-edge bg-surface-2" style={{ borderRadius: `${radius.px}px` }} />
+          <div
+            className="h-16 border border-edge bg-surface-2"
+            style={{ borderRadius: `${radius.px}px` }}
+          />
           <span className="font-mono text-xs text-ink">{radius.name}</span>
           <span className="text-xs text-ink-subtle">{radius.use}</span>
         </div>

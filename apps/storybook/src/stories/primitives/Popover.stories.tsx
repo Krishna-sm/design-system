@@ -1,5 +1,5 @@
-import { Funnel } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Funnel } from '@phosphor-icons/react';
 import { Button } from '@base-ds/web/components/Button';
 import { Popover } from '@base-ds/web/components/Popover';
 

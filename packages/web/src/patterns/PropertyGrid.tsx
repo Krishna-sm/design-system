@@ -16,7 +16,13 @@ export type PropertyGridProps = ComponentProps<'div'> & {
  * and Escape discards from any input in the grid, but not from a popup that
  * a property opens.
  */
-export function PropertyGrid({ onSave, onDiscard, onKeyDown, className, ...props }: PropertyGridProps) {
+export function PropertyGrid({
+  onSave,
+  onDiscard,
+  onKeyDown,
+  className,
+  ...props
+}: PropertyGridProps) {
   return (
     <div
       {...props}

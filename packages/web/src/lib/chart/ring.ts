@@ -23,7 +23,13 @@ export function ringSpans(values: readonly number[]): RingSpan[] {
 }
 
 /** The SVG path of a span between two radii around `centre`, cut back by half of `gap` radians at each end. Null when the gap leaves nothing. */
-export function sectorPath(centre: number, span: RingSpan, outer: number, inner: number, gap: number) {
+export function sectorPath(
+  centre: number,
+  span: RingSpan,
+  outer: number,
+  inner: number,
+  gap: number
+) {
   const from = span.from + gap / 2;
   const to = span.to - gap / 2;
   if (to <= from) return null;
@@ -34,7 +40,13 @@ export function sectorPath(centre: number, span: RingSpan, outer: number, inner:
 }
 
 /** Which span a point is on, or -1 off the ring. The surface between two slices counts as the nearer one. */
-export function spanAt(spans: readonly RingSpan[], x: number, y: number, outer: number, inner: number) {
+export function spanAt(
+  spans: readonly RingSpan[],
+  x: number,
+  y: number,
+  outer: number,
+  inner: number
+) {
   const distance = Math.hypot(x, y);
   if (distance < inner - REACH.inside || distance > outer + REACH.outside) return -1;
   const angle = (Math.atan2(x, -y) + TURN) % TURN;

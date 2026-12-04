@@ -1,7 +1,7 @@
+import type { ButtonSize, ButtonVariant } from './Button';
 import { createContext, type ReactNode, useContext } from 'react';
 import { cn } from '@/lib/cn';
 import { createVariants } from '@/lib/variants';
-import type { ButtonSize, ButtonVariant } from './Button';
 import { type Depth, Layer } from './Layer';
 
 type Orientation = 'horizontal' | 'vertical';
@@ -49,7 +49,11 @@ export const buttonGroupVariants = createVariants(
 
 /** Divider classes; `variant` picks the rule color. */
 export const buttonGroupDividerVariants = createVariants(
-  cn('shrink-0 self-stretch', 'data-[orientation=horizontal]:w-px', 'data-[orientation=vertical]:h-px'),
+  cn(
+    'shrink-0 self-stretch',
+    'data-[orientation=horizontal]:w-px',
+    'data-[orientation=vertical]:h-px'
+  ),
   {
     variant: {
       danger: 'bg-failure/50',
@@ -76,7 +80,15 @@ export type ButtonGroupProps = {
  * Buttons joined into one frame. The group owns the rim, the rounding and
  * the glass; its buttons take its variant and size unless they set their own.
  */
-function Root({ depth, variant, size = 'md', orientation = 'horizontal', className, children, ...props }: ButtonGroupProps) {
+function Root({
+  depth,
+  variant,
+  size = 'md',
+  orientation = 'horizontal',
+  className,
+  children,
+  ...props
+}: ButtonGroupProps) {
   return (
     <ButtonGroupContext.Provider value={{ variant, size, orientation }}>
       <Layer depth={depth ?? 0}>
@@ -86,7 +98,11 @@ function Root({ depth, variant, size = 'md', orientation = 'horizontal', classNa
           data-orientation={orientation}
           data-size={size}
           role="group"
-          className={cn(buttonGroupVariants({ variant, size }), variant && variant !== 'ghost' && 'glass', className)}
+          className={cn(
+            buttonGroupVariants({ variant, size }),
+            variant && variant !== 'ghost' && 'glass',
+            className
+          )}
         >
           <div className="flex size-full min-w-0 items-center justify-center overflow-hidden rounded-[inherit] [flex-direction:inherit]">
             {children}

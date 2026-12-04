@@ -22,7 +22,10 @@ export const Vertical: Story = {
       <Scroll>
         <div className="p-1">
           {ROWS.map((row) => (
-            <div key={row} className="rounded-md px-2 py-1.5 text-sm text-ink-muted hover:bg-hover hover:text-ink">
+            <div
+              key={row}
+              className="rounded-md px-2 py-1.5 text-sm text-ink-muted hover:bg-hover hover:text-ink"
+            >
               {row}
             </div>
           ))}

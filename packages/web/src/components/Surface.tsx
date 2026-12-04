@@ -19,11 +19,18 @@ export function surfaceStyle({
   active,
   hideBorder,
   style,
-}: Pick<SurfaceProps, 'edgeColor' | 'highlightColor' | 'active' | 'hideBorder' | 'style'>): CSSProperties {
+}: Pick<
+  SurfaceProps,
+  'edgeColor' | 'highlightColor' | 'active' | 'hideBorder' | 'style'
+>): CSSProperties {
   return {
-    ...(hideBorder ? {} : { border: `var(--app-border-width, 0.5px) solid ${edgeColor ?? 'var(--color-edge)'}` }),
+    ...(hideBorder
+      ? {}
+      : { border: `var(--app-border-width, 0.5px) solid ${edgeColor ?? 'var(--color-edge)'}` }),
     ...(active
-      ? { boxShadow: `0 0 0 2px color-mix(in srgb, ${highlightColor ?? 'var(--color-edge)'} 60%, transparent)` }
+      ? {
+          boxShadow: `0 0 0 2px color-mix(in srgb, ${highlightColor ?? 'var(--color-edge)'} 60%, transparent)`,
+        }
       : {}),
     ...style,
   };

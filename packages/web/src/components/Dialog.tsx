@@ -1,6 +1,14 @@
 import { Dialog as Base } from '@base-ui/react/dialog';
 import { Drawer } from '@base-ui/react/drawer';
-import { type ComponentProps, createContext, type ReactNode, type Ref, useContext, useEffect, useState } from 'react';
+import {
+  type ComponentProps,
+  createContext,
+  type ReactNode,
+  type Ref,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import { cn } from '@/lib/cn';
 import { useMobile } from '@/lib/mobile';
 import { MobileDrawer } from './MobileDrawer';
@@ -91,7 +99,8 @@ function useAnimateOnOpen(open: boolean, animate: boolean | undefined) {
   // Decided while rendering the open, so the first painted frame already carries the animation.
   const [state, setState] = useState({ open: false, animate: false });
   if (state.open !== open) {
-    const handoff = openDialogCount > 0 || performance.now() - lastAllDialogsClosedAt < DIALOG_HANDOFF_WINDOW_MS;
+    const handoff =
+      openDialogCount > 0 || performance.now() - lastAllDialogsClosedAt < DIALOG_HANDOFF_WINDOW_MS;
     setState({ open, animate: open && !handoff && Boolean(animate) });
   }
 
@@ -138,7 +147,10 @@ function DesktopDialog(props: DialogProps) {
             'fixed top-0 bottom-(--virtual-keyboard-height,0) inset-x-0 z-modal flex',
             props.fullscreen
               ? 'inset-0'
-              : cn('justify-center px-2', props.position === 'center' ? 'items-center' : 'items-start pt-[10vh]')
+              : cn(
+                  'justify-center px-2',
+                  props.position === 'center' ? 'items-center' : 'items-start pt-[10vh]'
+                )
           )}
         >
           <Base.Popup
@@ -155,7 +167,9 @@ function DesktopDialog(props: DialogProps) {
                 ? 'size-full'
                 : 'w-200 max-w-[calc(100vw-16px)] glass bg-menu-glass [--color-dialog:var(--color-menu-glass)] [&>[data-layer]>[data-surface]]:border-0!',
               animateOnOpen &&
-                (props.fullscreen ? 'dialog-fullscreen-open-animation' : 'dialog-content-open-animation'),
+                (props.fullscreen
+                  ? 'dialog-fullscreen-open-animation'
+                  : 'dialog-content-open-animation'),
               props.className
             )}
           >

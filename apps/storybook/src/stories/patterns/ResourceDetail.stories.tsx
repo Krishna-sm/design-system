@@ -1,5 +1,5 @@
-import { FileText, ShareNetwork } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { FileText, ShareNetwork } from '@phosphor-icons/react';
 import { Button } from '@base-ds/web/components/Button';
 import { Property, PropertyGrid } from '@base-ds/web/patterns/PropertyGrid';
 import { ResourceDetail } from '@base-ds/web/patterns/ResourceDetail';
@@ -80,9 +80,8 @@ export const Default: Story = {
                 <Properties />
               </ResourceDetail.Fold>
               <p className="text-base leading-7 text-ink-muted">
-                The rollout ships behind a flag on Monday. Support gets the new
-                replies on Friday, and the pricing page updates when the flag
-                reaches everyone.
+                The rollout ships behind a flag on Monday. Support gets the new replies on Friday,
+                and the pricing page updates when the flag reaches everyone.
               </p>
               <ResourceDetail.Block title="Milestones">
                 <ul className="flex flex-col gap-2 text-base text-ink-muted">

@@ -26,11 +26,11 @@ The interface speaks like a calm colleague who knows the product. It is direct, 
 - Name the thing the user sees. Never name the thing you built: no table names, flags, versions, vendors or error layers.
 - Give a reason only when it changes what the user does next. The user is blocked, will think the product is broken, or is about to lose something.
 
-| Do | Do not |
-|---|---|
-| Your upload is still processing. The link works when it finishes. | Upload queued in the media pipeline (job 4812). |
-| You don't have access to this folder. Ask the owner to share it. | 403 Forbidden |
-| Deleting the workspace deletes its 412 files. You cannot undo this. | Are you sure? |
+| Do                                                                  | Do not                                          |
+| ------------------------------------------------------------------- | ----------------------------------------------- |
+| Your upload is still processing. The link works when it finishes.   | Upload queued in the media pipeline (job 4812). |
+| You don't have access to this folder. Ask the owner to share it.    | 403 Forbidden                                   |
+| Deleting the workspace deletes its 412 files. You cannot undo this. | Are you sure?                                   |
 
 ## Case and punctuation
 
@@ -59,12 +59,12 @@ A title names the thing or the task, not the screen. "Launch plan", not "Documen
 
 An empty state says what goes here and gives the one action that puts it there. A filtered list that shows nothing says the filter hides the items and offers to clear it.
 
-| State | Title | Description | Action |
-|---|---|---|---|
-| Nothing yet | No files yet | Upload a file or drop one here. | Upload file |
-| Filtered to nothing | No matching files | Your filters hide every file. | Clear filters |
+| State                | Title                    | Description                               | Action             |
+| -------------------- | ------------------------ | ----------------------------------------- | ------------------ |
+| Nothing yet          | No files yet             | Upload a file or drop one here.           | Upload file        |
+| Filtered to nothing  | No matching files        | Your filters hide every file.             | Clear filters      |
 | Search found nothing | No results for "roadmap" | Check the spelling or search all folders. | Search all folders |
-| Done | You're all caught up | New tasks show here. | none |
+| Done                 | You're all caught up     | New tasks show here.                      | none               |
 
 <EmptyStates />
 
@@ -76,11 +76,11 @@ An error says what failed, in the user's words, then what they can do. It does n
 - Give the fix when the user has one: "Check your connection and try again", "Choose another folder".
 - A field error sits beside its field and says how to fix the value: "Use letters, numbers, dashes and underscores." It does not repeat the label, and it does not say "Invalid".
 
-| Do | Do not |
-|---|---|
-| Could not save the file. Check your connection and try again. | Error 500 |
-| This name is taken. Choose another name. | Invalid input |
-| Enter the full team URL. | URL field is invalid! |
+| Do                                                            | Do not                |
+| ------------------------------------------------------------- | --------------------- |
+| Could not save the file. Check your connection and try again. | Error 500             |
+| This name is taken. Choose another name.                      | Invalid input         |
+| Enter the full team URL.                                      | URL field is invalid! |
 
 ## Toasts
 
@@ -128,32 +128,32 @@ A badge is a state or a category in one or two words: "In review", "Done", "Over
 
 ## Words to avoid
 
-| Avoid | Use |
-|---|---|
-| Please, sorry, oops, uh-oh | nothing, then the fact |
-| Simply, just, easily | nothing |
-| Successfully (as in "Successfully saved") | the past tense alone: "Saved" |
-| Utilize, leverage, ensure | use, use, make sure |
-| Click here | the name of the action |
-| Invalid, illegal, fatal | what is wrong and how to fix it |
-| Users (when you mean the reader) | you |
-| Item, entity, object (when the thing has a name) | its name: file, task, folder |
+| Avoid                                            | Use                             |
+| ------------------------------------------------ | ------------------------------- |
+| Please, sorry, oops, uh-oh                       | nothing, then the fact          |
+| Simply, just, easily                             | nothing                         |
+| Successfully (as in "Successfully saved")        | the past tense alone: "Saved"   |
+| Utilize, leverage, ensure                        | use, use, make sure             |
+| Click here                                       | the name of the action          |
+| Invalid, illegal, fatal                          | what is wrong and how to fix it |
+| Users (when you mean the reader)                 | you                             |
+| Item, entity, object (when the thing has a name) | its name: file, task, folder    |
 
 ## Terms
 
 Use one word for one thing, everywhere.
 
-| Use | Do not use | Note |
-|---|---|---|
-| Create, New | Add new, make | "New document" on a button, "Create" as the confirm verb. |
-| Delete | Trash, erase | "Delete" is final. Use "Remove" only when the item stays elsewhere, such as removing a person from a project. |
-| Rename | Edit name | Names the exact action. |
-| Move to | Transfer, relocate | Short and specific. |
-| Share | Send, invite (for access) | "Invite" is for adding people to the workspace. |
-| Sign in, Sign out | Log in, login, log out | One pair for the account flow. |
-| Settings | Preferences, options | One home for configuration. |
-| People | Users, members | Plain and human. |
-| Search | Find, look up | Matches the search field. |
+| Use               | Do not use                | Note                                                                                                          |
+| ----------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Create, New       | Add new, make             | "New document" on a button, "Create" as the confirm verb.                                                     |
+| Delete            | Trash, erase              | "Delete" is final. Use "Remove" only when the item stays elsewhere, such as removing a person from a project. |
+| Rename            | Edit name                 | Names the exact action.                                                                                       |
+| Move to           | Transfer, relocate        | Short and specific.                                                                                           |
+| Share             | Send, invite (for access) | "Invite" is for adding people to the workspace.                                                               |
+| Sign in, Sign out | Log in, login, log out    | One pair for the account flow.                                                                                |
+| Settings          | Preferences, options      | One home for configuration.                                                                                   |
+| People            | Users, members            | Plain and human.                                                                                              |
+| Search            | Find, look up             | Matches the search field.                                                                                     |
 
 ## Before you ship a string
 

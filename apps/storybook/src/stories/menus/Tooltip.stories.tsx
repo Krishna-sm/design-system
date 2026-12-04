@@ -1,5 +1,5 @@
-import { MagnifyingGlass } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MagnifyingGlass } from '@phosphor-icons/react';
 import { Button } from '@base-ds/web/components/Button';
 import { Tooltip } from '@base-ds/web/components/Tooltip';
 

@@ -30,7 +30,10 @@ export const Scale: Story = {
   render: () => (
     <div className="flex flex-col gap-2">
       {SCALE.map((entry) => (
-        <div key={entry.step} className="grid grid-cols-[4rem_3rem_1fr_14rem] items-center gap-3 text-sm">
+        <div
+          key={entry.step}
+          className="grid grid-cols-[4rem_3rem_1fr_14rem] items-center gap-3 text-sm"
+        >
           <span className="font-mono text-xs text-ink">{entry.step}</span>
           <span className="text-xs text-ink-subtle">{entry.px}px</span>
           <div className="h-3 rounded-sm bg-accent" style={{ width: `${entry.px * 4}px` }} />
@@ -60,8 +63,14 @@ export const SidebarGeometry: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
       <div className="relative w-72 rounded-lg border border-edge-muted bg-panel px-(--sidebar-gutter) py-3">
-        <div className="pointer-events-none absolute inset-y-0 w-px bg-accent/60" style={{ left: '26px' }} />
-        <div className="pointer-events-none absolute inset-y-0 w-px bg-accent/60" style={{ right: '26px' }} />
+        <div
+          className="pointer-events-none absolute inset-y-0 w-px bg-accent/60"
+          style={{ left: '26px' }}
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 w-px bg-accent/60"
+          style={{ right: '26px' }}
+        />
         {['Home', 'Documents', 'Tasks'].map((label, index) => (
           <div
             key={label}
@@ -79,7 +88,9 @@ export const SidebarGeometry: Story = {
             </span>
           </div>
         ))}
-        <span className="absolute -bottom-5 left-0 text-xxs text-ink-subtle">accent lines: the 26px rails</span>
+        <span className="absolute -bottom-5 left-0 text-xxs text-ink-subtle">
+          accent lines: the 26px rails
+        </span>
       </div>
       <Section title="Tokens">
         <table className="w-full max-w-xl text-sm">

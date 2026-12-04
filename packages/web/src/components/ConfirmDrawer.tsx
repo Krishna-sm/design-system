@@ -1,8 +1,8 @@
+import type { ConfirmDialogProps } from './ConfirmDialog';
 import { Spinner, X } from '@phosphor-icons/react';
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
-import type { ConfirmDialogProps } from './ConfirmDialog';
 import { MobileDrawer } from './MobileDrawer';
 
 /** Controlled confirmation sheet; pending actions remain visible until resolved. */
@@ -22,7 +22,11 @@ export function ConfirmDrawer(props: ConfirmDialogProps) {
     >
       <MobileDrawer.Portal>
         <MobileDrawer.Overlay />
-        <MobileDrawer.Content aria-labelledby={titleId} aria-describedby={descriptionId} className="overflow-hidden">
+        <MobileDrawer.Content
+          aria-labelledby={titleId}
+          aria-describedby={descriptionId}
+          className="overflow-hidden"
+        >
           <MobileDrawer.Handle className="pb-1" />
           <div className="flex shrink-0 items-center justify-between gap-3 px-6 pb-4">
             <h2 id={titleId} className="text-lg font-semibold text-ink">

@@ -3,7 +3,9 @@
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 
 export const origin = process.env.STORYBOOK ?? 'http://localhost:6006';
-export const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+export const browser = await chromium.launch(
+  process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}
+);
 
 let failed = 0;
 export const check = (name, pass, got) => {

@@ -1,5 +1,5 @@
-import { CaretDown, Check } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { CaretDown, Check } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Select, type SelectItemNode } from '@base-ds/web/components/Select';
 

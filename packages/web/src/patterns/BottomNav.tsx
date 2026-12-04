@@ -1,8 +1,8 @@
+import type { RailItem } from './SidebarRail';
 import { DotsThreeOutline } from '@phosphor-icons/react';
 import { createContext, type ReactNode, useState } from 'react';
 import { MobileDrawer } from '@/components/MobileDrawer';
 import { cn } from '@/lib/cn';
-import type { RailItem } from './SidebarRail';
 
 /** Where the rail's footer renders: in the rail, or as rows in the More sheet. */
 export const RailFormContext = createContext<'rail' | 'sheet'>('rail');
@@ -19,7 +19,10 @@ export type BottomNavProps = {
 
 function UnreadDot() {
   return (
-    <span aria-hidden className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-accent ring-2 ring-page" />
+    <span
+      aria-hidden
+      className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-accent ring-2 ring-page"
+    />
   );
 }
 
@@ -69,7 +72,10 @@ export function BottomNav({ items, activeId, onSelect, mark, footer }: BottomNav
 
   // AppShell's --bottom-nav-height mirrors the tab height and this bottom padding.
   return (
-    <nav aria-label="Main" className="flex shrink-0 bg-page px-2 pb-[max(--spacing(1),var(--safe-bottom))]">
+    <nav
+      aria-label="Main"
+      className="flex shrink-0 bg-page px-2 pb-[max(--spacing(1),var(--safe-bottom))]"
+    >
       {tabs.map((item) => (
         <Tab
           key={item.id}

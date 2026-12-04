@@ -1,7 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Hotkey, hotkeyText } from '@base-ds/web/components/Hotkey';
 
-const SHORTCUTS = ['mod+k', 'mod+shift+p', 'alt+n', 'shift+enter', 'escape', 'arrowup', 'backspace', '⌘K'];
+const SHORTCUTS = [
+  'mod+k',
+  'mod+shift+p',
+  'alt+n',
+  'shift+enter',
+  'escape',
+  'arrowup',
+  'backspace',
+  '⌘K',
+];
 
 /**
  * A key combination as small keycaps. Write it as `mod+shift+k`: `mod` is

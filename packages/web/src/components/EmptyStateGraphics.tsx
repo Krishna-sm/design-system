@@ -175,7 +175,13 @@ export function ErrorGraphic({ className }: GraphicProps) {
       label="Something went wrong"
       className={className}
       symbol={(id) => (
-        <g id={`${id}-base-error-mark`} className="es-icon" stroke="currentColor" strokeOpacity=".72" strokeLinecap="round">
+        <g
+          id={`${id}-base-error-mark`}
+          className="es-icon"
+          stroke="currentColor"
+          strokeOpacity=".72"
+          strokeLinecap="round"
+        >
           <path d="M120 75v18" strokeWidth="2.5" />
           <circle cx="120" cy="101" r="1.5" fill="currentColor" fillOpacity=".72" stroke="none" />
         </g>

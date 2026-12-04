@@ -1,5 +1,5 @@
-import { User } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { User } from '@phosphor-icons/react';
 import { Avatar, AvatarGroup } from '@base-ds/web/components/Avatar';
 import { getHashedPaletteColor } from '@base-ds/web/lib/hue';
 
@@ -179,7 +179,10 @@ export const HashedColors: Story = {
     <div className="flex flex-col gap-2">
       {PEOPLE.map((name) => (
         <div key={name} className="flex items-center gap-2">
-          <Avatar size="md" style={{ backgroundColor: `var(--color-${getHashedPaletteColor(name)})` }}>
+          <Avatar
+            size="md"
+            style={{ backgroundColor: `var(--color-${getHashedPaletteColor(name)})` }}
+          >
             <Avatar.Fallback>{initials(name)}</Avatar.Fallback>
           </Avatar>
           <span className="text-sm text-ink">{name}</span>

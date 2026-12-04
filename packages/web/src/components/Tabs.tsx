@@ -1,5 +1,5 @@
-import { Tabs as Base } from '@base-ui/react/tabs';
 import type { ReactNode } from 'react';
+import { Tabs as Base } from '@base-ui/react/tabs';
 import { cn } from '@/lib/cn';
 
 export type TabItem = {
@@ -47,7 +47,11 @@ export function Tabs({
       <Base.List
         activateOnFocus
         aria-label={ariaLabel}
-        className={cn('relative inline-flex h-8 items-center', fullWidth && 'flex w-full', className)}
+        className={cn(
+          'relative inline-flex h-8 items-center',
+          fullWidth && 'flex w-full',
+          className
+        )}
       >
         <Base.Indicator className="pointer-events-none absolute top-0 left-0 z-0 h-(--active-tab-height) w-(--active-tab-width) [transform:translateX(var(--active-tab-left))] rounded-xl border border-edge-muted bg-active transition-[transform,width,height] duration-50" />
         {list.map((item) => (

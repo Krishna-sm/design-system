@@ -1,6 +1,6 @@
-import { ArrowSquareOut, Share } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
+import { ArrowSquareOut, Share } from '@phosphor-icons/react';
 import { Button } from '@base-ds/web/components/Button';
 import { toast } from '@base-ds/web/components/Toast';
 import { ToastRegion } from '@base-ds/web/components/ToastRegion';
@@ -54,7 +54,9 @@ const prompt = () =>
 const exportPdf = (fail: boolean) =>
   toast
     .promise(
-      new Promise((resolve, reject) => setTimeout(() => (fail ? reject(new Error('export')) : resolve(null)), 1500)),
+      new Promise((resolve, reject) =>
+        setTimeout(() => (fail ? reject(new Error('export')) : resolve(null)), 1500)
+      ),
       {
         loading: 'Exporting PDF',
         success: 'PDF exported',

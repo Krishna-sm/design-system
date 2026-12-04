@@ -1,3 +1,4 @@
+import type { CalloutPlacement } from './Callout';
 import { Field } from '@base-ui/react/field';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { CaretDown, Check } from '@phosphor-icons/react';
@@ -10,7 +11,6 @@ import {
   useState,
 } from 'react';
 import { cn } from '@/lib/cn';
-import type { CalloutPlacement } from './Callout';
 import { createFieldErrorMessage, FieldInvalidContext } from './FieldError';
 import { type Depth, Layer } from './Layer';
 
@@ -114,7 +114,14 @@ export type SelectContentProps = Omit<ComponentProps<typeof BaseSelect.Popup>, '
   portalScope?: SelectPortalScope;
 };
 
-function SelectContent({ className, children, depth, mount, portalScope, ...props }: SelectContentProps) {
+function SelectContent({
+  className,
+  children,
+  depth,
+  mount,
+  portalScope,
+  ...props
+}: SelectContentProps) {
   const { side, align, gutter } = useSelectContext();
   const [scope, setScope] = useState<HTMLElement | null>(null);
   const search = useCallback((element: HTMLDivElement | null) => {
@@ -152,7 +159,10 @@ function SelectContent({ className, children, depth, mount, portalScope, ...prop
   );
 }
 
-export type SelectListboxProps = Omit<ComponentProps<typeof BaseSelect.List>, 'className' | 'children'> & {
+export type SelectListboxProps = Omit<
+  ComponentProps<typeof BaseSelect.List>,
+  'className' | 'children'
+> & {
   className?: string;
 };
 
@@ -162,7 +172,10 @@ function SelectListbox({ className, ...props }: SelectListboxProps) {
   return (
     <BaseSelect.List
       {...props}
-      className={cn('flex min-h-0 flex-1 flex-col gap-(--app-border-width) overflow-y-auto', className)}
+      className={cn(
+        'flex min-h-0 flex-1 flex-col gap-(--app-border-width) overflow-y-auto',
+        className
+      )}
     >
       {nodes.map((node) => (
         <ItemComponent key={node.key} item={node} />
@@ -202,7 +215,10 @@ function SelectItemLabel({ className, ...props }: SelectItemLabelProps) {
   return <BaseSelect.ItemText {...props} className={cn('min-w-0 flex-1 truncate', className)} />;
 }
 
-export type SelectItemIndicatorProps = Omit<ComponentProps<typeof BaseSelect.ItemIndicator>, 'className'> & {
+export type SelectItemIndicatorProps = Omit<
+  ComponentProps<typeof BaseSelect.ItemIndicator>,
+  'className'
+> & {
   className?: string;
 };
 
@@ -214,7 +230,10 @@ function SelectItemIndicator({ className, children, ...props }: SelectItemIndica
   );
 }
 
-function SelectDescription({ className, ...props }: ComponentProps<typeof Field.Description> & { className?: string }) {
+function SelectDescription({
+  className,
+  ...props
+}: ComponentProps<typeof Field.Description> & { className?: string }) {
   return <Field.Description {...props} render={<div />} className={className} />;
 }
 
@@ -306,12 +325,19 @@ function SelectRoot<Option>({
           gutter,
         }}
       >
-        <Field.Root name={name} disabled={disabled} invalid={invalid || undefined} className={className}>
+        <Field.Root
+          name={name}
+          disabled={disabled}
+          invalid={invalid || undefined}
+          className={className}
+        >
           <BaseSelect.Root<Option>
             value={value}
             defaultValue={defaultValue}
             onValueChange={(next) => onChange?.(next as Option | null)}
-            isItemEqualToValue={(a, b) => a === b || (a != null && b != null && keyOf(a) === keyOf(b))}
+            isItemEqualToValue={(a, b) =>
+              a === b || (a != null && b != null && keyOf(a) === keyOf(b))
+            }
             itemToStringValue={keyOf}
             itemToStringLabel={textOf}
             open={open}

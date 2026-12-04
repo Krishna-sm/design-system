@@ -25,7 +25,12 @@ const TOKENS = [
   ['motion-sheet', '400ms', 'cubic-bezier(0.32, 0.72, 0, 1)', 'phone sheet, follows the finger'],
   ['chart enter', '420ms', 'cubic-bezier(0.16, 1, 0.3, 1)', 'chart marks growing in, once'],
   ['chart change', '240ms', 'cubic-bezier(0.16, 1, 0.3, 1)', 'a chart gliding to a new view'],
-  ['chart toggle', '120ms', 'cubic-bezier(0.16, 1, 0.3, 1)', 'a series shown or hidden from a legend'],
+  [
+    'chart toggle',
+    '120ms',
+    'cubic-bezier(0.16, 1, 0.3, 1)',
+    'a series shown or hidden from a legend',
+  ],
   ['hover', '0ms', 'none', 'every hover state'],
 ];
 
@@ -89,7 +94,9 @@ export const Entrances: Story = {
         </div>
       </Replay>
       <Replay label="row">
-        <div className="animate-slide-in w-56 rounded-lg bg-hover px-3 py-2 text-sm text-ink">New task added</div>
+        <div className="animate-slide-in w-56 rounded-lg bg-hover px-3 py-2 text-sm text-ink">
+          New task added
+        </div>
       </Replay>
     </div>
   ),

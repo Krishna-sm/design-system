@@ -14,7 +14,9 @@ function fillStyle(fill: string | undefined, fills: readonly string[] | undefine
     if (counts.has(color) || counts.size < 4) counts.set(color, (counts.get(color) ?? 0) + 1);
   }
   if (counts.size <= 1) {
-    return { backgroundColor: counts.keys().next().value ?? fill ?? 'var(--color-ink-extra-muted)' };
+    return {
+      backgroundColor: counts.keys().next().value ?? fill ?? 'var(--color-ink-extra-muted)',
+    };
   }
   const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
   let start = 0;
@@ -39,7 +41,11 @@ export function TagDot({ fill, fills, size = 'md', className, ...props }: TagDot
       {...props}
       data-slot="tag-dot"
       data-size={size}
-      className={cn('inline-block shrink-0 rounded-full', size === 'sm' ? 'size-2' : 'size-2.5', className)}
+      className={cn(
+        'inline-block shrink-0 rounded-full',
+        size === 'sm' ? 'size-2' : 'size-2.5',
+        className
+      )}
       style={fillStyle(fill, fills)}
     />
   );

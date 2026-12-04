@@ -1,6 +1,6 @@
+import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { Toast as Base } from '@base-ui/react/toast';
 import { Check, ExclamationMark, Spinner, X } from '@phosphor-icons/react';
-import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { isMobile } from '@/lib/mobile';
 import { Button } from './Button';
@@ -77,7 +77,12 @@ type ToastData = {
   skipOpenAnimation?: boolean;
 };
 
-type Region = 'prompt-region' | 'toast-region' | 'stable-toast' | 'mobile-prompt-region' | 'mobile-toast-region';
+type Region =
+  | 'prompt-region'
+  | 'toast-region'
+  | 'stable-toast'
+  | 'mobile-prompt-region'
+  | 'mobile-toast-region';
 
 const managers: Record<Region, ReturnType<typeof Base.createToastManager>> = {
   'prompt-region': Base.createToastManager(),
@@ -93,7 +98,11 @@ const managers: Record<Region, ReturnType<typeof Base.createToastManager>> = {
  */
 const activeToast: Partial<Record<Region, string>> = {};
 
-function show(region: Region, data: ToastData, options: { duration?: number; onDismiss?: () => void } = {}) {
+function show(
+  region: Region,
+  data: ToastData,
+  options: { duration?: number; onDismiss?: () => void } = {}
+) {
   const id = managers[region].add({
     timeout: data.persistent ? 0 : (options.duration ?? 3000),
     data,
@@ -135,7 +144,10 @@ function transientRegion(): Region {
 }
 
 const THROTTLE_DURATION = 3000;
-const recentToasts = new Map<string, { timestamp: number; id: string; timeoutId: ReturnType<typeof setTimeout> }>();
+const recentToasts = new Map<
+  string,
+  { timestamp: number; id: string; timeoutId: ReturnType<typeof setTimeout> }
+>();
 
 const toastKey = (message: string, type: ToastType) => `${type}:${message}`;
 
@@ -154,7 +166,14 @@ function createToast(message: string, toastType: ToastType, options: ToastSucces
   const skipOpenAnimation = dismissActiveToast(region);
   const id = show(
     region,
-    { toastType, message, subtext, actions, mobile: region === 'mobile-toast-region', skipOpenAnimation },
+    {
+      toastType,
+      message,
+      subtext,
+      actions,
+      mobile: region === 'mobile-toast-region',
+      skipOpenAnimation,
+    },
     { duration }
   );
   activeToast[region] = id;
@@ -217,7 +236,8 @@ async function promise<T>(
     const result = await work;
     dismiss(id);
     if (options.success) {
-      const message = typeof options.success === 'function' ? options.success(result) : options.success;
+      const message =
+        typeof options.success === 'function' ? options.success(result) : options.success;
       createToast(message, options.toastTypeDeterminer?.(result) ?? ToastType.SUCCESS, {
         hideOnMobile: options.hideOnMobile,
       });
@@ -233,7 +253,10 @@ async function promise<T>(
   }
 }
 
-function embed(component: ComponentType, options?: { persistent?: boolean; duration?: number; region?: Region }) {
+function embed(
+  component: ComponentType,
+  options?: { persistent?: boolean; duration?: number; region?: Region }
+) {
   const region = options?.region ?? transientRegion();
   const skipOpenAnimation = replaceActiveToast(region, options?.persistent);
   const id = show(
@@ -307,16 +330,37 @@ function CloseButton({ className }: { className?: string }) {
   );
 }
 
-function ToastBodyWrapper({ mobile, accentColor, children }: { mobile?: boolean; accentColor: string; children: ReactNode }) {
-  if (mobile) return <div className="island relative w-full p-2 rounded-xl bg-toast">{children}</div>;
+function ToastBodyWrapper({
+  mobile,
+  accentColor,
+  children,
+}: {
+  mobile?: boolean;
+  accentColor: string;
+  children: ReactNode;
+}) {
+  if (mobile)
+    return <div className="island relative w-full p-2 rounded-xl bg-toast">{children}</div>;
   return (
-    <Surface highlightColor={accentColor} hideBorder className="relative w-[90vw] sm:w-md p-2 sm:p-3 rounded-xl glass bg-toast">
+    <Surface
+      highlightColor={accentColor}
+      hideBorder
+      className="relative w-[90vw] sm:w-md p-2 sm:p-3 rounded-xl glass bg-toast"
+    >
       {children}
     </Surface>
   );
 }
 
-function CustomLayout({ config, mobile, persistent }: { config: CustomToastConfig; mobile?: boolean; persistent?: boolean }) {
+function CustomLayout({
+  config,
+  mobile,
+  persistent,
+}: {
+  config: CustomToastConfig;
+  mobile?: boolean;
+  persistent?: boolean;
+}) {
   // A persistent prompt on a phone keeps the full card: description, close
   // button, and its actions on their own row.
   const stacked = Boolean(mobile && persistent);
@@ -340,10 +384,14 @@ function CustomLayout({ config, mobile, persistent }: { config: CustomToastConfi
         >
           {config.title}
         </Base.Title>
-        {config.actions?.length && !stacked ? <ActionButtons actions={config.actions} mobile={mobile} /> : null}
+        {config.actions?.length && !stacked ? (
+          <ActionButtons actions={config.actions} mobile={mobile} />
+        ) : null}
         {(!mobile || persistent) && <CloseButton />}
       </div>
-      {showContent && <div className={cn('my-2', mobile && 'text-xs text-ink-muted')}>{config.content?.()}</div>}
+      {showContent && (
+        <div className={cn('my-2', mobile && 'text-xs text-ink-muted')}>{config.content?.()}</div>
+      )}
       {stacked && config.actions?.length ? (
         <div className="flex justify-end gap-2">
           <ActionButtons actions={config.actions} mobile />
@@ -363,15 +411,25 @@ function StandardLayout({ data }: { data: ToastData }) {
           className="size-5 flex shrink-0 justify-center items-center rounded-full p-0.75"
           style={{ backgroundColor: style.borderColor }}
         >
-          <Icon className={cn('size-3.5 text-surface', data.toastType === ToastType.LOADING ? 'animate-spin' : '')} />
+          <Icon
+            className={cn(
+              'size-3.5 text-surface',
+              data.toastType === ToastType.LOADING ? 'animate-spin' : ''
+            )}
+          />
         </div>
         <Base.Title
           render={<div />}
-          className={cn('font-semibold grow shrink truncate text-left', data.mobile ? 'text-xs' : 'text-ink')}
+          className={cn(
+            'font-semibold grow shrink truncate text-left',
+            data.mobile ? 'text-xs' : 'text-ink'
+          )}
         >
           {data.message}
         </Base.Title>
-        {data.actions?.length ? <ActionButtons actions={data.actions} mobile={data.mobile} /> : null}
+        {data.actions?.length ? (
+          <ActionButtons actions={data.actions} mobile={data.mobile} />
+        ) : null}
         {!data.mobile && <CloseButton />}
       </div>
       {data.subtext && !data.mobile && (
@@ -385,9 +443,17 @@ function StandardLayout({ data }: { data: ToastData }) {
 
 type ToastObject = ReturnType<typeof Base.useToastManager>['toasts'][number];
 
-function ToastContent({ toast: item, swipeDirection }: { toast: ToastObject; swipeDirection: 'left' | 'right' }) {
+function ToastContent({
+  toast: item,
+  swipeDirection,
+}: {
+  toast: ToastObject;
+  swipeDirection: 'left' | 'right';
+}) {
   const data = (item.data ?? {}) as ToastData;
-  const accentColor = data.custom?.color ?? (data.toastType ? TOAST_STYLES[data.toastType].borderColor : 'var(--color-edge)');
+  const accentColor =
+    data.custom?.color ??
+    (data.toastType ? TOAST_STYLES[data.toastType].borderColor : 'var(--color-edge)');
   const Embed = data.embed;
   return (
     <Base.Root

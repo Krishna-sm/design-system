@@ -106,7 +106,9 @@ function CalloutRoot({
     overflowPadding,
   };
   if (pinned) {
-    return <CalloutContext.Provider value={context}>{open ? children : null}</CalloutContext.Provider>;
+    return (
+      <CalloutContext.Provider value={context}>{open ? children : null}</CalloutContext.Provider>
+    );
   }
   return (
     <CalloutContext.Provider value={context}>
@@ -122,7 +124,15 @@ function CalloutRoot({
   );
 }
 
-function CalloutSurface({ variant, className, children }: { variant: CalloutVariant; className?: string; children?: ReactNode }) {
+function CalloutSurface({
+  variant,
+  className,
+  children,
+}: {
+  variant: CalloutVariant;
+  className?: string;
+  children?: ReactNode;
+}) {
   return (
     <Surface depth={3} className={cn(variantClasses[variant], className)}>
       {children}
@@ -137,7 +147,13 @@ export type CalloutContentProps = Omit<ComponentProps<'div'>, 'className'> & {
   portal?: boolean;
 };
 
-function PinnedContent({ variant = 'default', portal, className, children, ...rest }: CalloutContentProps) {
+function PinnedContent({
+  variant = 'default',
+  portal,
+  className,
+  children,
+  ...rest
+}: CalloutContentProps) {
   const context = useContext(CalloutContext);
   const fallbacks =
     typeof context.flip === 'string' ? (context.flip.split(' ') as Placement[]) : undefined;

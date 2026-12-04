@@ -34,8 +34,22 @@ export const Fills: Story = {
       <TagDot />
       <TagDot fill="var(--color-blue)" />
       <TagDot fills={['var(--color-blue)', 'var(--color-yellow)']} />
-      <TagDot fills={['var(--color-blue)', 'var(--color-blue)', 'var(--color-blue)', 'var(--color-yellow)']} />
-      <TagDot fills={['var(--color-blue)', 'var(--color-yellow)', 'var(--color-red)', 'var(--color-green)']} />
+      <TagDot
+        fills={[
+          'var(--color-blue)',
+          'var(--color-blue)',
+          'var(--color-blue)',
+          'var(--color-yellow)',
+        ]}
+      />
+      <TagDot
+        fills={[
+          'var(--color-blue)',
+          'var(--color-yellow)',
+          'var(--color-red)',
+          'var(--color-green)',
+        ]}
+      />
     </div>
   ),
 };

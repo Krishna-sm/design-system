@@ -1,9 +1,16 @@
-import { useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { X } from '@phosphor-icons/react';
+import {
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { Button } from '@/components/Button';
+import { useGlide } from '@/lib/chart/motion';
 import { useOutsidePress } from '@/lib/chart/outside';
 import { Legend, formatChange, seriesColor } from '@/lib/chart/parts';
-import { useGlide } from '@/lib/chart/motion';
 import { ringSpans, sectorPath, spanAt } from '@/lib/chart/ring';
 import { cn } from '@/lib/cn';
 import { useTouch } from '@/lib/touch';
@@ -70,8 +77,14 @@ export function Donut<Row>({
   const formatValue = format.formatValue ?? ((n: number) => NUMBER.format(n));
 
   const entries = useMemo(
-    () => data.map((row, i) => ({ id: category(row), label: category(row), color: seriesColor(i), value: value(row) })),
-    [data, category, value],
+    () =>
+      data.map((row, i) => ({
+        id: category(row),
+        label: category(row),
+        color: seriesColor(i),
+        value: value(row),
+      })),
+    [data, category, value]
   );
   const slices = useMemo(() => {
     const showing = entries.filter((entry) => !hidden.has(entry.id));
@@ -100,7 +113,13 @@ export function Donut<Row>({
 
   const sliceUnder = (e: MouseEvent) => {
     const box = e.currentTarget.getBoundingClientRect();
-    const i = spanAt(slices.map((slice) => slice.span), e.clientX - box.left - centre, e.clientY - box.top - centre, outer, inner);
+    const i = spanAt(
+      slices.map((slice) => slice.span),
+      e.clientX - box.left - centre,
+      e.clientY - box.top - centre,
+      outer,
+      inner
+    );
     return slices[i]?.id ?? null;
   };
 
@@ -154,7 +173,13 @@ export function Donut<Row>({
           {description && <div className="text-xs text-ink-subtle">{description}</div>}
         </div>
         {pinned && (
-          <Button variant="outlined" size="sm" label="Unpin" shortcut="esc" onClick={() => setPin(null)}>
+          <Button
+            variant="outlined"
+            size="sm"
+            label="Unpin"
+            shortcut="esc"
+            onClick={() => setPin(null)}
+          >
             <X />
             Unpin
           </Button>
@@ -176,13 +201,18 @@ export function Donut<Row>({
               return (
                 <g key={entry.id}>
                   <path
-                    d={sectorPath(centre, span, outer + (held ? GROWTH : 0), inner, gap) ?? undefined}
+                    d={
+                      sectorPath(centre, span, outer + (held ? GROWTH : 0), inner, gap) ?? undefined
+                    }
                     className="transition-opacity duration-120 motion-reduce:transition-none"
                     style={{ fill: entry.color, opacity: focus && !held ? 0.35 : 1 }}
                   />
                   {entry.id === pinned?.id && (
                     <path
-                      d={sectorPath(centre, span, outer + PIN_ARC.to, outer + PIN_ARC.from, gap) ?? undefined}
+                      d={
+                        sectorPath(centre, span, outer + PIN_ARC.to, outer + PIN_ARC.from, gap) ??
+                        undefined
+                      }
                       className="fill-ink-muted"
                     />
                   )}

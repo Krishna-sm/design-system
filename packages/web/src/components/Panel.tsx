@@ -8,7 +8,8 @@ export type PanelProps = SurfaceProps;
 type SlotProps = { className?: string; children?: ReactNode };
 type BodyProps = SlotProps & { scroll?: boolean };
 
-const hasContent = (children: ReactNode) => children !== undefined && children !== null && children !== false;
+const hasContent = (children: ReactNode) =>
+  children !== undefined && children !== null && children !== false;
 
 function Root({ style, className, ...props }: PanelProps) {
   return (
@@ -29,7 +30,10 @@ function Header({ className, children }: SlotProps) {
   if (!hasContent(children)) return null;
   return (
     <div
-      className={cn('flex flex-none items-center min-h-10 px-2 border-b border-edge-muted overflow-hidden', className)}
+      className={cn(
+        'flex flex-none items-center min-h-10 px-2 border-b border-edge-muted overflow-hidden',
+        className
+      )}
       style={{ gridArea: 'header' }}
     >
       {children}
@@ -41,7 +45,10 @@ function Toolbar({ className, children }: SlotProps) {
   if (!hasContent(children)) return null;
   return (
     <div
-      className={cn('flex flex-none items-center p-2 border-b border-edge-muted overflow-hidden', className)}
+      className={cn(
+        'flex flex-none items-center p-2 border-b border-edge-muted overflow-hidden',
+        className
+      )}
       style={{ gridArea: 'toolbar' }}
     >
       {children}
@@ -61,7 +68,10 @@ function Body({ className, scroll, children }: BodyProps) {
   // `clip`, not `hidden`: a hidden overflow is still a scroll container, so
   // focusing a control below the fold would scroll the body with no way back.
   return (
-    <div className={cn('relative min-h-0 min-w-0 overflow-clip', className)} style={{ gridArea: 'body' }}>
+    <div
+      className={cn('relative min-h-0 min-w-0 overflow-clip', className)}
+      style={{ gridArea: 'body' }}
+    >
       {children}
     </div>
   );
@@ -71,7 +81,10 @@ function Footer({ className, children }: SlotProps) {
   if (!hasContent(children)) return null;
   return (
     <div
-      className={cn('flex flex-none items-center min-h-10 px-2 border-t border-edge-muted overflow-hidden', className)}
+      className={cn(
+        'flex flex-none items-center min-h-10 px-2 border-t border-edge-muted overflow-hidden',
+        className
+      )}
       style={{ gridArea: 'footer' }}
     >
       {children}

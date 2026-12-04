@@ -19,7 +19,14 @@ export const STAGE_LABEL: Record<Stage, string> = {
   booking: 'Booking',
 };
 
-export const SOURCES = ['Facebook', 'Website', 'Walk-in', 'Broker', '99acres', 'MagicBricks'] as const;
+export const SOURCES = [
+  'Facebook',
+  'Website',
+  'Walk-in',
+  'Broker',
+  '99acres',
+  'MagicBricks',
+] as const;
 export type Source = (typeof SOURCES)[number];
 
 /** Each source owns a hue, so a list of leads reads by color alone. */

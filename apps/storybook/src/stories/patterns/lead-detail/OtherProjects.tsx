@@ -66,7 +66,10 @@ function ProjectRow({
   closed,
   onAdd,
   onReopen,
-}: Row & { onAdd: (project: Project, source: Source) => void; onReopen: (enquiry: Enquiry) => void }) {
+}: Row & {
+  onAdd: (project: Project, source: Source) => void;
+  onReopen: (enquiry: Enquiry) => void;
+}) {
   const fit = !closed && project.fit;
   return (
     <Collapsible.Root render={<li />} className="flex flex-col">
@@ -84,7 +87,10 @@ function ProjectRow({
             <span className="hidden @[560px]/article:inline">· {closed.closed.reason}</span>
           </Badge>
         ) : fit ? (
-          <Badge size="sm" className="border-transparent bg-green-bg text-green-ink hidden @[560px]/article:inline-flex">
+          <Badge
+            size="sm"
+            className="border-transparent bg-green-bg text-green-ink hidden @[560px]/article:inline-flex"
+          >
             {fit}
           </Badge>
         ) : undefined}
@@ -113,7 +119,10 @@ function ProjectRow({
         </PropertyGrid>
         <div className="flex flex-wrap items-center gap-2">
           {fit && (
-            <Badge size="sm" className="border-transparent bg-green-bg text-green-ink @[560px]/article:hidden">
+            <Badge
+              size="sm"
+              className="border-transparent bg-green-bg text-green-ink @[560px]/article:hidden"
+            >
               {fit}
             </Badge>
           )}
@@ -149,7 +158,11 @@ export function OtherProjects({
   onReopen: (enquiry: Enquiry) => void;
 }) {
   if (rows.length === 0) {
-    return <p className="py-2 text-sm text-ink-subtle">This lead has an open enquiry for every project.</p>;
+    return (
+      <p className="py-2 text-sm text-ink-subtle">
+        This lead has an open enquiry for every project.
+      </p>
+    );
   }
   return (
     <ul className="flex flex-col divide-y divide-edge-muted">

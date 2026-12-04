@@ -9,7 +9,12 @@ import {
 import { PillButton } from '@/components/PillButton';
 import { cn } from '@/lib/cn';
 
-export type EmptyStateKind = 'no-items' | 'no-search-results' | 'no-filter-results' | 'not-found' | 'error';
+export type EmptyStateKind =
+  | 'no-items'
+  | 'no-search-results'
+  | 'no-filter-results'
+  | 'not-found'
+  | 'error';
 
 export type EmptyStateTone = 'neutral' | 'accent' | 'warning' | 'danger';
 
@@ -24,7 +29,10 @@ const TONE_CLASS: Record<EmptyStateTone, string> = {
 };
 
 /** The graphic, tone and default copy of each kind. Props override them. */
-const KINDS: Record<EmptyStateKind, { graphic: Graphic; tone: EmptyStateTone; title: string; description: string }> = {
+const KINDS: Record<
+  EmptyStateKind,
+  { graphic: Graphic; tone: EmptyStateTone; title: string; description: string }
+> = {
   'no-items': {
     graphic: NoItemsGraphic,
     tone: 'neutral',
@@ -130,7 +138,10 @@ export function EmptyStatePanel({
         className
       )}
     >
-      <div aria-hidden className={cn('shrink-0 basis-[28%] mobile:basis-[8%]', topSpacerClassName)} />
+      <div
+        aria-hidden
+        className={cn('shrink-0 basis-[28%] mobile:basis-[8%]', topSpacerClassName)}
+      />
       <div
         className={cn(
           'mx-auto flex w-full shrink-0 flex-col',
@@ -150,8 +161,12 @@ export function EmptyStatePanel({
             <Graphic className="size-full" />
           </div>
         )}
-        {heading && <h2 className={cn('text-base font-semibold text-ink', titleClassName)}>{heading}</h2>}
-        {body && <p className={cn('mt-3 text-sm/6 text-ink-muted', descriptionClassName)}>{body}</p>}
+        {heading && (
+          <h2 className={cn('text-base font-semibold text-ink', titleClassName)}>{heading}</h2>
+        )}
+        {body && (
+          <p className={cn('mt-3 text-sm/6 text-ink-muted', descriptionClassName)}>{body}</p>
+        )}
         {(primaryAction || documentationUrl) && (
           <div
             className={cn(
@@ -176,7 +191,11 @@ export function EmptyStatePanel({
             )}
           </div>
         )}
-        {children && <div className={cn('mt-5 w-full', center && 'flex flex-col items-center')}>{children}</div>}
+        {children && (
+          <div className={cn('mt-5 w-full', center && 'flex flex-col items-center')}>
+            {children}
+          </div>
+        )}
       </div>
       <div aria-hidden className="grow" />
     </div>

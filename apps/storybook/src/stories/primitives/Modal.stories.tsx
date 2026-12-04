@@ -1,5 +1,5 @@
-import { X } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { X } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Dialog } from '@base-ds/web/components/Dialog';
@@ -36,7 +36,9 @@ function RenameDialog({ label }: { label: string }) {
         <div className="flex flex-col gap-4 p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-col gap-1">
-              <Dialog.Title className="text-sm font-semibold text-ink">Rename document</Dialog.Title>
+              <Dialog.Title className="text-sm font-semibold text-ink">
+                Rename document
+              </Dialog.Title>
               <Dialog.Description className="text-sm text-ink-muted">
                 Everyone with access sees the new name.
               </Dialog.Description>

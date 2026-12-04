@@ -1,5 +1,5 @@
-import { ArrowSquareOut, Copy, PencilSimple, PushPin, Trash } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ArrowSquareOut, Copy, PencilSimple, PushPin, Trash } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { MobileDrawer } from '@base-ds/web/components/MobileDrawer';
@@ -29,7 +29,9 @@ function ActionSheetDemo() {
   const close = () => setOpen(false);
   return (
     <MobileDrawer open={open} onOpenChange={setOpen} side="bottom">
-      <MobileDrawer.Trigger render={<Button variant="outlined" />}>Document actions</MobileDrawer.Trigger>
+      <MobileDrawer.Trigger render={<Button variant="outlined" />}>
+        Document actions
+      </MobileDrawer.Trigger>
       <MobileDrawer.Portal>
         <MobileDrawer.Overlay />
         <MobileDrawer.Content>

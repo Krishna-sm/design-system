@@ -1,3 +1,4 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   ArrowClockwise,
   ArrowCounterClockwise,
@@ -10,7 +11,6 @@ import {
   TextUnderline,
   Trash,
 } from '@phosphor-icons/react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Toolbar } from '@base-ds/web/components/Toolbar';
 
@@ -67,13 +67,21 @@ function ZoomToolbar() {
       <Toolbar.Button onClick={() => setZoom(100)}>Fit to screen</Toolbar.Button>
       <Toolbar.Divider />
       <Toolbar.Group>
-        <Toolbar.Button size="icon-md" label="Zoom out" onClick={() => setZoom((value) => Math.max(25, value - 25))}>
+        <Toolbar.Button
+          size="icon-md"
+          label="Zoom out"
+          onClick={() => setZoom((value) => Math.max(25, value - 25))}
+        >
           <MagnifyingGlassMinus />
         </Toolbar.Button>
         <Toolbar.Button className="w-14 tabular-nums" onClick={() => setZoom(100)}>
           {zoom}%
         </Toolbar.Button>
-        <Toolbar.Button size="icon-md" label="Zoom in" onClick={() => setZoom((value) => Math.min(200, value + 25))}>
+        <Toolbar.Button
+          size="icon-md"
+          label="Zoom in"
+          onClick={() => setZoom((value) => Math.min(200, value + 25))}
+        >
           <MagnifyingGlassPlus />
         </Toolbar.Button>
       </Toolbar.Group>

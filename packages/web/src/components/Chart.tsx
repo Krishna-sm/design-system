@@ -1,9 +1,27 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { ArrowCounterClockwise, X } from '@phosphor-icons/react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
 import { Button } from '@/components/Button';
 import { Hotkey } from '@/components/Hotkey';
 import { CHART_CHANGE_MS, CHART_ENTER_MS, CHART_MOTION_VARS } from '@/lib/chart/motion';
-import { Legend, SeriesKey, TooltipBody, formatChange, seriesColor, type TooltipRow } from '@/lib/chart/parts';
+import { useOutsidePress } from '@/lib/chart/outside';
+import {
+  Legend,
+  SeriesKey,
+  TooltipBody,
+  formatChange,
+  seriesColor,
+  type TooltipRow,
+} from '@/lib/chart/parts';
 import { Plot, type PlotGeometry, type PlotSeries } from '@/lib/chart/tanstack';
 import {
   isZoomed,
@@ -16,7 +34,6 @@ import {
   type ChartRange,
   type ChartWindow,
 } from '@/lib/chart/window';
-import { useOutsidePress } from '@/lib/chart/outside';
 import { cn } from '@/lib/cn';
 import { useTouch } from '@/lib/touch';
 
@@ -26,7 +43,10 @@ export type ChartMark<Row> = {
   value: (row: Row) => number | null;
 };
 
-type NumericKey<Row> = { [K in keyof Row]: Row[K] extends number | null | undefined ? K : never }[keyof Row] & string;
+type NumericKey<Row> = {
+  [K in keyof Row]: Row[K] extends number | null | undefined ? K : never;
+}[keyof Row] &
+  string;
 
 /** `y` names a numeric field, or derives the number. */
 type MarkOptions<Row> = { y: NumericKey<Row> | ((row: Row) => number | null); label: string };
@@ -81,7 +101,11 @@ export type ChartProps<Row> = {
   className?: string;
 };
 
-const DAY = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+const DAY = new Intl.DateTimeFormat(undefined, {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+});
 const TICK = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' });
 const NUMBER = new Intl.NumberFormat();
 const COMPACT = new Intl.NumberFormat(undefined, { notation: 'compact' });
@@ -96,8 +120,14 @@ const DRAG_THRESHOLD = 4;
 const DOUBLE_CLICK_MS = 400;
 /** When the names at the line ends fade in: with the fills as they grow, or once a line's pen has reached the end. */
 const NAME_VARS: Record<'line' | 'area', CSSProperties> = {
-  area: { '--chart-name-delay': '0ms', '--chart-name-fade': `${CHART_ENTER_MS}ms` } as CSSProperties,
-  line: { '--chart-name-delay': `${CHART_ENTER_MS}ms`, '--chart-name-fade': `${CHART_CHANGE_MS}ms` } as CSSProperties,
+  area: {
+    '--chart-name-delay': '0ms',
+    '--chart-name-fade': `${CHART_ENTER_MS}ms`,
+  } as CSSProperties,
+  line: {
+    '--chart-name-delay': `${CHART_ENTER_MS}ms`,
+    '--chart-name-fade': `${CHART_CHANGE_MS}ms`,
+  } as CSSProperties,
 };
 
 /** How long after the last wheel, pinch or pan step the hand counts as resting. */
@@ -197,8 +227,10 @@ export function Chart<Row>({
     setSelection(null);
   });
 
-  const formatX = (position: number) => format.formatX?.(new Date(position)) ?? DAY.format(position);
-  const formatTick = (position: number) => format.formatTick?.(new Date(position)) ?? TICK.format(position);
+  const formatX = (position: number) =>
+    format.formatX?.(new Date(position)) ?? DAY.format(position);
+  const formatTick = (position: number) =>
+    format.formatTick?.(new Date(position)) ?? TICK.format(position);
   const formatValue = format.formatValue ?? ((value: number) => NUMBER.format(value));
   const formatValueTick = format.formatValueTick ?? ((value: number) => COMPACT.format(value));
   const formatRange = (range: ChartRange) => {
@@ -232,7 +264,12 @@ export function Chart<Row>({
     if (!g || !el) return null;
     const surface = g.surface.getBoundingClientRect();
     const box = el.getBoundingClientRect();
-    return { g, left: surface.left - box.left + g.left, top: surface.top - box.top + g.top, clientLeft: surface.left + g.left };
+    return {
+      g,
+      left: surface.left - box.left + g.left,
+      top: surface.top - box.top + g.top,
+      clientLeft: surface.left + g.left,
+    };
   };
   const positionAt = (clientX: number) => {
     const p = plot();
@@ -266,7 +303,9 @@ export function Chart<Row>({
       dragged.current = true;
       setHover(null);
       drag.current =
-        d.shift && zoomed ? { kind: 'pan', x: d.x, window: win } : { kind: 'select', from: positionAt(d.x) ?? win.start };
+        d.shift && zoomed
+          ? { kind: 'pan', x: d.x, window: win }
+          : { kind: 'select', from: positionAt(d.x) ?? win.start };
       return;
     }
     if (d.kind === 'pan') {
@@ -274,7 +313,8 @@ export function Chart<Row>({
       driveWindow(() => panBy(d.window, extent, moved));
     }
     if (d.kind === 'select') setDraft(rangeOf(positions, d.from, positionAt(e.clientX) ?? d.from));
-    if (d.kind === 'handle') setDraft(rangeOf(positions, d.fixed, positionAt(e.clientX) ?? d.fixed));
+    if (d.kind === 'handle')
+      setDraft(rangeOf(positions, d.fixed, positionAt(e.clientX) ?? d.fixed));
   }
 
   function onPointerUp() {
@@ -302,7 +342,10 @@ export function Chart<Row>({
     e.preventDefault();
     e.stopPropagation();
     const moved = step(positions, selection[end], by);
-    const next = end === 'start' ? { start: moved, end: selection.end } : { start: selection.start, end: moved };
+    const next =
+      end === 'start'
+        ? { start: moved, end: selection.end }
+        : { start: selection.start, end: moved };
     if (next.end > next.start) setSelection(next);
   }
 
@@ -380,7 +423,11 @@ export function Chart<Row>({
     const i = positions.indexOf(position);
     return visible
       .filter((s) => !s.collapsed)
-      .map((s) => ({ series: s, value: s.values[i] ?? null, top: (s.floors[i] ?? 0) + (s.values[i] ?? 0) }))
+      .map((s) => ({
+        series: s,
+        value: s.values[i] ?? null,
+        top: (s.floors[i] ?? 0) + (s.values[i] ?? 0),
+      }))
       .filter((r): r is { series: PlotSeries; value: number; top: number } => r.value !== null);
   };
   /** A tooltip's rows. A stack reads top to bottom as it is drawn; side by side, the largest leads. */
@@ -391,7 +438,8 @@ export function Chart<Row>({
   const totalAt = (position: number) => valuesAt(position).reduce((sum, r) => sum + r.value, 0);
 
   const tooltipBody = (position: number, against: number | null, close?: () => void) => {
-    const base = against === null ? null : new Map(valuesAt(against).map((r) => [r.series.id, r.value]));
+    const base =
+      against === null ? null : new Map(valuesAt(against).map((r) => [r.series.id, r.value]));
     const rows: TooltipRow[] = rowsAt(position).map(({ series: s, value }) => ({
       id: s.id,
       label: s.label,
@@ -423,23 +471,47 @@ export function Chart<Row>({
     const left = pixelOf(position);
     const glide = pinned && 'chart-glide';
     return (
-      <div key={`${pinned ? 'pin' : 'hover'} marks ${position}`} className="pointer-events-none absolute inset-0" aria-hidden>
+      <div
+        key={`${pinned ? 'pin' : 'hover'} marks ${position}`}
+        className="pointer-events-none absolute inset-0"
+        aria-hidden
+      >
         {bars ? (
           <span
-            className={cn('absolute rounded border bg-ink/6', pinned ? 'border-edge' : 'border-transparent', glide)}
-            style={{ left: leftOf(position), width: rightOf(position) - leftOf(position), top: at.top, height: at.g.height }}
+            className={cn(
+              'absolute rounded border bg-ink/6',
+              pinned ? 'border-edge' : 'border-transparent',
+              glide
+            )}
+            style={{
+              left: leftOf(position),
+              width: rightOf(position) - leftOf(position),
+              top: at.top,
+              height: at.g.height,
+            }}
           />
         ) : (
           <>
             <span
-              className={cn('absolute border-l', pinned ? 'border-ink-muted' : 'border-dashed border-ink-disabled', glide)}
+              className={cn(
+                'absolute border-l',
+                pinned ? 'border-ink-muted' : 'border-dashed border-ink-disabled',
+                glide
+              )}
               style={{ left, top: at.top, height: at.g.height }}
             />
             {valuesAt(position).map(({ series: s, top }) => (
               <span
                 key={s.id}
-                className={cn('absolute size-2.5 -translate-1/2 rounded-full ring-2 ring-panel', glide)}
-                style={{ left, top: at.top + at.g.toPixelY(top) - at.g.top, backgroundColor: s.color }}
+                className={cn(
+                  'absolute size-2.5 -translate-1/2 rounded-full ring-2 ring-panel',
+                  glide
+                )}
+                style={{
+                  left,
+                  top: at.top + at.g.toPixelY(top) - at.g.top,
+                  backgroundColor: s.color,
+                }}
               />
             ))}
           </>
@@ -447,7 +519,7 @@ export function Chart<Row>({
         <span
           className={cn(
             'absolute -translate-x-1/2 whitespace-nowrap rounded-md border border-edge bg-menu px-2 py-0.5 text-xs font-medium tabular-nums text-ink',
-            glide,
+            glide
           )}
           style={{ left, top: at.top + at.g.height + 5 }}
         >
@@ -474,7 +546,9 @@ export function Chart<Row>({
         };
         const a = anchor(Math.max(0, i - 1));
         const b = anchor(i);
-        return a === null || b === null ? null : { s, top: at.top + at.g.toPixelY(a + (b - a) * t) - at.g.top - 8 };
+        return a === null || b === null
+          ? null
+          : { s, top: at.top + at.g.toPixelY(a + (b - a) * t) - at.g.top - 8 };
       })
       .filter((l) => l !== null)
       .sort((a, b) => a.top - b.top);
@@ -485,7 +559,10 @@ export function Chart<Row>({
     return labels.map(({ s, top }) => (
       <span
         key={s.id}
-        className={cn('chart-glide pointer-events-none absolute text-xs text-ink-muted', entering && 'chart-enter')}
+        className={cn(
+          'chart-glide pointer-events-none absolute text-xs text-ink-muted',
+          entering && 'chart-enter'
+        )}
         style={{ left: at.left + at.g.width + 8, top }}
         aria-hidden
       >
@@ -500,7 +577,11 @@ export function Chart<Row>({
   const pinFlips = p !== null && pinLeft > p.left + p.g.width * 0.58;
 
   return (
-    <div ref={root} data-slot="chart" className={cn('flex flex-col gap-3 touch:gap-2.5', className)}>
+    <div
+      ref={root}
+      data-slot="chart"
+      className={cn('flex flex-col gap-3 touch:gap-2.5', className)}
+    >
       <div className="flex min-h-8 items-center gap-3">
         <div className="flex min-w-0 grow flex-col gap-0.5">
           {title && <div className="text-sm font-medium text-ink">{title}</div>}
@@ -513,7 +594,13 @@ export function Chart<Row>({
           </div>
         )}
         {(!touch || zoomed) && (
-          <Button variant="outlined" size="sm" disabled={!zoomed} shortcut="mod+0" onClick={() => setWin(extent)}>
+          <Button
+            variant="outlined"
+            size="sm"
+            disabled={!zoomed}
+            shortcut="mod+0"
+            onClick={() => setWin(extent)}
+          >
             <ArrowCounterClockwise />
             Reset zoom
           </Button>
@@ -522,7 +609,9 @@ export function Chart<Row>({
 
       {touch && (
         <div className="flex min-h-9 items-baseline gap-3 rounded-lg bg-hover px-2.5 py-2 text-xs">
-          <span className="grow text-ink-subtle">{hover === null ? 'Tap a point' : formatX(hover)}</span>
+          <span className="grow text-ink-subtle">
+            {hover === null ? 'Tap a point' : formatX(hover)}
+          </span>
           {hover !== null &&
             readoutAt(hover).map(({ series: s, value }) => (
               <span key={s.id} className="flex items-center gap-1 tabular-nums text-ink">
@@ -547,7 +636,7 @@ export function Chart<Row>({
           'chart relative touch-pan-y select-none',
           !handDriven && 'chart-gliding',
           !touch && 'cursor-crosshair',
-          drag.current?.kind === 'pan' && 'cursor-grabbing',
+          drag.current?.kind === 'pan' && 'cursor-grabbing'
         )}
         style={{ ...CHART_MOTION_VARS, ...(bars ? {} : NAME_VARS[kind]) }}
         onPointerDown={onPointerDown}
@@ -572,7 +661,9 @@ export function Chart<Row>({
           tooltipSlot={pinInView ? 'bottom' : 'top'}
           formatTick={formatTick}
           formatValueTick={formatValueTick}
-          renderTooltip={(position) => (position === pin ? null : tooltipBody(position, pinInView ? pin : null))}
+          renderTooltip={(position) =>
+            position === pin ? null : tooltipBody(position, pinInView ? pin : null)
+          }
           onFocus={setHover}
           onActivate={onActivate}
           onEntered={() => setEntering(false)}
@@ -596,7 +687,12 @@ export function Chart<Row>({
           <>
             <div
               className="pointer-events-none absolute border-x border-accent bg-accent-bg"
-              style={{ left: leftOf(shown.start), width: rightOf(shown.end) - leftOf(shown.start), top: p.top, height: p.g.height }}
+              style={{
+                left: leftOf(shown.start),
+                width: rightOf(shown.end) - leftOf(shown.start),
+                top: p.top,
+                height: p.g.height,
+              }}
             />
             {(['start', 'end'] as const).map((end) => (
               <button
@@ -606,7 +702,11 @@ export function Chart<Row>({
                 aria-label={end === 'start' ? 'Range start' : 'Range end'}
                 aria-valuetext={formatX(shown[end])}
                 className="absolute flex w-4 -translate-x-1/2 cursor-ew-resize items-center justify-center rounded focus-visible:focus-ring"
-                style={{ left: end === 'start' ? leftOf(shown.start) : rightOf(shown.end), top: p.top, height: p.g.height }}
+                style={{
+                  left: end === 'start' ? leftOf(shown.start) : rightOf(shown.end),
+                  top: p.top,
+                  height: p.g.height,
+                }}
                 onPointerDown={(e) => grabHandle(e, shown[end === 'start' ? 'end' : 'start'])}
                 onKeyDown={(e) => nudgeHandle(e, end)}
               >
@@ -621,22 +721,39 @@ export function Chart<Row>({
             data-chart-ui=""
             className="glass absolute flex -translate-x-1/2 cursor-default items-center gap-2 rounded-[10px] border border-edge-muted bg-menu-glass py-1 pr-1 pl-2.5"
             style={{
-              left: clamp((leftOf(selection.start) + rightOf(selection.end)) / 2, p.left + 118, p.left + p.g.width - 118),
+              left: clamp(
+                (leftOf(selection.start) + rightOf(selection.end)) / 2,
+                p.left + 118,
+                p.left + p.g.width - 118
+              ),
               top: p.top + 8,
             }}
           >
-            <span className="whitespace-nowrap text-xs tabular-nums text-ink-muted">{formatRange(selection)}</span>
+            <span className="whitespace-nowrap text-xs tabular-nums text-ink-muted">
+              {formatRange(selection)}
+            </span>
             <Button
               variant="accent"
               size="sm"
               onClick={() => {
-                setWin(windowOf({ start: selection.start - halfBand, end: selection.end + halfBand }, extent, minSpan));
+                setWin(
+                  windowOf(
+                    { start: selection.start - halfBand, end: selection.end + halfBand },
+                    extent,
+                    minSpan
+                  )
+                );
                 setSelection(null);
               }}
             >
               Zoom in
             </Button>
-            <Button size="icon-sm" label="Clear selection" shortcut="esc" onClick={() => setSelection(null)}>
+            <Button
+              size="icon-sm"
+              label="Clear selection"
+              shortcut="esc"
+              onClick={() => setSelection(null)}
+            >
               <X />
             </Button>
           </div>
@@ -650,7 +767,7 @@ export function Chart<Row>({
             role="status"
             className={cn(
               'chart-glide glass absolute cursor-default select-text rounded-xl border border-edge-muted bg-menu-glass text-sm',
-              pinFlips && '-translate-x-full',
+              pinFlips && '-translate-x-full'
             )}
             style={{ left: pinLeft + (pinFlips ? -16 : 16), top: p.top + (selection ? 48 : 4) }}
             onPointerEnter={() => setHover(null)}

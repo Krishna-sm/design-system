@@ -18,7 +18,10 @@ const initials = (name: string) =>
 /** A lead source on its own hue. */
 export function SourceBadge({ source }: { source: Source }) {
   return (
-    <Badge size="sm" className={cn('w-fit border-transparent', HUE_CLASSES[SOURCE_HUE[source]].tint)}>
+    <Badge
+      size="sm"
+      className={cn('w-fit border-transparent', HUE_CLASSES[SOURCE_HUE[source]].tint)}
+    >
       {source}
     </Badge>
   );
@@ -48,7 +51,13 @@ export function AssignPopover({
   return (
     <Popover open={open} onOpenChange={setOpen} placement="bottom-start" gutter={6}>
       <Popover.Trigger
-        render={<Button variant="ghost" size="sm" className="-mx-1.5 w-fit text-sm font-normal text-ink" />}
+        render={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="-mx-1.5 w-fit text-sm font-normal text-ink"
+          />
+        }
       >
         <PersonLine person={person} />
       </Popover.Trigger>

@@ -1,5 +1,5 @@
-import { CaretDown, Check } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { CaretDown, Check } from '@phosphor-icons/react';
 import { Badge, type BadgeVariant, badgeTriggerClasses } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 

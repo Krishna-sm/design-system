@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import { motion } from '@tanstack/charts/motion';
+import { useEffect, useRef, useState } from 'react';
 import { CHART_CHANGE_MS, CHART_ENTER_MS, CHART_TOGGLE_MS, chartEase } from './motion';
 
 /** The renderer that reads a definition's `motion`. It snaps under reduced motion. */
@@ -8,7 +8,12 @@ export const RENDERER = motion();
 /** How long the last bar waits to start growing. The vendor's own stagger has no bound, and 40 bars took over a second. */
 const STAGGER_MS = 160;
 
-type Context = { phase: 'enter' | 'update' | 'exit'; role: string; datumIndex: number; datumCount: number };
+type Context = {
+  phase: 'enter' | 'update' | 'exit';
+  role: string;
+  datumIndex: number;
+  datumCount: number;
+};
 
 const tween = (duration: number) => ({ type: 'tween' as const, duration, easing: chartEase });
 
@@ -21,7 +26,10 @@ export function chartMotion(entering: () => boolean, drawn: () => boolean = () =
     if (phase === 'update') return { transition: tween(CHART_CHANGE_MS) };
     if (!entering()) return { delay: 0, transition: tween(CHART_TOGGLE_MS) };
     if (role === 'line' && drawn()) return false;
-    return { delay: (datumIndex / Math.max(1, datumCount - 1)) * STAGGER_MS, transition: tween(CHART_ENTER_MS) };
+    return {
+      delay: (datumIndex / Math.max(1, datumCount - 1)) * STAGGER_MS,
+      transition: tween(CHART_ENTER_MS),
+    };
   };
 }
 
@@ -37,11 +45,16 @@ export function useChartMount() {
   useEffect(() => {
     if (ready || !holder.current) return;
     const style = getComputedStyle(holder.current);
-    void document.fonts.load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`).finally(() => setReady(true));
+    void document.fonts
+      .load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`)
+      .finally(() => setReady(true));
   }, [ready]);
   useEffect(() => {
     if (!ready) return;
-    const timer = setTimeout(() => setEntering(false), CHART_ENTER_MS + STAGGER_MS + CHART_CHANGE_MS);
+    const timer = setTimeout(
+      () => setEntering(false),
+      CHART_ENTER_MS + STAGGER_MS + CHART_CHANGE_MS
+    );
     return () => clearTimeout(timer);
   }, [ready]);
   return { holder, ready, entering };

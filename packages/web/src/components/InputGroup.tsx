@@ -20,7 +20,10 @@ const INPUT_GROUP_SIZE_VARIANTS: Record<InputSize, string> = {
   md: 'h-8 text-base',
 };
 
-const INPUT_GROUP_ADDON_PADDING: Record<InputSize, { start: string; end: string; buttonEnd: string }> = {
+const INPUT_GROUP_ADDON_PADDING: Record<
+  InputSize,
+  { start: string; end: string; buttonEnd: string }
+> = {
   sm: {
     start: 'ps-2',
     end: 'pe-2',
@@ -88,7 +91,13 @@ export type InputGroupProps = Omit<ComponentProps<'div'>, 'size'> & {
   variant?: InputVariant;
 };
 
-function InputGroupRoot({ children, className, size: sizeProp, variant: variantProp, ...props }: InputGroupProps) {
+function InputGroupRoot({
+  children,
+  className,
+  size: sizeProp,
+  variant: variantProp,
+  ...props
+}: InputGroupProps) {
   const buttonGroup = useButtonGroupContext();
   const control = useRef<HTMLInputElement | null>(null);
   const [state, setState] = useState({ hasValue: false, canClear: false });
@@ -100,9 +109,12 @@ function InputGroupRoot({ children, className, size: sizeProp, variant: variantP
     []
   );
   const inheritedSize =
-    buttonGroup?.size && !buttonGroup.size.startsWith('icon-') ? (buttonGroup.size as InputSize) : undefined;
+    buttonGroup?.size && !buttonGroup.size.startsWith('icon-')
+      ? (buttonGroup.size as InputSize)
+      : undefined;
   const size: InputSize = sizeProp ?? inheritedSize ?? 'md';
-  const variant: InputVariant = variantProp ?? (buttonGroup?.variant === 'ghost' ? 'ghost' : 'outlined');
+  const variant: InputVariant =
+    variantProp ?? (buttonGroup?.variant === 'ghost' ? 'ghost' : 'outlined');
   const grouped = buttonGroup !== undefined;
 
   const context: InputGroupContextValue = {
@@ -145,13 +157,24 @@ function InputGroupRoot({ children, className, size: sizeProp, variant: variantP
 
 export type InputGroupInputProps = Omit<InputProps, 'size' | 'variant'>;
 
-function InputGroupInput({ className, disabled, readOnly, ref, value, onInput, ...props }: InputGroupInputProps) {
+function InputGroupInput({
+  className,
+  disabled,
+  readOnly,
+  ref,
+  value,
+  onInput,
+  ...props
+}: InputGroupInputProps) {
   const group = useInputGroupContext();
   const [hasUncontrolledValue, setHasUncontrolledValue] = useState(false);
   const hasValue = value === undefined ? hasUncontrolledValue : String(value).length > 0;
   const canClear = !disabled && !readOnly;
   const { setControlState } = group;
-  useLayoutEffect(() => setControlState({ hasValue, canClear }), [hasValue, canClear, setControlState]);
+  useLayoutEffect(
+    () => setControlState({ hasValue, canClear }),
+    [hasValue, canClear, setControlState]
+  );
 
   const attach = useCallback(
     (element: HTMLInputElement | null) => {
@@ -193,7 +216,13 @@ export type InputGroupAddonProps = ComponentProps<'div'> & {
   align?: InputGroupAddonAlign;
 };
 
-function InputGroupAddon({ align = 'inline-start', children, className, onClick, ...props }: InputGroupAddonProps) {
+function InputGroupAddon({
+  align = 'inline-start',
+  children,
+  className,
+  onClick,
+  ...props
+}: InputGroupAddonProps) {
   const group = useInputGroupContext();
   const padding = INPUT_GROUP_ADDON_PADDING[group.size];
 
@@ -222,7 +251,14 @@ function InputGroupAddon({ align = 'inline-start', children, className, onClick,
 
 export type InputGroupButtonProps = ButtonProps;
 
-function InputGroupButton({ className, noTouchResize, size, square, variant, ...props }: InputGroupButtonProps) {
+function InputGroupButton({
+  className,
+  noTouchResize,
+  size,
+  square,
+  variant,
+  ...props
+}: InputGroupButtonProps) {
   const group = useInputGroupContext();
   return (
     <Button

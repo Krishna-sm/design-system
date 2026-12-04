@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   DotsThree,
   FileText,
@@ -7,13 +8,12 @@ import {
   ShareNetwork,
   Trash,
 } from '@phosphor-icons/react';
-import type { ReactNode } from 'react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 import { Card } from '@base-ds/web/components/Card';
 import { confirmDialog } from '@base-ds/web/components/ConfirmDialog';
-import { ImperativeDialogHost } from '@base-ds/web/components/ImperativeDialog';
 import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
+import { ImperativeDialogHost } from '@base-ds/web/components/ImperativeDialog';
 import { Layer } from '@base-ds/web/components/Layer';
 import { toast } from '@base-ds/web/components/Toast';
 import { ToastRegion } from '@base-ds/web/components/ToastRegion';
@@ -39,7 +39,7 @@ export function Example({
       <div
         className={cn(
           'flex flex-wrap items-center gap-3 rounded-xl border border-edge-muted bg-panel p-4 text-ink',
-          className,
+          className
         )}
       >
         {children}

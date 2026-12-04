@@ -16,7 +16,12 @@ function isEditableInput(el: Element | null): el is HTMLElement {
   if (el.isContentEditable) return true;
   if (el instanceof HTMLTextAreaElement) return !el.readOnly;
   if (el instanceof HTMLInputElement) {
-    return !el.readOnly && !['button', 'checkbox', 'radio', 'submit', 'reset', 'file', 'range', 'color'].includes(el.type);
+    return (
+      !el.readOnly &&
+      !['button', 'checkbox', 'radio', 'submit', 'reset', 'file', 'range', 'color'].includes(
+        el.type
+      )
+    );
   }
   return false;
 }
@@ -105,7 +110,14 @@ export type MobileDrawerContentProps = Omit<ComponentProps<typeof Base.Popup>, '
  * When a `MobileDrawer.ScrollBody` is present it hands the safe-area padding
  * to it, so the scroll viewport reaches the sheet's bottom edge.
  */
-function MobileDrawerContent({ className, maxHeight, targetHeight, style, onFocus, ...props }: MobileDrawerContentProps) {
+function MobileDrawerContent({
+  className,
+  maxHeight,
+  targetHeight,
+  style,
+  onFocus,
+  ...props
+}: MobileDrawerContentProps) {
   const max = Math.min(100, maxHeight ?? Math.max(80, targetHeight ?? 0));
   const target = targetHeight != null ? Math.min(100, targetHeight) : undefined;
 
@@ -127,11 +139,13 @@ function MobileDrawerContent({ className, maxHeight, targetHeight, style, onFocu
             onFocus?.(event);
             scrollToFocusedInput(event);
           }}
-          style={{
-            '--drawer-max-h': `${max}dvh`,
-            ...(target != null ? { '--drawer-h': `${target}dvh` } : {}),
-            ...(style as CSSProperties),
-          } as CSSProperties}
+          style={
+            {
+              '--drawer-max-h': `${max}dvh`,
+              ...(target != null ? { '--drawer-h': `${target}dvh` } : {}),
+              ...(style as CSSProperties),
+            } as CSSProperties
+          }
           className={cn(
             'portal-scope',
             'fixed! inset-x-0 bottom-(--virtual-keyboard-height,0px) z-modal mobile-sheet glass bg-menu-glass [--color-dialog:var(--color-menu-glass)] flex flex-col max-h-[min(var(--drawer-max-h),calc(100dvh-var(--safe-top,0px)-var(--virtual-keyboard-height,0px)-8px))] data-transitioning:transition-transform data-transitioning:duration-200 ease-out motion-reduce:transition-none',
@@ -147,8 +161,16 @@ function MobileDrawerContent({ className, maxHeight, targetHeight, style, onFocu
   );
 }
 
-function MobileDrawerOverlay({ className, ...props }: Omit<ComponentProps<typeof Base.Backdrop>, 'className'> & { className?: string }) {
-  return <Base.Backdrop {...props} className={cn('fixed inset-0 z-modal-overlay scrim-glass motion-sheet-scrim', className)} />;
+function MobileDrawerOverlay({
+  className,
+  ...props
+}: Omit<ComponentProps<typeof Base.Backdrop>, 'className'> & { className?: string }) {
+  return (
+    <Base.Backdrop
+      {...props}
+      className={cn('fixed inset-0 z-modal-overlay scrim-glass motion-sheet-scrim', className)}
+    />
+  );
 }
 
 function MobileDrawerItem({ className, ...props }: ComponentProps<'button'>) {
@@ -168,7 +190,12 @@ type ExtendDiv = ComponentProps<'div'> & { as?: ElementType };
 
 /** The heading above a section of rows. */
 function MobileDrawerSectionLabel({ as: Tag = 'div', className, ...props }: ExtendDiv) {
-  return <Tag {...props} className={cn('px-6 pb-2 text-xs font-medium text-ink-extra-muted', className)} />;
+  return (
+    <Tag
+      {...props}
+      className={cn('px-6 pb-2 text-xs font-medium text-ink-extra-muted', className)}
+    />
+  );
 }
 
 /** A tinted group of rows. */

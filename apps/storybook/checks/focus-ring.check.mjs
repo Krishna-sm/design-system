@@ -5,9 +5,21 @@ import { browser, finish, origin, test } from './harness.mjs';
 
 // One story per way a component asks for the outline.
 const STORIES = [
-  ['MaskReveal, focus-ring utility', 'parts-maskreveal--playground', '[class*="focus-visible:focus-ring"]'],
-  ['Resource detail fold, focus-ring utility', 'patterns-resource-detail--default', '[class*="focus-visible:focus-ring"]'],
-  ['EntityList row, outline utilities', 'lists-entitylist--default', '[tabindex="0"][class*="focus-visible:outline-2"]'],
+  [
+    'MaskReveal, focus-ring utility',
+    'parts-maskreveal--playground',
+    '[class*="focus-visible:focus-ring"]',
+  ],
+  [
+    'Resource detail fold, focus-ring utility',
+    'patterns-resource-detail--default',
+    '[class*="focus-visible:focus-ring"]',
+  ],
+  [
+    'EntityList row, outline utilities',
+    'lists-entitylist--default',
+    '[tabindex="0"][class*="focus-visible:outline-2"]',
+  ],
 ];
 
 const context = await browser.newContext({ viewport: { width: 1100, height: 800 } });
@@ -23,7 +35,11 @@ for (const [name, id, selector] of STORIES) {
     const got = await control.evaluate((element) => {
       element.focus();
       const style = getComputedStyle(element);
-      return { keyboard: element.matches(':focus-visible'), style: style.outlineStyle, width: style.outlineWidth };
+      return {
+        keyboard: element.matches(':focus-visible'),
+        style: style.outlineStyle,
+        width: style.outlineWidth,
+      };
     });
     await page.close();
     return [got.keyboard && got.style === 'solid' && got.width === '2px', got];

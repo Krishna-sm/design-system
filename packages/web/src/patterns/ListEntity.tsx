@@ -156,7 +156,8 @@ export function ListEntity({
       onPointerMove={(event) => {
         onPointerMove?.(event);
         const state = press.current;
-        if (state && Math.hypot(event.clientX - state.x, event.clientY - state.y) > 8) cancelPress();
+        if (state && Math.hypot(event.clientX - state.x, event.clientY - state.y) > 8)
+          cancelPress();
       }}
       onPointerUp={(event) => {
         onPointerUp?.(event);
@@ -190,7 +191,8 @@ export function ListEntity({
             onChange={(next) => onSelectedChange(next)}
             className={cn(
               'absolute',
-              !showCheck && 'invisible not-touch:group-hover/row:visible group-focus-visible/row:visible'
+              !showCheck &&
+                'invisible not-touch:group-hover/row:visible group-focus-visible/row:visible'
             )}
           >
             <Checkbox.Control
@@ -240,10 +242,18 @@ export function ListEntity({
           {people.slice(0, 3).map(({ name, src }) => (
             <Avatar key={name} size="sm">
               {src && <Avatar.Image src={src} alt="" />}
-              <Avatar.Fallback>{name.split(' ').slice(0, 2).map((word) => word[0]).join('')}</Avatar.Fallback>
+              <Avatar.Fallback>
+                {name
+                  .split(' ')
+                  .slice(0, 2)
+                  .map((word) => word[0])
+                  .join('')}
+              </Avatar.Fallback>
             </Avatar>
           ))}
-          {people.length > 3 && <AvatarGroup.Count size="sm">+{people.length - 3}</AvatarGroup.Count>}
+          {people.length > 3 && (
+            <AvatarGroup.Count size="sm">+{people.length - 3}</AvatarGroup.Count>
+          )}
         </AvatarGroup>
       )}
       {time && (

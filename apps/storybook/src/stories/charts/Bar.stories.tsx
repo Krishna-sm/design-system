@@ -35,7 +35,10 @@ export const Default: Story = { render: () => <FuelSold data={SALES} marks={MARK
 
 export const Stacked: Story = { render: () => <FuelSold data={SALES} marks={MARKS} stacked /> };
 
-export const Phone: Story = { ...PHONE, render: () => <FuelSold data={SALES} marks={MARKS} stacked /> };
+export const Phone: Story = {
+  ...PHONE,
+  render: () => <FuelSold data={SALES} marks={MARKS} stacked />,
+};
 
 const PUMP_MARKS = [
   bar<Pump>({ y: 'petrol', label: 'Petrol' }),
@@ -45,6 +48,11 @@ const PUMP_MARKS = [
 
 export const Horizontal: Story = { render: () => <FuelSoldByPump marks={PUMP_MARKS} /> };
 
-export const HorizontalStacked: Story = { render: () => <FuelSoldByPump marks={PUMP_MARKS} stacked /> };
+export const HorizontalStacked: Story = {
+  render: () => <FuelSoldByPump marks={PUMP_MARKS} stacked />,
+};
 
-export const HorizontalPhone: Story = { ...PHONE, render: () => <FuelSoldByPump marks={PUMP_MARKS} stacked /> };
+export const HorizontalPhone: Story = {
+  ...PHONE,
+  render: () => <FuelSoldByPump marks={PUMP_MARKS} stacked />,
+};

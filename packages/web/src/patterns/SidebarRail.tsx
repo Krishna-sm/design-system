@@ -1,6 +1,6 @@
+import type { Icon } from '@phosphor-icons/react';
 import { Menu } from '@base-ui/react/menu';
 import { Toolbar } from '@base-ui/react/toolbar';
-import type { Icon } from '@phosphor-icons/react';
 import { type ReactNode, useContext } from 'react';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
@@ -24,7 +24,9 @@ export type RailItem = {
  * A glyph in the rail's footer: settings, help. It joins the rail's arrow-key
  * order. In the phone's More sheet it is a row: the glyph, then its label.
  */
-export function RailButton(props: Omit<Parameters<typeof Button>[0], 'size' | 'variant' | 'tooltipPlacement'>) {
+export function RailButton(
+  props: Omit<Parameters<typeof Button>[0], 'size' | 'variant' | 'tooltipPlacement'>
+) {
   if (useContext(RailFormContext) === 'sheet') {
     return (
       <MobileDrawer.Item onClick={props.onClick} className="[&_svg]:size-5 [&_svg]:text-ink-muted">
@@ -45,11 +47,25 @@ export function RailButton(props: Omit<Parameters<typeof Button>[0], 'size' | 'v
  * to its right. `children` are the menu's rows. In the phone's More sheet it
  * is a row with the name, opening the menu above it.
  */
-export function RailAccount({ name, src, children }: { name: string; src?: string; children: ReactNode }) {
+export function RailAccount({
+  name,
+  src,
+  children,
+}: {
+  name: string;
+  src?: string;
+  children: ReactNode;
+}) {
   const avatar = (
     <Avatar aria-hidden>
       {src && <Avatar.Image src={src} alt="" />}
-      <Avatar.Fallback>{name.split(' ').slice(0, 2).map((word) => word[0]).join('')}</Avatar.Fallback>
+      <Avatar.Fallback>
+        {name
+          .split(' ')
+          .slice(0, 2)
+          .map((word) => word[0])
+          .join('')}
+      </Avatar.Fallback>
     </Avatar>
   );
   if (useContext(RailFormContext) === 'sheet') {
@@ -66,7 +82,9 @@ export function RailAccount({ name, src, children }: { name: string; src?: strin
   return (
     <Dropdown placement="right-end">
       <Toolbar.Button
-        render={<Dropdown.Trigger variant="ghost" size="icon-md" label={name} tooltipPlacement="right" />}
+        render={
+          <Dropdown.Trigger variant="ghost" size="icon-md" label={name} tooltipPlacement="right" />
+        }
       >
         {avatar}
       </Toolbar.Button>
@@ -93,14 +111,27 @@ export type SidebarRailProps = {
  * Arrow keys move between glyphs. On touch the same items become a
  * `BottomNav` along the bottom of the screen.
  */
-export function SidebarRail({ items, activeId, onSelect, mark, footer, className }: SidebarRailProps) {
+export function SidebarRail({
+  items,
+  activeId,
+  onSelect,
+  mark,
+  footer,
+  className,
+}: SidebarRailProps) {
   const touch = useTouch();
-  if (touch) return <BottomNav items={items} activeId={activeId} onSelect={onSelect} mark={mark} footer={footer} />;
+  if (touch)
+    return (
+      <BottomNav
+        items={items}
+        activeId={activeId}
+        onSelect={onSelect}
+        mark={mark}
+        footer={footer}
+      />
+    );
   return (
-    <nav
-      aria-label="Main"
-      className={cn('flex h-full w-14 shrink-0 flex-col bg-page', className)}
-    >
+    <nav aria-label="Main" className={cn('flex h-full w-14 shrink-0 flex-col bg-page', className)}>
       {mark && (
         <div className="flex h-12 shrink-0 items-center justify-center [&_svg]:size-6">{mark}</div>
       )}
