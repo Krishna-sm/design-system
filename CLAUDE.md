@@ -55,4 +55,4 @@ apps/storybook/ (@base-ds/storybook)
 - Icons are `@phosphor-icons/react`. A component sizes them with `[&_svg]:size-*`.
 - A story file opens with a doc comment that says what the component is for.
 - A detail page composes `ResourceDetail` and `PropertyGrid`; extend a part with a prop or slot rather than redrawing the layout.
-- React 19: no `forwardRef` (`ref` is a regular prop), no `MutableRefObject` (use `RefObject` or `Ref`), and render `<Context>` directly instead of `<Context.Provider>`.
+- React 19: no `forwardRef` (`ref` is a regular prop), no `MutableRefObject` (use `RefObject` or `Ref`), no `element.ref` (use `element.props.ref`), and render `<Context>` directly instead of `<Context.Provider>`.

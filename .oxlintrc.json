@@ -48,6 +48,7 @@
     ],
     "react19/no-context-provider": "error",
     "react19/no-react-namespace-deprecated": "error",
+    "react19/no-element-ref": "error",
     "react/no-string-refs": "error",
     "react/no-find-dom-node": "error",
     "react/no-is-mounted": "error",
