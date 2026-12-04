@@ -1,24 +1,8 @@
-import type { ComponentProps } from 'react';
-import { describe, expect, it, mock } from 'bun:test';
+import './rn-mock.tsx';
+import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { HUE_NAMES } from '@base-ds/tokens';
 import { getTokensForTheme } from '@base-ds/tokens/native';
-
-mock.module('react-native', () => ({
-  Text: ({
-    style,
-    numberOfLines,
-    ...props
-  }: ComponentProps<'span'> & { style?: unknown; numberOfLines?: number }) => (
-    <span
-      data-rn-text=""
-      data-number-of-lines={numberOfLines}
-      data-style={JSON.stringify(style)}
-      {...props}
-    />
-  ),
-  useColorScheme: () => 'dark',
-}));
 
 const { ThemeProvider } = await import('@base-ds/tokens/react-native');
 const { Text, TEXT_VARIANTS, TEXT_WEIGHTS, resolveTextStyle } =

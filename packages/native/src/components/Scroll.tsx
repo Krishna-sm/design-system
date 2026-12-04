@@ -1,0 +1,40 @@
+import type { ComponentRef, Ref } from 'react';
+import { ScrollView, type ScrollViewProps, StyleSheet } from 'react-native';
+
+export type ScrollProps = ScrollViewProps & {
+  ref?: Ref<ComponentRef<typeof ScrollView>>;
+  /** Ref forwarded to the underlying `ScrollView`, matching `@base-ds/web`'s `scrollRef`. */
+  scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
+};
+
+/**
+ * A vertical scroller that fills its parent without reserving gutter space
+ * for a persistent scrollbar.
+ */
+export function Scroll({
+  scrollRef,
+  ref,
+  showsVerticalScrollIndicator = false,
+  style,
+  children,
+  ...props
+}: ScrollProps) {
+  return (
+    <ScrollView
+      ref={scrollRef ?? ref}
+      showsVerticalScrollIndicator={showsVerticalScrollIndicator}
+      {...props}
+      style={[styles.base, style]}
+    >
+      {children}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: {
+    flex: 1,
+    minHeight: 0,
+    minWidth: 0,
+  },
+});

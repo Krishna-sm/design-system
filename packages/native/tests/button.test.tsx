@@ -1,64 +1,12 @@
-import type { ComponentProps, ReactNode } from 'react';
-import { describe, expect, it, mock } from 'bun:test';
+import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getTokensForTheme } from '@base-ds/tokens/native';
-
-let mockPressed = false;
-
-mock.module('react-native', () => ({
-  Text: ({
-    style,
-    numberOfLines,
-    ...props
-  }: ComponentProps<'span'> & { style?: unknown; numberOfLines?: number }) => (
-    <span
-      data-rn-text=""
-      data-number-of-lines={numberOfLines}
-      data-style={JSON.stringify(style)}
-      {...props}
-    />
-  ),
-  Pressable: ({
-    children,
-    style,
-    disabled,
-    accessibilityRole,
-    accessibilityState,
-  }: {
-    children?: ReactNode | ((state: { pressed: boolean }) => ReactNode);
-    style?: unknown;
-    disabled?: boolean;
-    accessibilityRole?: string;
-    accessibilityState?: { disabled?: boolean; busy?: boolean };
-  }) => {
-    const state = { pressed: mockPressed };
-    const resolvedStyle = typeof style === 'function' ? style(state) : style;
-    const resolvedChildren = typeof children === 'function' ? children(state) : children;
-    return (
-      <button
-        type="button"
-        disabled={disabled}
-        data-role={accessibilityRole}
-        data-disabled={String(Boolean(accessibilityState?.disabled))}
-        data-busy={String(Boolean(accessibilityState?.busy))}
-        data-style={JSON.stringify(resolvedStyle)}
-      >
-        {resolvedChildren}
-      </button>
-    );
-  },
-  ActivityIndicator: ({ size, color }: { size?: string | number; color?: string }) => (
-    <span data-spinner="" data-size={String(size)} data-color={color} />
-  ),
-  StyleSheet: {
-    create: <T extends Record<string, unknown>>(styles: T) => styles,
-  },
-  useColorScheme: () => 'dark',
-}));
+import { rnMockState } from './rn-mock.tsx';
 
 const { ThemeProvider } = await import('@base-ds/tokens/react-native');
 const { Button, BUTTON_VARIANTS, ButtonIcon, ButtonSpinner, ButtonText, resolveButtonColors } =
   await import('../src/components/Button.tsx');
+const { ButtonGroup, ButtonGroupDivider } = await import('../src/components/ButtonGroup.tsx');
 
 function MockPhosphor({
   size,
@@ -74,7 +22,7 @@ function MockPhosphor({
 
 describe('Button', () => {
   it('gives ButtonText, ButtonIcon, and ButtonSpinner the expected color in every variant across both themes', () => {
-    mockPressed = false;
+    rnMockState.pressed = false;
     for (const themeName of ['dark', 'light'] as const) {
       const tokens = getTokensForTheme(themeName);
       const expectedForegroundByVariant = {
@@ -106,7 +54,7 @@ describe('Button', () => {
 
   it('updates ButtonText and ButtonIcon colors when pressed for ghost and outlined variants', () => {
     const dark = getTokensForTheme('dark');
-    mockPressed = true;
+    rnMockState.pressed = true;
     try {
       for (const variant of ['ghost', 'outlined'] as const) {
         const html = renderToStaticMarkup(
@@ -122,7 +70,7 @@ describe('Button', () => {
         expect(html).toContain(`&quot;color&quot;:&quot;${dark.colors.ink}&quot;`);
       }
     } finally {
-      mockPressed = false;
+      rnMockState.pressed = false;
     }
   });
 
@@ -192,5 +140,35 @@ describe('Button', () => {
     );
     expect(loadingHtml).toContain('data-disabled="true"');
     expect(loadingHtml).toContain('data-busy="true"');
+  });
+
+  it('inherits ButtonGroup variant and size, flattens inner borders/radii, and renders dividers', () => {
+    const dark = getTokensForTheme('dark');
+    const html = renderToStaticMarkup(
+      <ThemeProvider theme="dark">
+        <ButtonGroup variant="accent" size="sm" accessibilityLabel="Range">
+          <Button>
+            <ButtonText>Day</ButtonText>
+          </Button>
+          <ButtonGroupDivider />
+          <Button variant="danger">
+            <ButtonText>Clear</ButtonText>
+          </Button>
+        </ButtonGroup>
+      </ThemeProvider>
+    );
+
+    expect(html).toContain('data-role="group"');
+    expect(html).toContain('aria-label="Range"');
+    expect(html).toContain(dark.colors.accentInk);
+    expect(html).toContain(dark.colors.failureInk);
+    expect(html).toContain('&quot;borderWidth&quot;:0');
+    expect(html).toContain('&quot;borderRadius&quot;:0');
+  });
+
+  it('throws when ButtonGroupDivider renders outside ButtonGroup', () => {
+    expect(() => renderToStaticMarkup(<ButtonGroupDivider />)).toThrow(
+      '<ButtonGroup> part must be rendered inside <ButtonGroup>.'
+    );
   });
 });
