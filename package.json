@@ -11,11 +11,13 @@
     "storybook": "bun run --cwd apps/storybook storybook",
     "build-storybook": "bun run --cwd apps/storybook build-storybook",
     "typecheck": "bun run --filter '*' typecheck",
+    "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
   "devDependencies": {
     "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^5.9"
   }
 }
