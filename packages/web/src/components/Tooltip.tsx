@@ -38,7 +38,15 @@ export function tooltipClasses(options: TooltipClassOptions = {}): string {
  *   <Button>…</Button>
  * </Tooltip>
  */
-export function Tooltip({ children, label, shortcut, placement = 'bottom', as = 'div', className, disabled }: TooltipProps) {
+export function Tooltip({
+  children,
+  label,
+  shortcut,
+  placement = 'bottom',
+  as = 'div',
+  className,
+  disabled,
+}: TooltipProps) {
   const shortcuts = shortcut == null ? [] : Array.isArray(shortcut) ? shortcut : [shortcut];
   const Wrapper = as;
   return (
@@ -52,7 +60,12 @@ export function Tooltip({ children, label, shortcut, placement = 'bottom', as = 
         {children}
       </Base.Trigger>
       <Base.Portal>
-        <Base.Positioner {...fromPlacement(placement)} sideOffset={4} collisionPadding={16} className="z-tool-tip">
+        <Base.Positioner
+          {...fromPlacement(placement)}
+          sideOffset={4}
+          collisionPadding={16}
+          className="z-tool-tip"
+        >
           <Base.Popup className="z-tool-tip max-w-[calc(100vw-32px)]">
             <Surface className={tooltipClasses()} depth={3}>
               <div className="flex flex-row items-center gap-2">
@@ -62,7 +75,9 @@ export function Tooltip({ children, label, shortcut, placement = 'bottom', as = 
                     {shortcuts.map((keys, index) => (
                       <Fragment key={index}>
                         <Hotkey shortcut={keys} variant="inline" />
-                        {index < shortcuts.length - 1 && <span className="text-ink-extra-muted">then</span>}
+                        {index < shortcuts.length - 1 && (
+                          <span className="text-ink-extra-muted">then</span>
+                        )}
                       </Fragment>
                     ))}
                   </div>

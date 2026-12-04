@@ -3,8 +3,8 @@ import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/roboto-mono';
 import './storybook.css';
 import './docs.css';
-import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import type { Decorator, Preview } from '@storybook/react-vite';
+import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import { useEffect, useState } from 'react';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import { themes } from 'storybook/theming';
@@ -47,10 +47,13 @@ type Theme = 'dark' | 'light';
  * on <html>.
  */
 function ThemedDocs(props: DocsContainerProps) {
-  const store = (props.context as unknown as { store: { userGlobals: { get: () => { theme?: Theme } } } }).store;
+  const store = (
+    props.context as unknown as { store: { userGlobals: { get: () => { theme?: Theme } } } }
+  ).store;
   const [theme, setTheme] = useState<Theme>(store.userGlobals.get().theme ?? 'dark');
   useEffect(() => {
-    const onUpdate = ({ globals }: { globals: { theme?: Theme } }) => setTheme(globals.theme ?? 'dark');
+    const onUpdate = ({ globals }: { globals: { theme?: Theme } }) =>
+      setTheme(globals.theme ?? 'dark');
     props.context.channel.on(GLOBALS_UPDATED, onUpdate);
     return () => props.context.channel.off(GLOBALS_UPDATED, onUpdate);
   }, [props.context.channel]);
@@ -83,7 +86,17 @@ export default {
     backgrounds: { disable: true },
     options: {
       storySort: {
-        order: ['Principles', 'Copy', 'Foundations', 'Primitives', 'Forms', 'Menus', 'Parts', 'Lists', 'Patterns'],
+        order: [
+          'Principles',
+          'Copy',
+          'Foundations',
+          'Primitives',
+          'Forms',
+          'Menus',
+          'Parts',
+          'Lists',
+          'Patterns',
+        ],
       },
     },
   },

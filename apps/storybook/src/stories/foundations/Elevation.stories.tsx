@@ -18,11 +18,22 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** A depth-aware box with a hairline, the shape these stories draw depth with. */
-function Panel({ depth, className, children }: { depth: Depth; className?: string; children: ReactNode }) {
+function Panel({
+  depth,
+  className,
+  children,
+}: {
+  depth: Depth;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
     <Layer depth={depth}>
       <div
-        className={cn('relative rounded-md overflow-clip size-full grid min-h-0 min-w-0 bg-panel', className)}
+        className={cn(
+          'relative rounded-md overflow-clip size-full grid min-h-0 min-w-0 bg-panel',
+          className
+        )}
         style={{
           border: 'var(--app-border-width, 0.5px) solid var(--color-edge)',
           gridTemplateAreas: '"header" "toolbar" "body" "footer"',
@@ -52,7 +63,10 @@ function PanelHeader({ className, children }: { className?: string; children: Re
 
 function PanelBody({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn('relative min-h-0 min-w-0 overflow-clip', className)} style={{ gridArea: 'body' }}>
+    <div
+      className={cn('relative min-h-0 min-w-0 overflow-clip', className)}
+      style={{ gridArea: 'body' }}
+    >
       {children}
     </div>
   );
@@ -146,8 +160,14 @@ export const Scrim: Story = {
     <div className="relative h-64 overflow-hidden rounded-xl border border-edge-muted">
       <div className="grid h-full grid-cols-3 gap-2 p-3">
         {['write', 'task', 'chat', 'pdf', 'code', 'note'].map((entity) => (
-          <div key={entity} className="flex items-center gap-2 rounded-lg bg-panel p-3 text-sm text-ink-muted">
-            <span className="size-2 rounded-full" style={{ backgroundColor: `var(--color-${entity})` }} />
+          <div
+            key={entity}
+            className="flex items-center gap-2 rounded-lg bg-panel p-3 text-sm text-ink-muted"
+          >
+            <span
+              className="size-2 rounded-full"
+              style={{ backgroundColor: `var(--color-${entity})` }}
+            />
             {entity}
           </div>
         ))}

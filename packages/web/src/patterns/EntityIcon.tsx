@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import {
   Bell,
   CheckSquare,
@@ -13,7 +14,6 @@ import {
   VideoCamera,
   Waveform,
 } from '@phosphor-icons/react';
-import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
 export const ENTITY_KINDS = [
@@ -39,17 +39,37 @@ export type EntityKind = (typeof ENTITY_KINDS)[number];
  * A plain file stays neutral.
  */
 export const ENTITY: Record<EntityKind, { icon: Icon; name: string; ink: string; tile: string }> = {
-  document: { icon: FileText, name: 'Document', ink: 'text-blue', tile: 'bg-blue-bg text-blue-ink' },
+  document: {
+    icon: FileText,
+    name: 'Document',
+    ink: 'text-blue',
+    tile: 'bg-blue-bg text-blue-ink',
+  },
   file: { icon: File, name: 'File', ink: 'text-ink-muted', tile: 'bg-hover text-ink-muted' },
   image: { icon: Image, name: 'Image', ink: 'text-orange', tile: 'bg-orange-bg text-orange-ink' },
-  video: { icon: VideoCamera, name: 'Video', ink: 'text-violet', tile: 'bg-violet-bg text-violet-ink' },
+  video: {
+    icon: VideoCamera,
+    name: 'Video',
+    ink: 'text-violet',
+    tile: 'bg-violet-bg text-violet-ink',
+  },
   audio: { icon: Waveform, name: 'Audio', ink: 'text-pink', tile: 'bg-pink-bg text-pink-ink' },
   folder: { icon: Folder, name: 'Folder', ink: 'text-amber', tile: 'bg-amber-bg text-amber-ink' },
   task: { icon: CheckSquare, name: 'Task', ink: 'text-green', tile: 'bg-green-bg text-green-ink' },
   call: { icon: Phone, name: 'Call', ink: 'text-teal', tile: 'bg-teal-bg text-teal-ink' },
-  reminder: { icon: Bell, name: 'Reminder', ink: 'text-yellow', tile: 'bg-yellow-bg text-yellow-ink' },
+  reminder: {
+    icon: Bell,
+    name: 'Reminder',
+    ink: 'text-yellow',
+    tile: 'bg-yellow-bg text-yellow-ink',
+  },
   pdf: { icon: FilePdf, name: 'PDF', ink: 'text-red', tile: 'bg-red-bg text-red-ink' },
-  spreadsheet: { icon: Table, name: 'Spreadsheet', ink: 'text-lime', tile: 'bg-lime-bg text-lime-ink' },
+  spreadsheet: {
+    icon: Table,
+    name: 'Spreadsheet',
+    ink: 'text-lime',
+    tile: 'bg-lime-bg text-lime-ink',
+  },
   link: { icon: LinkSimple, name: 'Link', ink: 'text-cyan', tile: 'bg-cyan-bg text-cyan-ink' },
 };
 
@@ -73,7 +93,9 @@ export function EntityIcon({ kind, variant = 'glyph', className, ...props }: Ent
       {...props}
       className={cn(
         'inline-flex shrink-0 items-center justify-center',
-        variant === 'glyph' ? cn('size-4 [&_svg]:size-4', ink) : cn('size-10 rounded-full [&_svg]:size-5', tile),
+        variant === 'glyph'
+          ? cn('size-4 [&_svg]:size-4', ink)
+          : cn('size-10 rounded-full [&_svg]:size-5', tile),
         className
       )}
     >

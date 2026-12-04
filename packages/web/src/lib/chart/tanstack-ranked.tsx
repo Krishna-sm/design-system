@@ -1,9 +1,9 @@
-import { useMemo, useRef } from 'react';
+import type { PlotSeries } from './tanstack';
 import { barX, defineChart, group, type ChartFocusStrategy } from '@tanstack/charts';
 import { Chart as VendorChart } from '@tanstack/charts/react/core';
 import { scaleBand } from '@tanstack/charts/scales/band';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
-import type { PlotSeries } from './tanstack';
+import { useMemo, useRef } from 'react';
 import { RENDERER, chartMotion, useChartMount } from './tanstack-motion';
 
 /**
@@ -53,7 +53,14 @@ export type RankedPlotProps = {
   onActivate: (category: string) => void;
 };
 
-type Bar = { category: string; series: string; color: string; from: number; to: number; freeEnd: boolean };
+type Bar = {
+  category: string;
+  series: string;
+  color: string;
+  from: number;
+  to: number;
+  freeEnd: boolean;
+};
 
 const TOP = 4;
 const AXIS_ROOM = 28;
@@ -67,14 +74,21 @@ const FREE_END_RADIUS = [0, 4, 4, 0] as const;
  * length. A row is the unit here: the pointer takes the row it is in, and the
  * arrow keys walk the rows top to bottom.
  */
-function focusRows(categories: readonly string[], rowHeight: number): ChartFocusStrategy<Bar, number, string> {
+function focusRows(
+  categories: readonly string[],
+  rowHeight: number
+): ChartFocusStrategy<Bar, number, string> {
   return {
     resolve: (points, { y }) => {
       const category = categories[Math.floor((y - TOP) / rowHeight)];
       return points.filter((point) => point.yValue === category);
     },
-    group: (points, { point }) => [point, ...points.filter((other) => other.yValue === point.yValue && other !== point)],
-    navigation: (points) => categories.flatMap((category) => points.find((point) => point.yValue === category) ?? []),
+    group: (points, { point }) => [
+      point,
+      ...points.filter((other) => other.yValue === point.yValue && other !== point),
+    ],
+    navigation: (points) =>
+      categories.flatMap((category) => points.find((point) => point.yValue === category) ?? []),
   };
 }
 
@@ -133,7 +147,9 @@ export function RankedPlot(props: RankedPlotProps) {
               key: (bar) => `${bar.series}:${bar.category}`,
               fill: (bar) => bar.color,
               radius: (bar) => (bar.freeEnd ? FREE_END_RADIUS : 0),
-              ...(stacked ? { maxThickness: STACKED_THICKNESS } : { layout: group({ scale: sideBySide }) }),
+              ...(stacked
+                ? { maxThickness: STACKED_THICKNESS }
+                : { layout: group({ scale: sideBySide }) }),
             }),
           ],
           scales: {
@@ -169,7 +185,13 @@ export function RankedPlot(props: RankedPlotProps) {
   }, [categories, series, stacked, max, ticks, layout]);
 
   const mount = useChartMount();
-  if (!mount.ready) return <div ref={mount.holder} style={{ height: TOP + categories.length * layout.rowHeight + AXIS_ROOM }} />;
+  if (!mount.ready)
+    return (
+      <div
+        ref={mount.holder}
+        style={{ height: TOP + categories.length * layout.rowHeight + AXIS_ROOM }}
+      />
+    );
 
   return (
     <VendorChart
@@ -189,7 +211,8 @@ export function RankedPlot(props: RankedPlotProps) {
           followed.current = surface;
           surface.subscribePresentationPoints?.((points) => {
             const ends = new Map<string, number>();
-            for (const point of points) ends.set(point.yValue, Math.max(ends.get(point.yValue) ?? 0, point.x));
+            for (const point of points)
+              ends.set(point.yValue, Math.max(ends.get(point.yValue) ?? 0, point.x));
             latest.current.onEnds(ends);
           });
         }

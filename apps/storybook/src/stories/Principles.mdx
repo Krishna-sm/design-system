@@ -23,6 +23,7 @@ The document, the list and the record are what the user came for. Navigation, to
 **Why.** Chrome that competes with content makes every screen feel busy. A quiet frame lets the one strong element on the screen be the content.
 
 **How.**
+
 - Chrome text is `text-ink-muted` or `text-ink-subtle`. Content text is `text-ink`.
 - Toolbar and rail actions are `ghost` buttons. Only the icon shows until hover.
 - The canvas is one `bg-panel` pane. The window around it is `bg-page`.
@@ -36,6 +37,7 @@ A surface nearer the user is one shade lighter. The window is the darkest step, 
 **Why.** Hand-picked grays drift apart across screens and break in the other theme. A depth ladder stays consistent and flips correctly between Dark and Light.
 
 **How.**
+
 - `bg-page` is the window. `bg-panel` is the canvas.
 - `Layer depth={n}` sets the depth for everything inside it. `bg-surface` and `bg-inset` follow the nearest depth.
 - `Card` takes the depth around it, and its hairline edge carries it. `Card variant="filled"` paints `bg-surface`; give it `depth` or `offset` to step it nearer.
@@ -50,6 +52,7 @@ Neutral roles carry the interface: `ink`, `edge`, `surface`, `accent`. A hue app
 **Why.** When color always means something, the user can read a screen before they read the words. Decorative color spends that signal.
 
 **How.**
+
 - Use role utilities only, never a palette step such as `--gray-280`.
 - Status has its own names: `success`, `failure`, `warning`. A document is `write`.
 - A person or a label gets a stable hue from its name with `hashHue()` in `packages/web/src/lib/hue.ts`. The same name gets the same color everywhere, with nothing stored.
@@ -61,6 +64,7 @@ The twelve hues share one lightness and one chroma. Only the angle turns. A labe
 **Why.** Even hues let a list of tags read as a set. A saturated red next to a pale teal would rank the tags by accident.
 
 **How.**
+
 - `<hue>` is the fill, `<hue>-bg` the tint, `<hue>-ink` the readable text on that tint.
 - The hue swaps between the two themes: a bright step on dark surfaces, a deeper step on light ones. You do not write that. The theme does it.
 - A solid fill is for a dot or a small mark. The `cta` is the only solid button.
@@ -74,6 +78,7 @@ Menus, popovers, selects, dialogs, sheets and toasts float above the page. They 
 **Why.** Glass tells the user "this is temporary and above your work". Flat hairlines tell them "this is part of the page". Mixing the two blurs that line.
 
 **How.**
+
 - A floating surface is `glass bg-menu-glass border border-edge-muted`.
 - Off touch, glass skips the blur and `bg-menu-glass` turns solid. The rim and the shadow stay.
 - Borders are 0.5px hairlines, 1px on iOS.
@@ -88,6 +93,7 @@ A screen has one next step. That step is the `cta`. Other actions step down: `ac
 **Why.** Two loud buttons make the user stop and compare. One loud button makes the choice for them.
 
 **How.**
+
 - One `cta` per screen. A temporary bar, such as the unsaved-changes bar, may add a second while it is up.
 - Destructive actions are `danger` and ask first with `confirmDialog()`.
 
@@ -100,6 +106,7 @@ Controls come in fixed heights: 24px for `sm` and 32px for `md`. In touch mode a
 **Why.** Mixed sizes in one row look careless when their tops align and their centers do not. Fixed heights let any two controls sit side by side.
 
 **How.**
+
 - Use `size="sm"` or `size="md"`. Do not set a height by hand.
 - A component sizes its icons with `[&_svg]:size-*`, so an icon in a button always fits.
 - Use `items-center` on a row of mixed parts.
@@ -113,6 +120,7 @@ Motion tells the user what changed and where it came from. A menu grows from its
 **Why.** Motion that performs makes the user wait. Motion that confirms makes the change easy to follow.
 
 **How.**
+
 - Popups use `menu-open-animation`, dialogs `dialog-content-open-animation`, scrims `dialog-overlay-open-animation`, the phone sheet `motion-sheet`.
 - They run 120 to 160ms on a fast-out curve and play once as the element mounts.
 - Reduced motion turns every transition off. See **Foundations / Motion** to replay each one.
@@ -124,6 +132,7 @@ A phone gets its own form of each screen. Controls grow, dialogs become sheets t
 **Why.** A layout shrunk to fit a phone keeps desktop targets and hover menus that a thumb cannot use.
 
 **How.**
+
 - `<html data-touch-device="true">` turns on touch mode. Style it with the `touch:` and `not-touch:` variants, or read it with `useTouch()`.
 - Buttons grow to at least 36px.
 - `Dialog` and `ConfirmDialog` render as a `MobileDrawer` sheet. Bars clear the safe area.
@@ -132,13 +141,13 @@ A phone gets its own form of each screen. Controls grow, dialogs become sheets t
 
 ## How a component is built
 
-| Layer | Owns | Where |
-|---|---|---|
-| Base UI | behavior: focus, keyboard, dismissal, positioning, accessibility | `@base-ui/react/*` |
-| Tokens | every color, shadow, layer, motion and the touch variant | `packages/web/src/styles/tokens.css` |
-| Component | the look, the variants and the sizes, in one file | `packages/web/src/components/*` |
-| Pattern | a composition of components for one kind of screen | `packages/web/src/patterns/*` |
-| Story | sample data and the composition, nothing else | `apps/storybook/src/stories/*` |
+| Layer     | Owns                                                             | Where                                |
+| --------- | ---------------------------------------------------------------- | ------------------------------------ |
+| Base UI   | behavior: focus, keyboard, dismissal, positioning, accessibility | `@base-ui/react/*`                   |
+| Tokens    | every color, shadow, layer, motion and the touch variant         | `packages/web/src/styles/tokens.css` |
+| Component | the look, the variants and the sizes, in one file                | `packages/web/src/components/*`      |
+| Pattern   | a composition of components for one kind of screen               | `packages/web/src/patterns/*`        |
+| Story     | sample data and the composition, nothing else                    | `apps/storybook/src/stories/*`       |
 
 - A component wraps Base UI when Base UI has the behavior. It does not rebuild focus traps or keyboard handling.
 - Button variants are `ghost`, `outlined`, `accent`, `danger`, `cta`. Sizes are `sm` and `md`, with `icon-sm` and `icon-md`.

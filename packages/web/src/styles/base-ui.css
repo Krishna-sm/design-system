@@ -11,7 +11,9 @@
    data-starting-style / data-ending-style. */
 @utility motion-sheet {
   transform: translateY(var(--drawer-swipe-movement-y, 0px));
-  transition: translate 200ms ease-out, transform 200ms ease-out;
+  transition:
+    translate 200ms ease-out,
+    transform 200ms ease-out;
   &[data-starting-style],
   &[data-ending-style] {
     translate: 0 100%;
@@ -48,4 +50,3 @@
 .menu-open-animation {
   --kb-popper-content-transform-origin: var(--transform-origin);
 }
-

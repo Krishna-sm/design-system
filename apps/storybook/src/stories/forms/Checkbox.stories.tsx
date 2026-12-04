@@ -100,7 +100,10 @@ export const ListAffordances: Story = {
         <div className="flex flex-col">
           <span className="mb-1 font-mono text-xs text-ink-subtle">InlineCheckbox</span>
           {rows.map((row) => (
-            <div key={row} className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-ink">
+            <div
+              key={row}
+              className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-ink"
+            >
               <InlineCheckbox checked={row !== 'Sent'} />
               {row}
             </div>

@@ -1,7 +1,7 @@
 import { X } from '@phosphor-icons/react';
 import { Fragment, type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react';
-import { Scroll } from '@/components/Scroll';
 import { EmptyStatePanel, type EmptyStatePanelProps } from '@/components/EmptyStatePanel';
+import { Scroll } from '@/components/Scroll';
 import { Toolbar } from '@/components/Toolbar';
 import { cn } from '@/lib/cn';
 import { type ListDensity, ListEntity, type ListEntityProps } from './ListEntity';
@@ -96,7 +96,8 @@ export function EntityList({
     else if (event.key === 'Home') focusRow(0);
     else if (event.key === 'End') focusRow(flat.length - 1);
     else if (event.key === 'Enter' && current) onOpen?.(current.id);
-    else if (event.key === 'x' && current && onSelectedChange) toggle(current.id, !selected?.has(current.id));
+    else if (event.key === 'x' && current && onSelectedChange)
+      toggle(current.id, !selected?.has(current.id));
     else if (event.key === 'Escape' && count > 0) onSelectedChange?.(new Set());
     else return;
     event.preventDefault();
@@ -105,7 +106,11 @@ export function EntityList({
   if (items.length === 0) {
     return (
       <div className={cn('flex min-h-0 flex-1 flex-col', className)}>
-        <EmptyStatePanel centered {...(empty.kind || empty.graphic ? {} : { kind: 'no-items' })} {...empty} />
+        <EmptyStatePanel
+          centered
+          {...(empty.kind || empty.graphic ? {} : { kind: 'no-items' })}
+          {...empty}
+        />
       </div>
     );
   }
@@ -155,7 +160,11 @@ export function EntityList({
                     onFocus={() => setFocusId(id)}
                   />
                 );
-                return renderRow ? <Fragment key={id}>{renderRow({ id, ...item }, row)}</Fragment> : row;
+                return renderRow ? (
+                  <Fragment key={id}>{renderRow({ id, ...item }, row)}</Fragment>
+                ) : (
+                  row
+                );
               })}
             </div>
           ))}
@@ -173,7 +182,11 @@ export function EntityList({
               </>
             )}
             <Toolbar.Divider />
-            <Toolbar.Button label="Clear selection" shortcut="Esc" onClick={() => onSelectedChange?.(new Set())}>
+            <Toolbar.Button
+              label="Clear selection"
+              shortcut="Esc"
+              onClick={() => onSelectedChange?.(new Set())}
+            >
               <X />
             </Toolbar.Button>
           </Toolbar>

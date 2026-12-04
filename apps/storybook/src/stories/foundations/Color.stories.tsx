@@ -145,7 +145,10 @@ export const EntityColors: Story = {
           key={entity}
           className="flex items-center gap-1.5 rounded-lg border border-edge-muted px-2 py-1 text-sm text-ink-muted"
         >
-          <span className="size-2 rounded-full" style={{ backgroundColor: `var(--color-${entity})` }} />
+          <span
+            className="size-2 rounded-full"
+            style={{ backgroundColor: `var(--color-${entity})` }}
+          />
           {entity}
         </span>
       ))}

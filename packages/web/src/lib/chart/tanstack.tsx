@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { scaleTime } from 'd3-scale';
-import { curveMonotoneX } from 'd3-shape';
+import type { ChartWindow } from './window';
 import { areaY, defineChart, lineY } from '@tanstack/charts';
-import { decorative } from '@tanstack/charts/mark/decorative';
 import { d3Curve } from '@tanstack/charts/d3/shape';
+import { decorative } from '@tanstack/charts/mark/decorative';
 import { RendererChart as VendorChart } from '@tanstack/charts/react/tooltip';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { tooltip } from '@tanstack/charts/tooltip';
+import { scaleTime } from 'd3-scale';
+import { curveMonotoneX } from 'd3-shape';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { timeBars } from './tanstack-bars';
 import { RENDERER, chartMotion, useChartMount } from './tanstack-motion';
-import type { ChartWindow } from './window';
 
 /**
  * TanStack Charts is known only to the files named `tanstack*`. This one draws
@@ -125,11 +125,28 @@ export function Plot(props: PlotProps) {
                 ...(mark === 'area'
                   ? series.map((s, i) =>
                       decorative(
-                        areaY(rows(s), { id: `${s.id} fill`, x: 'x', y1: 'floor', y2: 'top', fill: `url(#fill-${i})`, fillOpacity: 1, curve: CURVE }),
-                      ),
+                        areaY(rows(s), {
+                          id: `${s.id} fill`,
+                          x: 'x',
+                          y1: 'floor',
+                          y2: 'top',
+                          fill: `url(#fill-${i})`,
+                          fillOpacity: 1,
+                          curve: CURVE,
+                        })
+                      )
                     )
                   : []),
-                ...series.map((s) => lineY(rows(s), { id: s.id, x: 'x', y: 'top', stroke: s.color, strokeWidth: 2, curve: CURVE })),
+                ...series.map((s) =>
+                  lineY(rows(s), {
+                    id: s.id,
+                    x: 'x',
+                    y: 'top',
+                    stroke: s.color,
+                    strokeWidth: 2,
+                    curve: CURVE,
+                  })
+                ),
               ],
         gradients:
           mark === 'area'
@@ -152,7 +169,9 @@ export function Plot(props: PlotProps) {
               line: { stroke: 'var(--color-edge)' },
               // Zoomed in, a time scale would tick between the rows and repeat a day; the rows themselves are the ticks.
               ticks: {
-                ...(mark === 'bar' || inView.length <= MAX_ROW_TICKS ? { values: inView.map(toX) } : { spacing: 96 }),
+                ...(mark === 'bar' || inView.length <= MAX_ROW_TICKS
+                  ? { values: inView.map(toX) }
+                  : { spacing: 96 }),
                 size: 0,
                 padding: 10,
                 format: (value: unknown) => latest.current.formatTick(Number(value)),
@@ -175,7 +194,12 @@ export function Plot(props: PlotProps) {
           },
         },
         clip: true,
-        motion: props.animate ? chartMotion(() => entering.current, () => mark === 'line') : false,
+        motion: props.animate
+          ? chartMotion(
+              () => entering.current,
+              () => mark === 'line'
+            )
+          : false,
         margin: { right: marginRight },
         focus: 'group-x',
         maxFocusDistance: Number.POSITIVE_INFINITY,
@@ -198,12 +222,26 @@ export function Plot(props: PlotProps) {
               className: TOOLTIP_CLASS,
               offset: 16,
               anchor: { x: 'point', y: tooltipSlot === 'top' ? 'plot-top' : 'plot-bottom' },
-              placement: tooltipSlot === 'top' ? ['bottom-right', 'bottom-left'] : ['top-right', 'top-left'],
+              placement:
+                tooltipSlot === 'top' ? ['bottom-right', 'bottom-left'] : ['top-right', 'top-left'],
             },
           }
-        : {},
+        : {}
     );
-  }, [positions, series, mark, stacked, step, win.start, win.end, yMax, marginRight, props.tooltip, props.animate, tooltipSlot]);
+  }, [
+    positions,
+    series,
+    mark,
+    stacked,
+    step,
+    win.start,
+    win.end,
+    yMax,
+    marginRight,
+    props.tooltip,
+    props.animate,
+    tooltipSlot,
+  ]);
 
   if (!mount.ready) return <div ref={mount.holder} style={{ height: props.height }} />;
 
@@ -224,7 +262,9 @@ export function Plot(props: PlotProps) {
       }}
       onRender={({ surface, scene }) => {
         // A line draws on in CSS from a dash the length of the path; `pathLength` makes that length 1 for every line.
-        if (mark === 'line') for (const path of surface.element.querySelectorAll('g.ts-chart__line path')) path.setAttribute('pathLength', '1');
+        if (mark === 'line')
+          for (const path of surface.element.querySelectorAll('g.ts-chart__line path'))
+            path.setAttribute('pathLength', '1');
         const x = scene.scales.x;
         const y = scene.scales.y;
         if (!x?.invert || !y) return;

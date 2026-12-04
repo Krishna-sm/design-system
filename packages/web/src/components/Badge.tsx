@@ -36,7 +36,11 @@ export function badgeClasses({ variant, size, className }: BadgeClassOptions = {
 }
 
 /** Button's hover, press and focus states in a badge's shape, for a badge that is a trigger. */
-export function badgeTriggerClasses({ variant = 'ghost', size = 'md', className }: BadgeClassOptions = {}) {
+export function badgeTriggerClasses({
+  variant = 'ghost',
+  size = 'md',
+  className,
+}: BadgeClassOptions = {}) {
   return cn(
     buttonClasses({ variant, size, noTouchResize: true, className }),
     'focus-visible:ring-2 focus-visible:ring-accent/20',

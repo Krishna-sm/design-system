@@ -1,12 +1,25 @@
-import { CalendarBlank, DotsThree, Link, PencilSimple, Phone, Plus, Users } from '@phosphor-icons/react';
+import {
+  CalendarBlank,
+  DotsThree,
+  Link,
+  PencilSimple,
+  Phone,
+  Plus,
+  Users,
+} from '@phosphor-icons/react';
 import { useId, useState } from 'react';
 import { Button, buttonClasses } from '@base-ds/web/components/Button';
+import { Dropdown } from '@base-ds/web/components/Dropdown';
 import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
 import { Input } from '@base-ds/web/components/Input';
 import { MaskReveal } from '@base-ds/web/components/MaskReveal';
-import { Dropdown } from '@base-ds/web/components/Dropdown';
 import { cn } from '@base-ds/web/lib/cn';
-import { EditableProperty, editablePropertyClasses, Property, PropertyGrid } from '@base-ds/web/patterns/PropertyGrid';
+import {
+  EditableProperty,
+  editablePropertyClasses,
+  Property,
+  PropertyGrid,
+} from '@base-ds/web/patterns/PropertyGrid';
 import { ResourceDetail } from '@base-ds/web/patterns/ResourceDetail';
 import { Activity } from './Activity';
 import { AssignPopover, SourceBadge } from './Assign';
@@ -172,8 +185,7 @@ export function LeadDetail({ lead: initial = LEAD }: { lead?: Lead }) {
     lead,
     draft,
     onDraft: setDraft,
-    onAssign: (person) =>
-      log({ assigned: person }, moment('Lead assigned', person.name)),
+    onAssign: (person) => log({ assigned: person }, moment('Lead assigned', person.name)),
     onSave: save,
     onDiscard: discard,
   };
@@ -189,13 +201,20 @@ export function LeadDetail({ lead: initial = LEAD }: { lead?: Lead }) {
 
   const updateEnquiry = (next: Enquiry) => {
     const prev = lead.enquiries.find((e) => e.id === next.id);
-    const events =
-      !prev ? []
-      : next.closed && !prev.closed ? [moment('Not interested', `${next.project}: ${next.closed.reason.toLowerCase()}`)]
-      : !next.closed && prev.closed ? [moment('Enquiry reopened', next.project)]
-      : next.stage !== prev.stage
-        ? [moment('Stage moved', `${next.project}: ${STAGE_LABEL[prev.stage]} → ${STAGE_LABEL[next.stage]}`)]
-        : [];
+    const events = !prev
+      ? []
+      : next.closed && !prev.closed
+        ? [moment('Not interested', `${next.project}: ${next.closed.reason.toLowerCase()}`)]
+        : !next.closed && prev.closed
+          ? [moment('Enquiry reopened', next.project)]
+          : next.stage !== prev.stage
+            ? [
+                moment(
+                  'Stage moved',
+                  `${next.project}: ${STAGE_LABEL[prev.stage]} → ${STAGE_LABEL[next.stage]}`
+                ),
+              ]
+            : [];
     log({ enquiries: lead.enquiries.map((e) => (e.id === next.id ? next : e)) }, ...events);
   };
 
@@ -269,7 +288,11 @@ export function LeadDetail({ lead: initial = LEAD }: { lead?: Lead }) {
           <ResourceDetail.Title
             meta={
               <>
-                <MaskReveal masked={lead.phone.masked} value={lead.phone.full} label="phone number" />
+                <MaskReveal
+                  masked={lead.phone.masked}
+                  value={lead.phone.full}
+                  label="phone number"
+                />
                 <span className="truncate">{lead.email}</span>
               </>
             }

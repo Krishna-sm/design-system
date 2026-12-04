@@ -1,6 +1,6 @@
+import type { EntityListItem } from '@base-ds/web/patterns/EntityList';
 import { Badge } from '@base-ds/web/components/Badge';
 import { TagDot } from '@base-ds/web/components/TagDot';
-import type { EntityListItem } from '@base-ds/web/patterns/EntityList';
 
 /** Sample rows for the list stories: a team shipping a spring launch. */
 export const ROWS: EntityListItem[] = [
@@ -13,7 +13,12 @@ export const ROWS: EntityListItem[] = [
     time: '2m',
     unread: true,
     people: [{ name: 'Nina Park' }, { name: 'Omar Haddad' }],
-    badges: <span className="inline-flex min-w-0 items-center gap-2 text-xs text-ink-muted"><TagDot fill="var(--color-blue)" size="sm" />Launch</span>,
+    badges: (
+      <span className="inline-flex min-w-0 items-center gap-2 text-xs text-ink-muted">
+        <TagDot fill="var(--color-blue)" size="sm" />
+        Launch
+      </span>
+    ),
   },
   {
     id: 'faq',
@@ -42,7 +47,12 @@ export const ROWS: EntityListItem[] = [
     title: 'Launch budget',
     secondary: 'Finance',
     time: '3h',
-    badges: <span className="inline-flex min-w-0 items-center gap-2 text-xs text-ink-muted"><TagDot fill="var(--color-green)" size="sm" />Finance</span>,
+    badges: (
+      <span className="inline-flex min-w-0 items-center gap-2 text-xs text-ink-muted">
+        <TagDot fill="var(--color-green)" size="sm" />
+        Finance
+      </span>
+    ),
   },
   {
     id: 'sync',
@@ -51,7 +61,13 @@ export const ROWS: EntityListItem[] = [
     title: 'Weekly launch sync',
     secondary: '32 min, 5 people',
     time: '4:30 PM',
-    people: [{ name: 'Nina Park' }, { name: 'Omar Haddad' }, { name: 'Lena Novak' }, { name: 'Jonas Berg' }, { name: 'Priya Shah' }],
+    people: [
+      { name: 'Nina Park' },
+      { name: 'Omar Haddad' },
+      { name: 'Lena Novak' },
+      { name: 'Jonas Berg' },
+      { name: 'Priya Shah' },
+    ],
   },
   {
     id: 'assets',
@@ -77,7 +93,11 @@ export const ROWS: EntityListItem[] = [
     title: 'Product demo.mp4',
     secondary: '4:12',
     time: 'Tue',
-    badges: <Badge size="sm" className="border-transparent bg-violet-bg text-violet-ink">Final cut</Badge>,
+    badges: (
+      <Badge size="sm" className="border-transparent bg-violet-bg text-violet-ink">
+        Final cut
+      </Badge>
+    ),
   },
   {
     id: 'voiceover',

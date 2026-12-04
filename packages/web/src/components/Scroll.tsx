@@ -1,5 +1,5 @@
-import { ScrollArea } from '@base-ui/react/scroll-area';
 import type { ComponentProps, Ref } from 'react';
+import { ScrollArea } from '@base-ui/react/scroll-area';
 
 const THUMB_WIDTH = 2;
 const GUTTER_WIDTH = 8;
@@ -20,7 +20,14 @@ export function Scroll({ children, scrollRef, style, ...props }: ScrollProps) {
   return (
     <ScrollArea.Root
       {...props}
-      style={{ position: 'relative', minHeight: 0, minWidth: 0, height: '100%', width: '100%', ...style }}
+      style={{
+        position: 'relative',
+        minHeight: 0,
+        minWidth: 0,
+        height: '100%',
+        width: '100%',
+        ...style,
+      }}
     >
       <ScrollArea.Viewport ref={scrollRef} style={{ height: '100%' }}>
         <ScrollArea.Content>{children}</ScrollArea.Content>

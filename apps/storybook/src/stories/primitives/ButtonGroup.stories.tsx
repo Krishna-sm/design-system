@@ -1,5 +1,5 @@
-import { CaretLeft, CaretRight, ListBullets, SquaresFour } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { CaretLeft, CaretRight, ListBullets, SquaresFour } from '@phosphor-icons/react';
 import { Button } from '@base-ds/web/components/Button';
 import { ButtonGroup } from '@base-ds/web/components/ButtonGroup';
 

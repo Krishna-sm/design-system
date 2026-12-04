@@ -47,7 +47,10 @@ export function getHashedPaletteColor<const Color extends string>(
   value: string,
   options: { palette: readonly [Color, ...Color[]] }
 ): Color;
-export function getHashedPaletteColor(value: string, options?: { palette: readonly string[] }): string {
+export function getHashedPaletteColor(
+  value: string,
+  options?: { palette: readonly string[] }
+): string {
   const palette = options?.palette ?? PALETTE_COLORS;
   let hash = 0x811c9dc5;
   for (let i = 0; i < value.length; i++) {

@@ -46,7 +46,9 @@ export function Progress({ steps, value, label, className, ...props }: ProgressP
               <span
                 className={cn(
                   'truncate text-xs',
-                  current ? 'font-medium text-ink' : 'hidden text-ink-subtle @[560px]/progress:block'
+                  current
+                    ? 'font-medium text-ink'
+                    : 'hidden text-ink-subtle @[560px]/progress:block'
                 )}
               >
                 {step.label}

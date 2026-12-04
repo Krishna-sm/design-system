@@ -1,5 +1,5 @@
-import { Copy, PencilSimple, Star, Trash } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Copy, PencilSimple, Star, Trash } from '@phosphor-icons/react';
 import { type ReactNode, useState } from 'react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
@@ -10,7 +10,11 @@ import { ListEntity } from '@base-ds/web/patterns/ListEntity';
 
 function Frame({ children }: { children: ReactNode }) {
   return (
-    <div role="listbox" aria-label="Files" className="flex w-[44rem] max-w-full flex-col rounded-xl bg-panel p-1">
+    <div
+      role="listbox"
+      aria-label="Files"
+      className="flex w-[44rem] max-w-full flex-col rounded-xl bg-panel p-1"
+    >
       {children}
     </div>
   );
@@ -74,7 +78,12 @@ const meta = {
     const [selected, setSelected] = useState(args.selected);
     return (
       <Frame>
-        <ListEntity {...args} selected={selected} onSelectedChange={setSelected} actions={ACTIONS} />
+        <ListEntity
+          {...args}
+          selected={selected}
+          onSelectedChange={setSelected}
+          actions={ACTIONS}
+        />
       </Frame>
     );
   },
@@ -110,7 +119,13 @@ export const States: Story = {
         <ListEntity kind="document" title="Unread" time="5m" unread {...bind('unread')} />
         <ListEntity kind="document" title="Active" time="1d" active {...bind('active')} />
         <ListEntity kind="document" title="Selected" time="1d" {...bind('selected')} />
-        <ListEntity kind="document" title="Selected and active" time="3d" active {...bind('both')} />
+        <ListEntity
+          kind="document"
+          title="Selected and active"
+          time="3d"
+          active
+          {...bind('both')}
+        />
         <ListEntity kind="document" title="Read only: no checkbox, no menu" time="Sep 4" />
       </Frame>
     );
@@ -122,7 +137,13 @@ export const Kinds: Story = {
   render: () => (
     <Frame>
       {ENTITY_KINDS.map((kind) => (
-        <ListEntity key={kind} kind={kind} title={ENTITY[kind].name} secondary={kind} time="Sep 4" />
+        <ListEntity
+          key={kind}
+          kind={kind}
+          title={ENTITY[kind].name}
+          secondary={kind}
+          time="Sep 4"
+        />
       ))}
     </Frame>
   ),
@@ -137,8 +158,21 @@ export const Densities: Story = {
     <div className="flex flex-col gap-4">
       {(['sm', 'md'] as const).map((density) => (
         <Frame key={density}>
-          <ListEntity density={density} kind="pdf" title="Venue contract.pdf" secondary="2.4 MB, shared by Omar" time="1h" />
-          <ListEntity density={density} kind="task" title="Draft the pricing FAQ" secondary="Due Friday" time="14m" unread />
+          <ListEntity
+            density={density}
+            kind="pdf"
+            title="Venue contract.pdf"
+            secondary="2.4 MB, shared by Omar"
+            time="1h"
+          />
+          <ListEntity
+            density={density}
+            kind="task"
+            title="Draft the pricing FAQ"
+            secondary="Due Friday"
+            time="14m"
+            unread
+          />
         </Frame>
       ))}
     </div>
@@ -153,7 +187,12 @@ export const WithMeta: Story = {
         kind="document"
         title="Spring launch plan"
         secondary="Launch / Planning"
-        badges={<span className="inline-flex min-w-0 items-center gap-2 text-xs text-ink-muted"><TagDot fill="var(--color-blue)" size="sm" />Launch</span>}
+        badges={
+          <span className="inline-flex min-w-0 items-center gap-2 text-xs text-ink-muted">
+            <TagDot fill="var(--color-blue)" size="sm" />
+            Launch
+          </span>
+        }
         people={[{ name: 'Nina Park' }, { name: 'Omar Haddad' }]}
         time="2h"
       />
@@ -170,8 +209,17 @@ export const WithMeta: Story = {
         kind="call"
         title="Weekly launch sync"
         secondary="32 min"
-        badges={<Badge size="sm" className="border-transparent bg-green-bg text-green-ink">Recorded</Badge>}
-        people={[{ name: 'Nina Park' }, { name: 'Omar Haddad' }, { name: 'Lena Novak' }, { name: 'Jonas Berg' }]}
+        badges={
+          <Badge size="sm" className="border-transparent bg-green-bg text-green-ink">
+            Recorded
+          </Badge>
+        }
+        people={[
+          { name: 'Nina Park' },
+          { name: 'Omar Haddad' },
+          { name: 'Lena Novak' },
+          { name: 'Jonas Berg' },
+        ]}
         time="Tue"
       />
     </Frame>

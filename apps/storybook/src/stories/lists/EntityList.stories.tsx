@@ -1,5 +1,5 @@
-import { FolderSimple, PencilSimple, Star, Trash } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { FolderSimple, PencilSimple, Star, Trash } from '@phosphor-icons/react';
 import { type ComponentProps, type ReactNode, useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
@@ -9,7 +9,11 @@ import { SwipableRow } from '@base-ds/web/patterns/SwipableRow';
 import { ROWS } from './sample';
 
 function Column({ children }: { children: ReactNode }) {
-  return <div className="flex h-[32rem] w-[44rem] max-w-full flex-col rounded-xl bg-panel">{children}</div>;
+  return (
+    <div className="flex h-[32rem] w-[44rem] max-w-full flex-col rounded-xl bg-panel">
+      {children}
+    </div>
+  );
 }
 
 const ACTIONS = (
@@ -53,7 +57,11 @@ const BULK = (
 
 type ListArgs = Partial<ComponentProps<typeof EntityList>>;
 
-function Demo({ initialSelected = [], items: initialItems = ROWS, ...props }: ListArgs & { initialSelected?: string[] }) {
+function Demo({
+  initialSelected = [],
+  items: initialItems = ROWS,
+  ...props
+}: ListArgs & { initialSelected?: string[] }) {
   const [items, setItems] = useState(initialItems);
   const [active, setActive] = useState('contract');
   const [selected, setSelected] = useState<Set<string>>(new Set(initialSelected));
@@ -66,7 +74,15 @@ function Demo({ initialSelected = [], items: initialItems = ROWS, ...props }: Li
         renderRow={(item, row) => (
           <SwipableRow
             leading={{ label: 'Star', icon: <Star />, tone: 'accent', onAction: () => {} }}
-            trailing={[{ label: 'Delete', icon: <Trash />, tone: 'failure', dismiss: true, onAction: () => remove(item.id) }]}
+            trailing={[
+              {
+                label: 'Delete',
+                icon: <Trash />,
+                tone: 'failure',
+                dismiss: true,
+                onAction: () => remove(item.id),
+              },
+            ]}
           >
             {row}
           </SwipableRow>

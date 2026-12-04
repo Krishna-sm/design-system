@@ -82,9 +82,14 @@ export const SizeByInk: Story = {
       <table className="w-full border-collapse">
         <thead>
           <tr>
-            <th className="border-b border-edge-muted p-2 text-left text-xs text-ink-subtle">Size / Ink</th>
+            <th className="border-b border-edge-muted p-2 text-left text-xs text-ink-subtle">
+              Size / Ink
+            </th>
             {inks.map((ink) => (
-              <th key={ink} className="border-b border-edge-muted p-2 text-left font-mono text-xs text-ink-subtle">
+              <th
+                key={ink}
+                className="border-b border-edge-muted p-2 text-left font-mono text-xs text-ink-subtle"
+              >
                 {ink.replace('text-ink', '') || 'ink'}
               </th>
             ))}
@@ -93,7 +98,9 @@ export const SizeByInk: Story = {
         <tbody>
           {sizes.map((size) => (
             <tr key={size}>
-              <td className="border-b border-edge-muted p-2 font-mono text-xs text-ink-subtle">{size}</td>
+              <td className="border-b border-edge-muted p-2 font-mono text-xs text-ink-subtle">
+                {size}
+              </td>
               {inks.map((ink) => (
                 <td key={ink} className={`border-b border-edge-muted p-2 ${size} ${ink}`}>
                   Aa

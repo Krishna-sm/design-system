@@ -1,3 +1,4 @@
+import type { Depth } from './Layer';
 import { Menu as Base } from '@base-ui/react/menu';
 import { Check } from '@phosphor-icons/react';
 import {
@@ -13,7 +14,6 @@ import {
 import { cn } from '@/lib/cn';
 import { fromPlacement, type Placement } from '@/lib/placement';
 import { Button, type ButtonProps } from './Button';
-import type { Depth } from './Layer';
 import { Layer } from './Layer';
 import { SURFACE_CLASS, surfaceStyle } from './Surface';
 
@@ -30,7 +30,11 @@ import { SURFACE_CLASS, surfaceStyle } from './Surface';
 
 type Positioning = { placement: Placement; gutter: number; shift: number };
 
-const PositionContext = createContext<Positioning>({ placement: 'bottom-start', gutter: 4, shift: 0 });
+const PositionContext = createContext<Positioning>({
+  placement: 'bottom-start',
+  gutter: 4,
+  shift: 0,
+});
 
 type PortalMount = HTMLElement | null | undefined;
 type DropdownPortalScope = 'local';
@@ -44,7 +48,12 @@ export type DropdownProps = ComponentProps<typeof Base.Root> & {
   shift?: number;
 };
 
-function DropdownRoot({ placement = 'bottom-start', gutter = 4, shift = 0, ...props }: DropdownProps) {
+function DropdownRoot({
+  placement = 'bottom-start',
+  gutter = 4,
+  shift = 0,
+  ...props
+}: DropdownProps) {
   return (
     <PositionContext.Provider value={{ placement, gutter, shift }}>
       <Base.Root {...props} />
@@ -87,13 +96,20 @@ function usePortalContainer(mount: PortalMount, portalScope: DropdownPortalScope
 }
 
 /** Ctrl+J/K/H/L move through the items like the arrow keys. */
-const CTRL_KEYS: Record<string, string> = { j: 'ArrowDown', k: 'ArrowUp', h: 'ArrowLeft', l: 'ArrowRight' };
+const CTRL_KEYS: Record<string, string> = {
+  j: 'ArrowDown',
+  k: 'ArrowUp',
+  h: 'ArrowLeft',
+  l: 'ArrowRight',
+};
 
 function onCtrlNavigation(event: React.KeyboardEvent) {
   const key = event.ctrlKey && !event.metaKey && !event.altKey ? CTRL_KEYS[event.key] : undefined;
   if (!key) return;
   event.preventDefault();
-  event.target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  event.target.dispatchEvent(
+    new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+  );
 }
 
 /**
@@ -106,7 +122,9 @@ function useHighlightFirstItem(popup: React.RefObject<HTMLDivElement | null>) {
     const frame = requestAnimationFrame(() => {
       const el = popup.current;
       if (!el || el.querySelector('[data-highlighted]')) return;
-      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+      );
     });
     return () => cancelAnimationFrame(frame);
   }, [popup]);
@@ -129,12 +147,19 @@ function Popup({
   const { sentinel, container } = usePortalContainer(mount, portalScope);
   const popupRef = useRef<HTMLDivElement>(null);
   useHighlightFirstItem(popupRef);
-  const position = sub ? { side: 'right' as const, align: 'start' as const, sideOffset: 2, alignOffset: -7 } : { ...fromPlacement(placement), sideOffset: gutter, alignOffset: shift };
+  const position = sub
+    ? { side: 'right' as const, align: 'start' as const, sideOffset: 2, alignOffset: -7 }
+    : { ...fromPlacement(placement), sideOffset: gutter, alignOffset: shift };
   return (
     <>
       <div className="hidden" ref={sentinel} />
       <Base.Portal container={container}>
-        {blockingBackdrop && <Base.Backdrop className="fixed inset-0 z-action-menu pointer-events-auto" aria-hidden="true" />}
+        {blockingBackdrop && (
+          <Base.Backdrop
+            className="fixed inset-0 z-action-menu pointer-events-auto"
+            aria-hidden="true"
+          />
+        )}
         <Base.Positioner {...position} className="z-action-menu">
           <Layer depth={depth}>
             <Base.Popup
@@ -152,7 +177,9 @@ function Popup({
                 onCtrlNavigation(event);
               }}
             >
-              <div className="flex flex-col gap-(--app-border-width) bg-edge-muted/60 size-full">{children}</div>
+              <div className="flex flex-col gap-(--app-border-width) bg-edge-muted/60 size-full">
+                {children}
+              </div>
             </Base.Popup>
           </Layer>
         </Base.Positioner>
@@ -205,7 +232,13 @@ export type DropdownCheckboxItemProps = Classed<
   closeOnSelect?: boolean;
 };
 
-function DropdownCheckboxItem({ className, children, onChange, closeOnSelect, ...props }: DropdownCheckboxItemProps) {
+function DropdownCheckboxItem({
+  className,
+  children,
+  onChange,
+  closeOnSelect,
+  ...props
+}: DropdownCheckboxItemProps) {
   return (
     <IndicatorContext.Provider value="checkbox">
       <Base.CheckboxItem
@@ -244,7 +277,10 @@ function DropdownSubTrigger({ className, ...props }: DropdownSubTriggerProps) {
   return <Base.SubmenuTrigger {...props} className={cn(ROW_CLASS, 'justify-between', className)} />;
 }
 
-export type DropdownRadioGroupProps = Omit<ComponentProps<typeof Base.RadioGroup>, 'onValueChange' | 'onChange'> & {
+export type DropdownRadioGroupProps = Omit<
+  ComponentProps<typeof Base.RadioGroup>,
+  'onValueChange' | 'onChange'
+> & {
   onChange?: (value: string) => void;
 };
 
@@ -252,7 +288,9 @@ function DropdownRadioGroup({ onChange, ...props }: DropdownRadioGroupProps) {
   return <Base.RadioGroup {...props} onValueChange={(value) => onChange?.(value as string)} />;
 }
 
-export type DropdownRadioItemProps = Classed<Omit<ComponentProps<typeof Base.RadioItem>, 'closeOnClick'>> & {
+export type DropdownRadioItemProps = Classed<
+  Omit<ComponentProps<typeof Base.RadioItem>, 'closeOnClick'>
+> & {
   /** Close the menu when the item is chosen. */
   closeOnSelect?: boolean;
 };
@@ -260,7 +298,11 @@ export type DropdownRadioItemProps = Classed<Omit<ComponentProps<typeof Base.Rad
 function DropdownRadioItem({ className, closeOnSelect, ...props }: DropdownRadioItemProps) {
   return (
     <IndicatorContext.Provider value="radio">
-      <Base.RadioItem {...props} closeOnClick={closeOnSelect} className={cn(ROW_CLASS, className)} />
+      <Base.RadioItem
+        {...props}
+        closeOnClick={closeOnSelect}
+        className={cn(ROW_CLASS, className)}
+      />
     </IndicatorContext.Provider>
   );
 }
@@ -278,7 +320,13 @@ export type DropdownItemProps = Classed<Omit<ComponentProps<typeof Base.Item>, '
   closeOnSelect?: boolean;
 };
 
-function DropdownItem({ className, onSelect, onClick, closeOnSelect, ...props }: DropdownItemProps) {
+function DropdownItem({
+  className,
+  onSelect,
+  onClick,
+  closeOnSelect,
+  ...props
+}: DropdownItemProps) {
   return (
     <Base.Item
       {...props}

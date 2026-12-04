@@ -1,3 +1,4 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Buildings,
   CalendarBlank,
@@ -14,14 +15,18 @@ import {
   Sparkle,
   UserCircle,
 } from '@phosphor-icons/react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
-import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
+import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
 import { AppShell } from '@base-ds/web/patterns/AppShell';
 import { ResourceDetail } from '@base-ds/web/patterns/ResourceDetail';
-import { RailAccount, RailButton, type RailItem, SidebarRail } from '@base-ds/web/patterns/SidebarRail';
+import {
+  RailAccount,
+  RailButton,
+  type RailItem,
+  SidebarRail,
+} from '@base-ds/web/patterns/SidebarRail';
 import { PHONE } from '../phone';
 import { LeadDetail } from './lead-detail/LeadDetail';
 
@@ -106,7 +111,9 @@ function LaunchPlan() {
           }
         />
         <ResourceDetail.Body>
-          <ResourceDetail.Title meta="Priya Shah · updated 2 hours ago">Launch plan</ResourceDetail.Title>
+          <ResourceDetail.Title meta="Priya Shah · updated 2 hours ago">
+            Launch plan
+          </ResourceDetail.Title>
           <p className="text-base leading-7 text-ink-muted">
             The rollout ships behind a flag on Monday. Support gets the new replies on Friday, and
             the pricing page updates when the flag reaches everyone.

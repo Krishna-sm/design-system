@@ -1,8 +1,8 @@
-import { Input as Base } from '@base-ui/react/input';
+import type { ButtonSize } from './Button';
 import type { ComponentProps } from 'react';
+import { Input as Base } from '@base-ui/react/input';
 import { cn } from '@/lib/cn';
 import { createVariants, type VariantProps } from '@/lib/variants';
-import type { ButtonSize } from './Button';
 
 /** Text-bearing Button sizes that also make sense for an input. */
 export type InputSize = Exclude<ButtonSize, `icon-${string}`>;

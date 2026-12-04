@@ -21,7 +21,8 @@ const Y1 = 1;
 const X2 = 0.3;
 const Y2 = 1;
 
-const bezier = (t: number, a: number, b: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t ** 2 * (1 - t) + t ** 3;
+const bezier = (t: number, a: number, b: number) =>
+  3 * a * t * (1 - t) ** 2 + 3 * b * t ** 2 * (1 - t) + t ** 3;
 
 /** `CHART_EASING` as a function of progress, for a renderer that takes no CSS curve. */
 export function chartEase(progress: number) {

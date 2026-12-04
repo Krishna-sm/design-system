@@ -25,7 +25,11 @@ export function PillButton({ tone, icon: Icon, onClick, className, children }: P
     <Button
       variant={subtle ? 'outlined' : 'cta'}
       size="md"
-      className={cn('rounded-full py-1', subtle ? 'bg-ink/5 px-2.5' : Icon ? 'pl-3 pr-4' : 'px-4', className)}
+      className={cn(
+        'rounded-full py-1',
+        subtle ? 'bg-ink/5 px-2.5' : Icon ? 'pl-3 pr-4' : 'px-4',
+        className
+      )}
       onClick={onClick}
     >
       {Icon && <Icon className="size-4" />}

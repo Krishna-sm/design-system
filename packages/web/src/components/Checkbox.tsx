@@ -36,8 +36,12 @@ export type CheckboxProps = Omit<ComponentProps<'div'>, 'onChange' | 'defaultChe
     name?: string;
     validationState?: 'valid' | 'invalid';
   };
-type ControlProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, 'className'> & { className?: string };
-type IndicatorProps = Omit<ComponentProps<typeof BaseCheckbox.Indicator>, 'className'> & { className?: string };
+type ControlProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, 'className'> & {
+  className?: string;
+};
+type IndicatorProps = Omit<ComponentProps<typeof BaseCheckbox.Indicator>, 'className'> & {
+  className?: string;
+};
 type LabelProps = Omit<ComponentProps<typeof Field.Label>, 'className'> & { className?: string };
 
 const CONTROL_CLASS = cn(
@@ -94,7 +98,10 @@ function CheckboxLabel({ className, ...props }: LabelProps) {
   return <Field.Label {...props} className={cn(className)} />;
 }
 
-function CheckboxDescription({ className, ...props }: ComponentProps<typeof Field.Description> & { className?: string }) {
+function CheckboxDescription({
+  className,
+  ...props
+}: ComponentProps<typeof Field.Description> & { className?: string }) {
   return <Field.Description {...props} render={<div />} className={className} />;
 }
 
@@ -121,7 +128,16 @@ function CheckboxRoot({
   return (
     <FieldInvalidContext.Provider value={invalid}>
       <CheckboxContext.Provider
-        value={{ checked, defaultChecked, onChange, indeterminate, disabled, readOnly, required, value }}
+        value={{
+          checked,
+          defaultChecked,
+          onChange,
+          indeterminate,
+          disabled,
+          readOnly,
+          required,
+          value,
+        }}
       >
         <Field.Root
           {...props}
@@ -174,7 +190,9 @@ export const InlineCheckbox = ({ checked }: { checked: boolean }) => (
     aria-hidden
     className={cn(
       'inline-flex items-center justify-center size-3.5 shrink-0 rounded-sm',
-      checked ? 'bg-accent text-surface' : 'bg-transparent border-1 border-edge-muted text-transparent'
+      checked
+        ? 'bg-accent text-surface'
+        : 'bg-transparent border-1 border-edge-muted text-transparent'
     )}
   >
     <Check className="size-2.5" />

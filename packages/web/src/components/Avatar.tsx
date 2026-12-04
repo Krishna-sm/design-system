@@ -73,7 +73,13 @@ export type AvatarProps = Omit<ComponentProps<typeof Base.Root>, 'className'> & 
  * A person: an image, initials or an icon. Set `size` and `shape` on the
  * root; `Avatar.Image` and `Avatar.Fallback` inherit them.
  */
-function AvatarRoot({ size = 'sm', shape = 'rounded', highlightEdge, className, ...props }: AvatarProps) {
+function AvatarRoot({
+  size = 'sm',
+  shape = 'rounded',
+  highlightEdge,
+  className,
+  ...props
+}: AvatarProps) {
   return (
     <AvatarContext.Provider value={{ size, shape }}>
       <Base.Root

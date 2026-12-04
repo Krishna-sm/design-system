@@ -1,5 +1,5 @@
-import { Button as Base } from '@base-ui/react/button';
 import type { ComponentProps, ReactNode } from 'react';
+import { Button as Base } from '@base-ui/react/button';
 import { cn } from '@/lib/cn';
 import { createVariants, type VariantProps } from '@/lib/variants';
 import { useButtonGroupContext } from './ButtonGroup';
@@ -12,7 +12,8 @@ export const CONTROL_SIZE_VARIANTS = {
   md: "h-8 gap-2 px-2 text-sm [&>svg:not([class*='size-'])]:size-3.5",
 } as const;
 
-const BUTTON_TOUCH_STYLES = "touch:min-h-9 touch:min-w-9 touch:[&>svg:not([class*='size-'])]:size-6";
+const BUTTON_TOUCH_STYLES =
+  "touch:min-h-9 touch:min-w-9 touch:[&>svg:not([class*='size-'])]:size-6";
 
 /**
  * Canonical variant classes for buttons and button-like elements. Hover and
@@ -152,7 +153,12 @@ export function Button({
     tip === undefined ? (
       button
     ) : (
-      <Tooltip label={tip} shortcut={shortcut} placement={tooltipPlacement} disabled={tooltipDisabled}>
+      <Tooltip
+        label={tip}
+        shortcut={shortcut}
+        placement={tooltipPlacement}
+        disabled={tooltipDisabled}
+      >
         {button}
       </Tooltip>
     );

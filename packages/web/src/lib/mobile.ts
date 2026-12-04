@@ -5,7 +5,9 @@ const NARROW = '(max-width: 639px)';
 /** True on a phone: a narrow screen in touch mode. Reads the page now, for code outside React. */
 export function isMobile(): boolean {
   if (typeof window === 'undefined') return false;
-  return document.documentElement.dataset.touchDevice === 'true' && window.matchMedia(NARROW).matches;
+  return (
+    document.documentElement.dataset.touchDevice === 'true' && window.matchMedia(NARROW).matches
+  );
 }
 
 function subscribe(onChange: () => void) {

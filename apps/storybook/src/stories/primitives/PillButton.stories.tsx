@@ -1,5 +1,5 @@
-import { Plus } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Plus } from '@phosphor-icons/react';
 import { PillButton } from '@base-ds/web/components/PillButton';
 
 /**

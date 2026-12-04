@@ -1,9 +1,9 @@
+import type { FollowUp, Moment, Note } from './data';
 import { type FormEvent, useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Input } from '@base-ds/web/components/Input';
 import { Tabs } from '@base-ds/web/components/Tabs';
 import { Timeline, TimelineEvent } from '@base-ds/web/components/Timeline';
-import type { FollowUp, Moment, Note } from './data';
 import { FollowUpList } from './FollowUp';
 
 /** A one-line note composer. Save stays off until there is text. */

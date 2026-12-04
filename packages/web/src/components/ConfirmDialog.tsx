@@ -4,7 +4,12 @@ import { isMobile, useMobile } from '@/lib/mobile';
 import { Button } from './Button';
 import { ConfirmDrawer } from './ConfirmDrawer';
 import { Dialog, type DialogProps } from './Dialog';
-import { type ManagedDialogProps, type OpenDialogOptions, openDialog, type PropsSource } from './ImperativeDialog';
+import {
+  type ManagedDialogProps,
+  type OpenDialogOptions,
+  openDialog,
+  type PropsSource,
+} from './ImperativeDialog';
 import { Surface } from './Surface';
 
 /** Presentation options for the shared confirmation dialog. */
@@ -82,10 +87,16 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
 /** Slide-out length; keep at least the sheet's 200ms transition. */
 const CLOSE_MS = 250;
 
-type ManagedConfirmProps = ManagedDialogProps & ConfirmDialogDisplayProps & { onChoice: (confirmed: boolean) => void };
+type ManagedConfirmProps = ManagedDialogProps &
+  ConfirmDialogDisplayProps & { onChoice: (confirmed: boolean) => void };
 
 /** The confirm dialog under the imperative host: it closes itself, then hands dismissal back. */
-function ManagedConfirm({ onChoice, open: managedOpen, onOpenChange, ...display }: ManagedConfirmProps) {
+function ManagedConfirm({
+  onChoice,
+  open: managedOpen,
+  onOpenChange,
+  ...display
+}: ManagedConfirmProps) {
   const [open, setOpen] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);

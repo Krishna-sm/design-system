@@ -1,4 +1,11 @@
-import { type ComponentType, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  type ComponentType,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 /** Props controlled by the imperative dialog manager. */
 export type ManagedDialogProps = {
@@ -16,7 +23,12 @@ export type OpenDialogOptions = {
 };
 
 /** Why an imperative dialog was closed. */
-export type DialogCloseReason = 'dismissed' | 'programmatic' | 'replaced' | 'owner-disposed' | 'host-disposed';
+export type DialogCloseReason =
+  | 'dismissed'
+  | 'programmatic'
+  | 'replaced'
+  | 'owner-disposed'
+  | 'host-disposed';
 
 /** Information emitted after an imperative dialog has been cleaned up. */
 export type DialogClosedEvent = {
@@ -107,7 +119,9 @@ export function openDialog<P extends ManagedDialogProps>(
     resolveClosed,
   };
   setEntries([...entries, entry]);
-  options.signal?.addEventListener('abort', () => finalizeDialog(id, 'owner-disposed'), { once: true });
+  options.signal?.addEventListener('abort', () => finalizeDialog(id, 'owner-disposed'), {
+    once: true,
+  });
 
   return {
     id,
@@ -163,7 +177,11 @@ function resolveProps(source: PropsSource<Record<string, unknown>>) {
 
 /** Mounts and owns all dialogs opened through `openDialog`. Mount once. */
 export function ImperativeDialogHost() {
-  const list = useSyncExternalStore(subscribe, () => entries, () => entries);
+  const list = useSyncExternalStore(
+    subscribe,
+    () => entries,
+    () => entries
+  );
 
   useEffect(
     () => () => {

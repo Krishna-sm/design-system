@@ -1,8 +1,8 @@
+import type { FollowUp } from './data';
 import { Check, Clock, WarningCircle } from '@phosphor-icons/react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
-import type { FollowUp } from './data';
 import { TintRow } from './TintRow';
 
 const MOVE_OPTIONS = ['Tomorrow, 10:00 am', 'Sep 21, 4:30 pm', 'Sep 25, 11:00 am'];

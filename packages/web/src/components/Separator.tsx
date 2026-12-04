@@ -1,5 +1,5 @@
-import { Separator as Base } from '@base-ui/react/separator';
 import type { ComponentProps } from 'react';
+import { Separator as Base } from '@base-ui/react/separator';
 import { cn } from '@/lib/cn';
 
 export type SeparatorProps = Omit<ComponentProps<typeof Base>, 'className'> & {

@@ -28,7 +28,15 @@ const dayMonth = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'shor
 const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'short' });
 
 /** The fuel chart every chart story draws, on a card, with the marks the story is about. */
-export function FuelSold({ data, marks, stacked }: { data: readonly Day[]; marks: readonly ChartMark<Day>[]; stacked?: boolean }) {
+export function FuelSold({
+  data,
+  marks,
+  stacked,
+}: {
+  data: readonly Day[];
+  marks: readonly ChartMark<Day>[];
+  stacked?: boolean;
+}) {
   return (
     <div className="bg-panel p-8 touch:p-4">
       <Card className="p-4">
@@ -45,7 +53,9 @@ export function FuelSold({ data, marks, stacked }: { data: readonly Day[]; marks
           formatTick={(at) => dayMonth.format(at)}
           formatValue={(value) => `${litres.format(value)} L`}
           formatValueTick={(value) => (value === 0 ? '0' : `${value / 1000}k`)}
-          formatRange={(start, end, count) => `${day.format(start)} – ${dayMonth.format(end)} · ${count} days`}
+          formatRange={(start, end, count) =>
+            `${day.format(start)} – ${dayMonth.format(end)} · ${count} days`
+          }
         />
       </Card>
     </div>
@@ -67,7 +77,13 @@ export const PUMP_SALES: readonly Pump[] = [
 const pumpName = (row: Pump) => row.name;
 
 /** The pump ranking the horizontal bar stories draw, on a card. */
-export function FuelSoldByPump({ marks, stacked }: { marks: readonly ChartMark<Pump>[]; stacked?: boolean }) {
+export function FuelSoldByPump({
+  marks,
+  stacked,
+}: {
+  marks: readonly ChartMark<Pump>[];
+  stacked?: boolean;
+}) {
   return (
     <div className="bg-panel p-8 touch:p-4">
       <Card className="p-4">

@@ -1,5 +1,5 @@
-import { MagnifyingGlass, Plus, Trash } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MagnifyingGlass, Plus, Trash } from '@phosphor-icons/react';
 import { Button, type ButtonVariant } from '@base-ds/web/components/Button';
 
 const VARIANTS: ButtonVariant[] = ['ghost', 'outlined', 'accent', 'danger', 'cta'];

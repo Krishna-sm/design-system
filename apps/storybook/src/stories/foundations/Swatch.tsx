@@ -26,7 +26,15 @@ export function SwatchGrid({ tokens }: { tokens: SwatchEntry[] }) {
   );
 }
 
-export function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+export function Section({
+  title,
+  note,
+  children,
+}: {
+  title: string;
+  note?: string;
+  children: ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-col gap-0.5">

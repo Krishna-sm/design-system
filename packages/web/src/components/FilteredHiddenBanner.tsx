@@ -15,7 +15,10 @@ export type FilteredHiddenBannerProps = {
  * state that already says why the list is empty, pass `hasHiddenItems={false}`.
  * Never show it while no filter is on.
  */
-export function FilteredHiddenBanner({ hasHiddenItems, onClearFilters }: FilteredHiddenBannerProps) {
+export function FilteredHiddenBanner({
+  hasHiddenItems,
+  onClearFilters,
+}: FilteredHiddenBannerProps) {
   const showMessage = hasHiddenItems !== false;
   return (
     <div
@@ -24,7 +27,9 @@ export function FilteredHiddenBanner({ hasHiddenItems, onClearFilters }: Filtere
         showMessage ? 'w-full max-w-md justify-between' : 'w-fit'
       )}
     >
-      {showMessage && <span className="text-sm text-ink-muted">Some items are hidden by filters</span>}
+      {showMessage && (
+        <span className="text-sm text-ink-muted">Some items are hidden by filters</span>
+      )}
       <button
         type="button"
         onClick={onClearFilters}

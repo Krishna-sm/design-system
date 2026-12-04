@@ -1,10 +1,17 @@
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ChartMark } from '@/components/Chart';
-import { Legend, SeriesKey, TooltipBody, formatChange, seriesColor, type TooltipRow } from '@/lib/chart/parts';
 import type { PlotSeries } from '@/lib/chart/tanstack';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CHART_MOTION_VARS } from '@/lib/chart/motion';
-import { RankedPlot, type RankedGeometry, type RankedLayout } from '@/lib/chart/tanstack-ranked';
 import { useOutsidePress } from '@/lib/chart/outside';
+import {
+  Legend,
+  SeriesKey,
+  TooltipBody,
+  formatChange,
+  seriesColor,
+  type TooltipRow,
+} from '@/lib/chart/parts';
+import { RankedPlot, type RankedGeometry, type RankedLayout } from '@/lib/chart/tanstack-ranked';
 import { cn } from '@/lib/cn';
 import { useTouch } from '@/lib/touch';
 
@@ -83,7 +90,10 @@ export function RankedBars<Row>({
   const formatValue = format.formatValue ?? ((value: number) => NUMBER.format(value));
   const formatValueTick = format.formatValueTick ?? ((value: number) => COMPACT.format(value));
 
-  const entries = useMemo(() => marks.map((mark, i) => ({ id: mark.label, label: mark.label, color: seriesColor(i) })), [marks]);
+  const entries = useMemo(
+    () => marks.map((mark, i) => ({ id: mark.label, label: mark.label, color: seriesColor(i) })),
+    [marks]
+  );
 
   const max = useMemo(() => axisMax(data, marks, stacked), [data, marks, stacked]);
 
@@ -95,7 +105,9 @@ export function RankedBars<Row>({
       .map((entry, i) => ({ ...entry, mark: marks[i] as ChartMark<Row> }))
       .map(({ mark, ...entry }): PlotSeries => {
         const collapsed = hidden.has(entry.id);
-        const values = rows.map(mark.value).map((value) => (collapsed && value !== null ? 0 : value));
+        const values = rows
+          .map(mark.value)
+          .map((value) => (collapsed && value !== null ? 0 : value));
         const floors = [...height];
         if (stacked) values.forEach((value, i) => (height[i] = (height[i] ?? 0) + (value ?? 0)));
         return { ...entry, values, floors, collapsed };
@@ -104,18 +116,25 @@ export function RankedBars<Row>({
   }, [data, category, marks, entries, hidden, stacked]);
 
   const layout = useMemo(
-    (): RankedLayout => (touch ? PHONE_ROW : { ...DESKTOP_ROW, left: NAME_INSET + nameRoom + NAME_GAP }),
-    [touch, nameRoom],
+    (): RankedLayout =>
+      touch ? PHONE_ROW : { ...DESKTOP_ROW, left: NAME_INSET + nameRoom + NAME_GAP },
+    [touch, nameRoom]
   );
   const ticks = useMemo(
-    () => [0, 1, 2, 3, 4, 5].filter((fifth) => !touch || fifth % 2 === 0).map((fifth) => (max * fifth) / 5),
-    [max, touch],
+    () =>
+      [0, 1, 2, 3, 4, 5]
+        .filter((fifth) => !touch || fifth % 2 === 0)
+        .map((fifth) => (max * fifth) / 5),
+    [max, touch]
   );
 
   // A web font that arrives late resizes the names, so they are watched and not read once.
   useLayoutEffect(() => {
-    const names = [...(wrapper.current?.querySelectorAll<HTMLElement>('[data-slot=ranked-bars-name]') ?? [])];
-    const measure = () => setNameRoom(Math.ceil(Math.max(0, ...names.map((name) => name.offsetWidth))));
+    const names = [
+      ...(wrapper.current?.querySelectorAll<HTMLElement>('[data-slot=ranked-bars-name]') ?? []),
+    ];
+    const measure = () =>
+      setNameRoom(Math.ceil(Math.max(0, ...names.map((name) => name.offsetWidth))));
     measure();
     const observer = new ResizeObserver(measure);
     names.forEach((name) => observer.observe(name));
@@ -132,7 +151,8 @@ export function RankedBars<Row>({
   };
   const totalAt = (name: string) => valuesAt(name).reduce((sum, r) => sum + r.value, 0);
   /** Where a row's bars end on the value axis. */
-  const endAt = (name: string) => (stacked ? totalAt(name) : Math.max(0, ...valuesAt(name).map((r) => r.value)));
+  const endAt = (name: string) =>
+    stacked ? totalAt(name) : Math.max(0, ...valuesAt(name).map((r) => r.value));
 
   /** A click, Enter or Space on a row. */
   function onActivate(name: string) {
@@ -154,7 +174,8 @@ export function RankedBars<Row>({
   }
 
   const tooltipBody = (name: string, against: string | null, close?: () => void) => {
-    const base = against === null ? null : new Map(valuesAt(against).map((r) => [r.series.id, r.value]));
+    const base =
+      against === null ? null : new Map(valuesAt(against).map((r) => [r.series.id, r.value]));
     const values = stacked ? valuesAt(name) : valuesAt(name).sort((a, b) => b.value - a.value);
     const rows: TooltipRow[] = values.map(({ series: s, value }) => ({
       id: s.id,
@@ -202,23 +223,45 @@ export function RankedBars<Row>({
 
   /** A panel beside row `i`, never over it: on the side asked for while it fits, else on the other. */
   const beside = (i: number, above: boolean, left: number, size: Size): Box => {
-    const tops = { above: rowTop(i) - size.height + ROW_OVERLAP, below: rowTop(i) + layout.rowHeight - ROW_OVERLAP };
-    const fits = { above: tops.above >= -OVERHANG, below: tops.below + size.height <= (plot?.chartHeight ?? 0) + OVERHANG };
-    const side = above ? (fits.above || !fits.below ? 'above' : 'below') : fits.below || !fits.above ? 'below' : 'above';
+    const tops = {
+      above: rowTop(i) - size.height + ROW_OVERLAP,
+      below: rowTop(i) + layout.rowHeight - ROW_OVERLAP,
+    };
+    const fits = {
+      above: tops.above >= -OVERHANG,
+      below: tops.below + size.height <= (plot?.chartHeight ?? 0) + OVERHANG,
+    };
+    const side = above
+      ? fits.above || !fits.below
+        ? 'above'
+        : 'below'
+      : fits.below || !fits.above
+        ? 'below'
+        : 'above';
     return { ...size, left, top: tops[side] };
   };
 
   /** The pinned panel keeps the right edge. */
   const panelBox =
     plot && pinIndex >= 0
-      ? beside(pinIndex, pinIndex >= categories.length / 2, plot.chartWidth - panelSize.width, panelSize)
+      ? beside(
+          pinIndex,
+          pinIndex >= categories.length / 2,
+          plot.chartWidth - panelSize.width,
+          panelSize
+        )
       : null;
   /** The hover tooltip follows its bar's end, opens away from a pinned row so both stay in view, and steps left of the panel when the two would meet. */
   const tooltipBox = (() => {
     if (!plot || hoverIndex < 0 || hover === null || touch) return null;
     const above = pinIndex >= 0 ? hoverIndex < pinIndex : hoverIndex >= categories.length / 2;
     const centred = plot.toPixel(endAt(hover)) - tooltipSize.width / 2;
-    const box = beside(hoverIndex, above, clamp(centred, plot.left, plot.chartWidth - tooltipSize.width), tooltipSize);
+    const box = beside(
+      hoverIndex,
+      above,
+      clamp(centred, plot.left, plot.chartWidth - tooltipSize.width),
+      tooltipSize
+    );
     const meets =
       panelBox &&
       box.left + box.width > panelBox.left - PANEL_GAP &&
@@ -228,7 +271,11 @@ export function RankedBars<Row>({
   })();
 
   return (
-    <div ref={root} data-slot="ranked-bars" className={cn('flex flex-col gap-3 touch:gap-2.5', className)}>
+    <div
+      ref={root}
+      data-slot="ranked-bars"
+      className={cn('flex flex-col gap-3 touch:gap-2.5', className)}
+    >
       {(title || description) && (
         <div className="flex min-h-8 flex-col justify-center gap-0.5">
           {title && <div className="text-sm font-medium text-ink">{title}</div>}
@@ -249,7 +296,13 @@ export function RankedBars<Row>({
         </div>
       )}
 
-      <Legend entries={entries} hidden={hidden} onToggle={toggle} shape="block" className="touch:order-last" />
+      <Legend
+        entries={entries}
+        hidden={hidden}
+        onToggle={toggle}
+        shape="block"
+        className="touch:order-last"
+      />
 
       <div
         ref={wrapper}
@@ -267,12 +320,12 @@ export function RankedBars<Row>({
                   key={name}
                   className={cn(
                     'pointer-events-none absolute inset-x-0 rounded-lg border bg-ink/6',
-                    name === pin ? 'border-edge' : 'border-transparent',
+                    name === pin ? 'border-edge' : 'border-transparent'
                   )}
                   style={{ top: rowTop(i) + 2, height: layout.rowHeight - 4 }}
                   aria-hidden
                 />
-              ),
+              )
           )}
 
         <RankedPlot
@@ -308,7 +361,7 @@ export function RankedBars<Row>({
                   className={cn(
                     'absolute max-w-40 truncate text-xs touch:max-w-full',
                     held ? 'text-ink' : 'text-ink-muted',
-                    !plot && 'invisible',
+                    !plot && 'invisible'
                   )}
                   style={{
                     left: touch ? 0 : NAME_INSET,
@@ -321,7 +374,13 @@ export function RankedBars<Row>({
                   <span
                     data-slot="ranked-bars-total"
                     className="absolute text-xs tabular-nums text-ink-muted"
-                    style={{ left: (ends.has(name) ? plot.atSurface(ends.get(name) as number) : plot.toPixel(totalAt(name))) + 8, top: rowTop(i) + layout.barTop + layout.barRoom / 2 - 8 }}
+                    style={{
+                      left:
+                        (ends.has(name)
+                          ? plot.atSurface(ends.get(name) as number)
+                          : plot.toPixel(totalAt(name))) + 8,
+                      top: rowTop(i) + layout.barTop + layout.barRoom / 2 - 8,
+                    }}
                   >
                     {formatValue(totalAt(name))}
                   </span>
@@ -338,7 +397,7 @@ export function RankedBars<Row>({
             role="status"
             className={cn(
               'glass pointer-events-none absolute z-tool-tip rounded-xl border border-edge-muted bg-menu-glass text-sm text-ink',
-              pinIndex >= 0 ? 'min-w-61' : 'min-w-44',
+              pinIndex >= 0 ? 'min-w-61' : 'min-w-44'
             )}
             style={{ left: tooltipBox.left, top: tooltipBox.top }}
           >

@@ -4,7 +4,9 @@ import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
 import { FilteredHiddenBanner } from '@base-ds/web/components/FilteredHiddenBanner';
 
 const Column = ({ children }: { children: ReactNode }) => (
-  <div className="@container flex h-[36rem] w-[44rem] max-w-full flex-col rounded-xl bg-panel">{children}</div>
+  <div className="@container flex h-[36rem] w-[44rem] max-w-full flex-col rounded-xl bg-panel">
+    {children}
+  </div>
 );
 
 /**

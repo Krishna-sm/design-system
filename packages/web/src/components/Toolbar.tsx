@@ -66,7 +66,9 @@ function ToolbarButton({ size, variant, ...props }: ToolbarButtonProps) {
   const context = useContext(ToolbarContext);
   return (
     <Base.Button
-      render={<Button size={size ?? context.size} variant={variant ?? context.variant} {...props} />}
+      render={
+        <Button size={size ?? context.size} variant={variant ?? context.variant} {...props} />
+      }
     />
   );
 }

@@ -1,5 +1,11 @@
 import { Popover as Base } from '@base-ui/react/popover';
-import { type ComponentProps, createContext, type CSSProperties, useContext, useState } from 'react';
+import {
+  type ComponentProps,
+  createContext,
+  type CSSProperties,
+  useContext,
+  useState,
+} from 'react';
 import { cn } from '@/lib/cn';
 import { fromPlacement, type Placement } from '@/lib/placement';
 import { type Depth, Layer } from './Layer';
@@ -55,7 +61,12 @@ function PopoverContent({ depth = 2, className, style, ...props }: PopoverConten
   const { placement, gutter, anchor } = useContext(PositionContext);
   return (
     <Base.Portal>
-      <Base.Positioner {...fromPlacement(placement)} sideOffset={gutter} anchor={anchor ?? undefined} className="z-action-menu">
+      <Base.Positioner
+        {...fromPlacement(placement)}
+        sideOffset={gutter}
+        anchor={anchor ?? undefined}
+        className="z-action-menu"
+      >
         <Layer depth={depth}>
           <Base.Popup
             {...props}
@@ -78,7 +89,10 @@ function PopoverTitle({ className, ...props }: Classed<ComponentProps<typeof Bas
   return <Base.Title {...props} className={cn('text-sm font-semibold text-ink', className)} />;
 }
 
-function PopoverDescription({ className, ...props }: Classed<ComponentProps<typeof Base.Description>>) {
+function PopoverDescription({
+  className,
+  ...props
+}: Classed<ComponentProps<typeof Base.Description>>) {
   return <Base.Description {...props} className={cn('text-sm text-ink-muted', className)} />;
 }
 

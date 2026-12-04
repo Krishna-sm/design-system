@@ -27,7 +27,10 @@ function StageMenu({ enquiry, onMove }: { enquiry: Enquiry; onMove: (stage: Stag
       <Dropdown.Content>
         <Dropdown.Group>
           <Dropdown.GroupLabel>Move to</Dropdown.GroupLabel>
-          <Dropdown.RadioGroup value={enquiry.stage} onChange={(value) => void move(value as Stage)}>
+          <Dropdown.RadioGroup
+            value={enquiry.stage}
+            onChange={(value) => void move(value as Stage)}
+          >
             {STAGES.map((stage) => (
               <Dropdown.RadioItem key={stage} value={stage} closeOnSelect>
                 {STAGE_LABEL[stage]}

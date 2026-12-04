@@ -21,7 +21,8 @@ export const SERIES_COLOR: Record<ChartHue, string> = {
 };
 
 /** The colour of the nth series. Past the last hue the order starts again. */
-export const seriesColor = (n: number) => SERIES_COLOR[CHART_HUES[n % CHART_HUES.length] as ChartHue];
+export const seriesColor = (n: number) =>
+  SERIES_COLOR[CHART_HUES[n % CHART_HUES.length] as ChartHue];
 
 const NUMBER = new Intl.NumberFormat();
 
@@ -40,7 +41,7 @@ export function SeriesKey({ color, shape }: { color: string | null; shape: Serie
       className={cn(
         'shrink-0',
         shape === 'line' ? 'h-[3px] w-3 rounded-full' : 'size-2.5 rounded-[3px]',
-        color === null && 'border border-ink-disabled',
+        color === null && 'border border-ink-disabled'
       )}
       style={color === null ? undefined : { backgroundColor: color }}
     />
@@ -84,7 +85,13 @@ export function Legend({
             onMouseLeave={onHover && (() => onHover(null))}
           >
             <SeriesKey color={off ? null : entry.color} shape={shape} />
-            <span className={off ? 'text-ink-disabled' : held?.has(entry.id) ? 'text-ink' : 'text-ink-muted'}>{entry.label}</span>
+            <span
+              className={
+                off ? 'text-ink-disabled' : held?.has(entry.id) ? 'text-ink' : 'text-ink-muted'
+              }
+            >
+              {entry.label}
+            </span>
           </Button>
         );
       })}
@@ -93,7 +100,13 @@ export function Legend({
 }
 
 /** A value in a tooltip, already formatted. `change` fills the column a pinned position opens. */
-export type TooltipRow = { id: string; label: string; color: string; value: string; change?: string };
+export type TooltipRow = {
+  id: string;
+  label: string;
+  color: string;
+  value: string;
+  change?: string;
+};
 
 /**
  * What a tooltip and a pinned panel say: the position, then a row per series.
@@ -116,7 +129,9 @@ export function TooltipBody({
   onClose?: () => void;
 }) {
   const change = (text: string | undefined) =>
-    versus !== undefined && <span className="w-15 text-right text-xs tabular-nums text-ink-subtle">{text}</span>;
+    versus !== undefined && (
+      <span className="w-15 text-right text-xs tabular-nums text-ink-subtle">{text}</span>
+    );
   return (
     <div className="flex min-w-40 flex-col gap-1.5 px-2.5 py-2">
       <div className="flex min-h-6 items-center gap-2 text-xs text-ink-subtle">

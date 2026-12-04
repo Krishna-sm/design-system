@@ -1,5 +1,5 @@
-import { Check, EnvelopeSimple, EnvelopeSimpleOpen, Trash } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Check, EnvelopeSimple, EnvelopeSimpleOpen, Trash } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Toolbar } from '@base-ds/web/components/Toolbar';
@@ -8,14 +8,18 @@ import { SwipableRow } from '@base-ds/web/patterns/SwipableRow';
 import { PHONE } from '../phone';
 import { ROWS } from './sample';
 
-const INBOX = ROWS.filter((row) => ['faq', 'sync', 'reminder', 'plan', 'contract', 'demo', 'hero', 'voiceover'].includes(row.id));
+const INBOX = ROWS.filter((row) =>
+  ['faq', 'sync', 'reminder', 'plan', 'contract', 'demo', 'hero', 'voiceover'].includes(row.id)
+);
 
 function Inbox({ initialSelected = [] }: { initialSelected?: string[] }) {
   const [items, setItems] = useState<EntityListItem[]>(INBOX);
   const [selected, setSelected] = useState<Set<string>>(new Set(initialSelected));
   const remove = (id: string) => setItems((prev) => prev.filter((item) => item.id !== id));
   const toggleUnread = (id: string) =>
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, unread: !item.unread } : item)));
+    setItems((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, unread: !item.unread } : item))
+    );
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-panel">
@@ -45,8 +49,20 @@ function Inbox({ initialSelected = [] }: { initialSelected?: string[] }) {
               onAction: () => toggleUnread(item.id),
             }}
             trailing={[
-              { label: 'Done', icon: <Check />, tone: 'success', dismiss: true, onAction: () => remove(item.id) },
-              { label: 'Delete', icon: <Trash />, tone: 'failure', dismiss: true, onAction: () => remove(item.id) },
+              {
+                label: 'Done',
+                icon: <Check />,
+                tone: 'success',
+                dismiss: true,
+                onAction: () => remove(item.id),
+              },
+              {
+                label: 'Delete',
+                icon: <Trash />,
+                tone: 'failure',
+                dismiss: true,
+                onAction: () => remove(item.id),
+              },
             ]}
           >
             {row}

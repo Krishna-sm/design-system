@@ -48,7 +48,9 @@ function TextFieldRoot({
   const invalid = validationState === 'invalid';
   return (
     <FieldInvalidContext.Provider value={invalid}>
-      <TextFieldContext.Provider value={{ value, defaultValue, onChange, required, readOnly, disabled }}>
+      <TextFieldContext.Provider
+        value={{ value, defaultValue, onChange, required, readOnly, disabled }}
+      >
         <Field.Root
           data-slot="text-field"
           {...props}
@@ -86,7 +88,13 @@ export type TextFieldTextAreaProps = Omit<ComponentProps<'textarea'>, 'className
   autoResize?: boolean;
 };
 
-function TextFieldTextArea({ className, autoResize, ref, onInput, ...props }: TextFieldTextAreaProps) {
+function TextFieldTextArea({
+  className,
+  autoResize,
+  ref,
+  onInput,
+  ...props
+}: TextFieldTextAreaProps) {
   const { value, defaultValue, onChange, required, readOnly } = useContext(TextFieldContext);
   const element = useRef<HTMLTextAreaElement | null>(null);
   const resize = useCallback(() => {
@@ -157,7 +165,10 @@ const TextFieldErrorMessage = createFieldErrorMessage(Field.Error, {
   anchor: '[data-slot=text-field-input],[data-slot=text-field-textarea]',
 });
 
-export type TextFieldDescriptionProps = Omit<ComponentProps<typeof Field.Description>, 'className'> & {
+export type TextFieldDescriptionProps = Omit<
+  ComponentProps<typeof Field.Description>,
+  'className'
+> & {
   className?: string;
 };
 

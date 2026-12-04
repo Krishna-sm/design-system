@@ -1,5 +1,5 @@
-import { ArrowRight, CheckCircle, Envelope, MagnifyingGlass } from '@phosphor-icons/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ArrowRight, CheckCircle, Envelope, MagnifyingGlass } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { ButtonGroup } from '@base-ds/web/components/ButtonGroup';
@@ -91,7 +91,12 @@ export const AddonsAndActions: Story = {
 export const ButtonGroupComposition: Story = {
   name: 'Button group composition',
   render: () => (
-    <ButtonGroup variant="outlined" size="md" className="w-full max-w-sm" aria-label="Search documents">
+    <ButtonGroup
+      variant="outlined"
+      size="md"
+      className="w-full max-w-sm"
+      aria-label="Search documents"
+    >
       <InputGroup>
         <InputGroup.Input placeholder="Search documents" aria-label="Search query" />
         <InputGroup.Addon align="inline-start">

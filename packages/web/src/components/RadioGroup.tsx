@@ -1,14 +1,7 @@
 import { Field } from '@base-ui/react/field';
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
-import {
-  type ComponentProps,
-  createContext,
-  useContext,
-  useEffect,
-  useId,
-  useState,
-} from 'react';
+import { type ComponentProps, createContext, useContext, useEffect, useId, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { createFieldErrorMessage, FieldInvalidContext } from './FieldError';
 
@@ -43,7 +36,9 @@ type ItemProps = Omit<ComponentProps<'div'>, 'className'> & {
 type ItemControlProps = Omit<ComponentProps<typeof Radio.Root>, 'className' | 'value'> & {
   className?: string;
 };
-type ItemLabelProps = Omit<ComponentProps<typeof Field.Label>, 'className'> & { className?: string };
+type ItemLabelProps = Omit<ComponentProps<typeof Field.Label>, 'className'> & {
+  className?: string;
+};
 
 const CONTROL_CLASS = cn(
   'inline-flex items-center justify-center size-4 shrink-0 rounded-full',
@@ -62,7 +57,9 @@ const DOT_CLASS = cn(
   'transition-transform duration-150 ease-out motion-reduce:transition-none'
 );
 
-const GroupLabelContext = createContext<{ id: string; register: (on: boolean) => void } | null>(null);
+const GroupLabelContext = createContext<{ id: string; register: (on: boolean) => void } | null>(
+  null
+);
 const ItemContext = createContext<{ value: string; disabled?: boolean }>({ value: '' });
 
 function RadioGroupRoot({
@@ -119,7 +116,10 @@ function RadioGroupLabel({ className, ...props }: Omit<ComponentProps<'span'>, '
   return <span {...props} id={context?.id} className={className} />;
 }
 
-function RadioGroupDescription({ className, ...props }: ComponentProps<typeof Field.Description> & { className?: string }) {
+function RadioGroupDescription({
+  className,
+  ...props
+}: ComponentProps<typeof Field.Description> & { className?: string }) {
   return <Field.Description {...props} render={<div />} className={className} />;
 }
 

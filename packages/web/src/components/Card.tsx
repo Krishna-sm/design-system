@@ -32,11 +32,23 @@ function Root({ depth, offset, variant = 'outlined', className, ...props }: Card
 }
 
 function Header({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card-header" {...props} className={cn('flex min-w-0 flex-col gap-1 p-3', className)} />;
+  return (
+    <div
+      data-slot="card-header"
+      {...props}
+      className={cn('flex min-w-0 flex-col gap-1 p-3', className)}
+    />
+  );
 }
 
 function Body({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card-body" {...props} className={cn('min-w-0 p-3 text-sm leading-6', className)} />;
+  return (
+    <div
+      data-slot="card-body"
+      {...props}
+      className={cn('min-w-0 p-3 text-sm leading-6', className)}
+    />
+  );
 }
 
 /** Give media an explicit height or aspect ratio at the call site. */
@@ -107,7 +119,13 @@ function Tile({ className, ...props }: ComponentProps<'div'>) {
 }
 
 function Content({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card-content" {...props} className={cn('flex min-w-0 flex-1 flex-col gap-1', className)} />;
+  return (
+    <div
+      data-slot="card-content"
+      {...props}
+      className={cn('flex min-w-0 flex-1 flex-col gap-1', className)}
+    />
+  );
 }
 
 function Title({ className, ...props }: ComponentProps<'div'>) {
@@ -144,7 +162,13 @@ function Metadata({ className, ...props }: ComponentProps<'div'>) {
 }
 
 function Actions({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card-actions" {...props} className={cn('flex shrink-0 items-center gap-1', className)} />;
+  return (
+    <div
+      data-slot="card-actions"
+      {...props}
+      className={cn('flex shrink-0 items-center gap-1', className)}
+    />
+  );
 }
 
 /**
