@@ -32,6 +32,8 @@
   "ignorePatterns": [
     "bun.lock",
     "storybook-static/**",
+    "packages/tokens/src/generated/tokens.native.ts",
+    "packages/tokens/src/templates/tokens.static.css",
     "packages/web/src/styles/palette.css",
     "packages/web/src/styles/themes.css",
     "packages/web/src/styles/tokens.css"
