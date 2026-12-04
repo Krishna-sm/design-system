@@ -23,10 +23,10 @@ export function Layer({ depth, offset = 0, children }: LayerProps) {
   const parent = useContext(LayerContext);
   const resolved = clamp((depth ?? parent) + offset);
   return (
-    <LayerContext.Provider value={resolved}>
+    <LayerContext value={resolved}>
       <div data-layer="" data-depth={resolved} style={{ display: 'contents' }}>
         {children}
       </div>
-    </LayerContext.Provider>
+    </LayerContext>
   );
 }

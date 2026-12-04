@@ -80,8 +80,8 @@ function RadioGroupRoot({
   const [hasLabel, setHasLabel] = useState(false);
   const invalid = validationState === 'invalid';
   return (
-    <FieldInvalidContext.Provider value={invalid}>
-      <GroupLabelContext.Provider value={{ id: labelId, register: setHasLabel }}>
+    <FieldInvalidContext value={invalid}>
+      <GroupLabelContext value={{ id: labelId, register: setHasLabel }}>
         <Field.Root
           name={name}
           disabled={disabled}
@@ -101,8 +101,8 @@ function RadioGroupRoot({
         >
           {children}
         </Field.Root>
-      </GroupLabelContext.Provider>
-    </FieldInvalidContext.Provider>
+      </GroupLabelContext>
+    </FieldInvalidContext>
   );
 }
 
@@ -125,13 +125,13 @@ function RadioGroupDescription({
 
 function RadioGroupItem({ value, disabled, className, ...props }: ItemProps) {
   return (
-    <ItemContext.Provider value={{ value, disabled }}>
+    <ItemContext value={{ value, disabled }}>
       <Field.Item
         {...props}
         disabled={disabled}
         className={cn('group/radio-item inline-flex items-center gap-2', className)}
       />
-    </ItemContext.Provider>
+    </ItemContext>
   );
 }
 

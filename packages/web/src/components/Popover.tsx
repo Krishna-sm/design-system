@@ -37,9 +37,9 @@ export type PopoverProps = ComponentProps<typeof Base.Root> & {
 function PopoverRoot({ placement = 'bottom', gutter = 0, ...props }: PopoverProps) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   return (
-    <PositionContext.Provider value={{ placement, gutter, anchor, setAnchor }}>
+    <PositionContext value={{ placement, gutter, anchor, setAnchor }}>
       <Base.Root {...props} />
-    </PositionContext.Provider>
+    </PositionContext>
   );
 }
 

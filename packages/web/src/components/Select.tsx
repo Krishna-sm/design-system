@@ -314,8 +314,8 @@ function SelectRoot<Option>({
   ];
 
   return (
-    <FieldInvalidContext.Provider value={invalid}>
-      <SelectContext.Provider
+    <FieldInvalidContext value={invalid}>
+      <SelectContext
         value={{
           nodes: nodes as SelectItemNode<unknown>[],
           itemComponent: (itemComponent ?? DefaultItem) as SelectContextValue['itemComponent'],
@@ -350,8 +350,8 @@ function SelectRoot<Option>({
             {children}
           </BaseSelect.Root>
         </Field.Root>
-      </SelectContext.Provider>
-    </FieldInvalidContext.Provider>
+      </SelectContext>
+    </FieldInvalidContext>
   );
 }
 

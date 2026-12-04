@@ -106,12 +106,10 @@ function CalloutRoot({
     overflowPadding,
   };
   if (pinned) {
-    return (
-      <CalloutContext.Provider value={context}>{open ? children : null}</CalloutContext.Provider>
-    );
+    return <CalloutContext value={context}>{open ? children : null}</CalloutContext>;
   }
   return (
-    <CalloutContext.Provider value={context}>
+    <CalloutContext value={context}>
       <Popover.Root
         open={open}
         defaultOpen={defaultOpen}
@@ -120,7 +118,7 @@ function CalloutRoot({
       >
         {children}
       </Popover.Root>
-    </CalloutContext.Provider>
+    </CalloutContext>
   );
 }
 

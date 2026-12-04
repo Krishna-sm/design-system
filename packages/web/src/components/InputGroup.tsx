@@ -134,7 +134,7 @@ function InputGroupRoot({
   };
 
   return (
-    <InputGroupContext.Provider value={context}>
+    <InputGroupContext value={context}>
       <div
         data-slot="input-group"
         data-size={size}
@@ -151,7 +151,7 @@ function InputGroupRoot({
       >
         {children}
       </div>
-    </InputGroupContext.Provider>
+    </InputGroupContext>
   );
 }
 

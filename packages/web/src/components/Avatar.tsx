@@ -81,7 +81,7 @@ function AvatarRoot({
   ...props
 }: AvatarProps) {
   return (
-    <AvatarContext.Provider value={{ size, shape }}>
+    <AvatarContext value={{ size, shape }}>
       <Base.Root
         render={<div />}
         data-slot="avatar"
@@ -90,7 +90,7 @@ function AvatarRoot({
         {...props}
         className={avatarClasses({ size, shape, highlightEdge, className })}
       />
-    </AvatarContext.Provider>
+    </AvatarContext>
   );
 }
 

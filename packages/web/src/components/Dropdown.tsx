@@ -55,9 +55,9 @@ function DropdownRoot({
   ...props
 }: DropdownProps) {
   return (
-    <PositionContext.Provider value={{ placement, gutter, shift }}>
+    <PositionContext value={{ placement, gutter, shift }}>
       <Base.Root {...props} />
-    </PositionContext.Provider>
+    </PositionContext>
   );
 }
 
@@ -240,7 +240,7 @@ function DropdownCheckboxItem({
   ...props
 }: DropdownCheckboxItemProps) {
   return (
-    <IndicatorContext.Provider value="checkbox">
+    <IndicatorContext value="checkbox">
       <Base.CheckboxItem
         {...props}
         onCheckedChange={onChange}
@@ -254,7 +254,7 @@ function DropdownCheckboxItem({
         </div>
         {children}
       </Base.CheckboxItem>
-    </IndicatorContext.Provider>
+    </IndicatorContext>
   );
 }
 
@@ -297,13 +297,13 @@ export type DropdownRadioItemProps = Classed<
 
 function DropdownRadioItem({ className, closeOnSelect, ...props }: DropdownRadioItemProps) {
   return (
-    <IndicatorContext.Provider value="radio">
+    <IndicatorContext value="radio">
       <Base.RadioItem
         {...props}
         closeOnClick={closeOnSelect}
         className={cn(ROW_CLASS, className)}
       />
-    </IndicatorContext.Provider>
+    </IndicatorContext>
   );
 }
 
