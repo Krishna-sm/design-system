@@ -20,7 +20,6 @@ export const TRANSPARENT_COLOR: ColorValue = {
   alpha: 0,
 };
 
-/** Parse a CSS color literal (`oklch(...)`, `white`, `transparent`, etc.) into ColorValue. */
 export function parseCssColor(css: string): ColorValue {
   const trimmed = css.trim();
   if (trimmed === 'transparent') return TRANSPARENT_COLOR;
@@ -38,12 +37,6 @@ export function parseCssColor(css: string): ColorValue {
   };
 }
 
-/**
- * Mix two colors according to CSS Color 4 `color-mix(in <space>, a p%, b)`.
- * - Handles `transparent` (alpha === 0) without darkening toward black.
- * - Handles achromatic hues (`c ~ 0` or `h === undefined`) as powerless/missing.
- * - Interpolates polar hue along the shorter arc in `oklch`.
- */
 export function mixColors(
   space: 'oklch' | 'srgb',
   a: ColorValue,
@@ -60,7 +53,7 @@ export function mixColors(
     return TRANSPARENT_COLOR;
   }
 
-  // When one side is fully transparent, its color channels are powerless per CSS Color 4.
+  // Zero-alpha inputs have powerless channels in CSS Color 4, so carry the opaque side's color.
   if (alphaA <= 1e-6) {
     return { ...b, alpha: outAlpha };
   }
@@ -84,25 +77,22 @@ export function mixColors(
     };
   }
 
-  // OKLCH premultiplied interpolation
   const l = (wA * alphaA * a.l + wB * alphaB * b.l) / outAlpha;
   const c = (wA * alphaA * a.c + wB * alphaB * b.c) / outAlpha;
 
-  const aChromatic = a.c > 1e-5 && a.h !== undefined;
-  const bChromatic = b.c > 1e-5 && b.h !== undefined;
+  const hueA = a.c > 1e-5 && a.h !== undefined ? a.h : undefined;
+  const hueB = b.c > 1e-5 && b.h !== undefined ? b.h : undefined;
 
   let h: number | undefined;
-  if (!aChromatic && !bChromatic) {
+  if (hueA === undefined && hueB === undefined) {
     h = undefined;
-  } else if (aChromatic && !bChromatic) {
-    h = a.h;
-  } else if (!aChromatic && bChromatic) {
-    h = b.h;
-  } else {
-    let h1 = a.h! % 360;
-    let h2 = b.h! % 360;
-    if (h1 < 0) h1 += 360;
-    if (h2 < 0) h2 += 360;
+  } else if (hueA !== undefined && hueB === undefined) {
+    h = hueA;
+  } else if (hueA === undefined && hueB !== undefined) {
+    h = hueB;
+  } else if (hueA !== undefined && hueB !== undefined) {
+    const h1 = ((hueA % 360) + 360) % 360;
+    const h2 = ((hueB % 360) + 360) % 360;
     let diff = h2 - h1;
     if (diff > 180) diff -= 360;
     if (diff < -180) diff += 360;
@@ -112,7 +102,6 @@ export function mixColors(
   return { mode: 'oklch', l, c, h, alpha: outAlpha };
 }
 
-/** Apply relative OKLCH transform (`l` override/cap and/or `alpha` override). */
 export function applyRelativeOklch(
   base: ColorValue,
   opts: { l?: 'l' | number | { minCap: number }; alpha?: number }
@@ -136,10 +125,6 @@ export function applyRelativeOklch(
 const clampByte = (v: number) => Math.max(0, Math.min(255, Math.round(v * 255)));
 const toHexByte = (n: number) => n.toString(16).padStart(2, '0');
 
-/**
- * Format a resolved ColorValue into `#rrggbb` (when opaque) or `rgba(r, g, b, a)`.
- * Maps out-of-gamut OKLCH colors into sRGB via CSS Color 4 OKLCH chroma reduction.
- */
 export function formatNativeColor(color: ColorValue): string {
   if (color.alpha <= 1e-6) {
     return 'rgba(0, 0, 0, 0)';

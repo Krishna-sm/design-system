@@ -11,42 +11,46 @@ export { getTokensForTheme, nativeTokens } from '../generated/tokens.native.ts';
 
 export type Depth = 0 | 1 | 2 | 3 | 4;
 
-type ThemeContextValue = ResolvedThemeTokens & {
-  /** Returns the surface color at a Layer depth (0..4, clamped). */
-  surface: (depth?: Depth) => string;
-  /** Returns the inset surface color below a Layer depth (0..4, clamped). */
-  inset: (depth?: Depth) => string;
+const INSET_DEPTH: Record<Depth, Depth> = {
+  0: 0,
+  1: 0,
+  2: 1,
+  3: 2,
+  4: 3,
 };
 
-const clampDepth = (depth: number): Depth => Math.min(4, Math.max(0, depth)) as Depth;
+type ThemeContextValue = ResolvedThemeTokens & {
+  surface: (depth?: Depth) => string;
+  inset: (depth?: Depth) => string;
+};
 
 const makeValue = (theme: ThemeName): ThemeContextValue => {
   const base = getTokensForTheme(theme);
   return {
     ...base,
-    surface: (depth: Depth = 0) => base.surfaces[clampDepth(depth)],
-    inset: (depth: Depth = 0) => base.surfaces[clampDepth(depth - 1)],
+    surface: (depth: Depth = 0) => base.surfaces[depth],
+    inset: (depth: Depth = 0) => base.surfaces[INSET_DEPTH[depth]],
   };
 };
 
-const TokensContext = createContext<ThemeContextValue>(makeValue('dark'));
+const THEME_VALUES: Record<ThemeName, ThemeContextValue> = {
+  dark: makeValue('dark'),
+  light: makeValue('light'),
+};
+
+const TokensContext = createContext<ThemeContextValue>(THEME_VALUES.dark);
 
 export type ThemeProviderProps = {
-  /** Override OS color scheme (`useColorScheme()`). */
   theme?: ThemeName;
   children?: ReactNode;
 };
 
-/**
- * Provides resolved `@base-ds/tokens` values keyed on React Native's `useColorScheme()`.
- */
 export function ThemeProvider({ theme, children }: ThemeProviderProps) {
   const systemScheme = useColorScheme();
   const resolvedTheme: ThemeName = theme ?? (systemScheme === 'light' ? 'light' : 'dark');
-  return <TokensContext value={makeValue(resolvedTheme)}>{children}</TokensContext>;
+  return <TokensContext value={THEME_VALUES[resolvedTheme]}>{children}</TokensContext>;
 }
 
-/** Reads the active theme's resolved design tokens inside a `ThemeProvider`. */
 export function useTokens(): ThemeContextValue {
   return useContext(TokensContext);
 }

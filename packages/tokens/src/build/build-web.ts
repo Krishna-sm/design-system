@@ -200,8 +200,7 @@ function renderGlassBlock(glass: GlassThemeTokens, includeIsland: boolean): stri
 function renderCompatibilityBlock(): string {
   // Group into accent, 12 hues, then semantic status + alerts for exact parity.
   const lines: string[] = [];
-  for (let i = 0; i < COMPATIBILITY_COLOR_TOKENS.length; i++) {
-    const entry = COMPATIBILITY_COLOR_TOKENS[i]!;
+  for (const [i, entry] of COMPATIBILITY_COLOR_TOKENS.entries()) {
     if (i === 3) lines.push('');
     if (i === 39) lines.push('');
     lines.push(`  --color-${entry.cssName}: ${renderExpr(entry.expr)};`);
