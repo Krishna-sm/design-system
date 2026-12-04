@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
+import { useButtonGroupContext } from './ButtonGroup.tsx';
 import { Icon, type IconProps, type IconSize } from './Icon.tsx';
 import { Text, type TextProps, type TextVariant } from './Text.tsx';
 
@@ -111,12 +112,16 @@ export function resolveButtonContainerStyle(
     pressed = false,
     disabled = false,
     fullWidth = false,
+    inGroup = false,
+    stretchInGroup = false,
   }: {
     variant?: ButtonVariant;
     size?: ButtonSize;
     pressed?: boolean;
     disabled?: boolean;
     fullWidth?: boolean;
+    inGroup?: boolean;
+    stretchInGroup?: boolean;
   } = {}
 ): ViewStyle {
   const colors = resolveButtonColors(tokens, { variant, pressed, disabled });
@@ -130,15 +135,15 @@ export function resolveButtonContainerStyle(
 
   return {
     backgroundColor: colors.backgroundColor,
-    borderColor: colors.borderColor,
-    borderWidth: tokens.borderWidth.ios,
-    borderRadius: tokens.radius.md,
+    borderColor: inGroup ? 'transparent' : colors.borderColor,
+    borderWidth: inGroup ? 0 : tokens.borderWidth.ios,
+    borderRadius: inGroup ? 0 : tokens.radius.md,
     minHeight: tokens.sidebar.touchControlSize,
     minWidth: isIconOnly ? tokens.sidebar.touchControlSize : undefined,
     paddingHorizontal,
     gap,
     width: fullWidth ? '100%' : undefined,
-    alignSelf: fullWidth ? 'stretch' : 'flex-start',
+    alignSelf: fullWidth || stretchInGroup ? 'stretch' : 'flex-start',
     opacity: colors.opacity,
   };
 }
@@ -153,8 +158,8 @@ export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
 };
 
 export function Button({
-  variant = 'ghost',
-  size = 'md',
+  variant: variantProp,
+  size: sizeProp,
   fullWidth = false,
   disabled = false,
   loading = false,
@@ -164,6 +169,11 @@ export function Button({
   ...props
 }: ButtonProps) {
   const tokens = useTokens();
+  const group = useButtonGroupContext();
+  const variant = variantProp ?? group?.variant ?? 'ghost';
+  const size = sizeProp ?? group?.size ?? 'md';
+  const inGroup = group !== null;
+  const stretchInGroup = group?.orientation === 'vertical';
   const isDisabled = Boolean(disabled) || loading;
 
   return (
@@ -180,6 +190,8 @@ export function Button({
           pressed,
           disabled: isDisabled,
           fullWidth,
+          inGroup,
+          stretchInGroup,
         });
         const callerStyle = typeof style === 'function' ? style(state) : style;
         return [styles.base, containerStyle, callerStyle];
