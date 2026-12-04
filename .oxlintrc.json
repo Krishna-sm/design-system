@@ -55,14 +55,7 @@
     "react/no-render-return-value": "error",
     "react/no-did-mount-set-state": "error",
     "react/no-did-update-set-state": "error",
-    "react/no-will-update-set-state": "error"
-  },
-  "overrides": [
-    {
-      "files": ["packages/native/**/*.{ts,tsx}", "apps/native-storybook/**/*.{ts,tsx}"],
-      "rules": {
-        "native/no-raw-rn-text": "error"
-      }
-    }
-  ]
+    "react/no-will-update-set-state": "error",
+    "native/no-raw-rn-text": "error"
+  }
 }

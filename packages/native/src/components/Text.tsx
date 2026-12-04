@@ -38,7 +38,6 @@ export type TextStyleOptions = {
   tone?: TextTone;
 };
 
-/** Computes the resolved React Native TextStyle for a variant, weight, and tone. */
 export function resolveTextStyle(
   tokens: ResolvedThemeTokens,
   { variant = 'body', weight, tone = 'ink' }: TextStyleOptions = {}
@@ -56,10 +55,6 @@ export function resolveTextStyle(
 
 export type TextProps = RNTextProps & TextStyleOptions;
 
-/**
- * Base text primitive for React Native. Applies typography scale, family,
- * weight, and theme-aware ink or hue tones from `@base-ds/tokens`.
- */
 export function Text({ variant = 'body', weight, tone = 'ink', style, ...props }: TextProps) {
   const tokens = useTokens();
   const resolvedStyle = resolveTextStyle(tokens, { variant, weight, tone });

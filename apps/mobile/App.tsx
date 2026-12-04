@@ -1,7 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Text } from '@base-ds/native/components/Text';
 import { HUE_NAMES } from '@base-ds/tokens';
 import { ThemeProvider, type ThemeName, useTokens } from '@base-ds/tokens/react-native';
 
@@ -18,7 +19,7 @@ function TokensPreview({
   onSelectChoice: (next: SchemeChoice) => void;
 }) {
   const tokens = useTokens();
-  const { colors, typography, spacing, radius, borderWidth, hues } = tokens;
+  const { colors, spacing, radius, borderWidth, hues } = tokens;
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.page }]}>
@@ -31,10 +32,10 @@ function TokensPreview({
       >
         <View style={styles.header}>
           <View>
-            <Text style={[typography.size.xl, styles.bold, { color: colors.ink }]}>
+            <Text variant="heading" weight="semibold">
               base-ds tokens
             </Text>
-            <Text style={[typography.size.xs, { color: colors.inkSubtle }]}>
+            <Text variant="caption" tone="ink-subtle">
               Active scheme: {tokens.theme}
             </Text>
           </View>
@@ -64,12 +65,7 @@ function TokensPreview({
                     backgroundColor: active ? colors.selected : 'transparent',
                   }}
                 >
-                  <Text
-                    style={[
-                      typography.size.xs,
-                      { color: active ? colors.accent : colors.inkMuted },
-                    ]}
-                  >
+                  <Text variant="caption" tone={active ? 'accent' : 'ink-muted'}>
                     {option}
                   </Text>
                 </Pressable>
@@ -88,7 +84,7 @@ function TokensPreview({
             gap: spacing['2'],
           }}
         >
-          <Text style={[typography.size.xs, styles.medium, { color: colors.inkSubtle }]}>
+          <Text variant="caption" weight="medium" tone="ink-subtle">
             SURFACES (DEPTH 0–4)
           </Text>
           <View style={[styles.row, { gap: spacing['2'] }]}>
@@ -106,7 +102,9 @@ function TokensPreview({
                   },
                 ]}
               >
-                <Text style={[typography.size.xs, { color: colors.inkMuted }]}>{depth}</Text>
+                <Text variant="caption" tone="ink-muted">
+                  {depth}
+                </Text>
               </View>
             ))}
           </View>
@@ -122,19 +120,19 @@ function TokensPreview({
             gap: spacing['1.5'],
           }}
         >
-          <Text style={[typography.size.xs, styles.medium, { color: colors.inkSubtle }]}>
+          <Text variant="caption" weight="medium" tone="ink-subtle">
             INK HIERARCHY
           </Text>
-          <Text style={[typography.size.base, { color: colors.ink }]}>
+          <Text variant="body" tone="ink">
             Primary ink — body copy and titles
           </Text>
-          <Text style={[typography.size.sm, { color: colors.inkMuted }]}>
+          <Text variant="label" weight="regular" tone="ink-muted">
             Muted ink — supporting descriptions
           </Text>
-          <Text style={[typography.size.xs, { color: colors.inkSubtle }]}>
+          <Text variant="caption" tone="ink-subtle">
             Subtle ink — labels and metadata
           </Text>
-          <Text style={[typography.size.xs, { color: colors.inkDisabled }]}>
+          <Text variant="caption" tone="ink-disabled">
             Disabled ink — unavailable controls
           </Text>
         </View>
@@ -149,7 +147,7 @@ function TokensPreview({
             gap: spacing['2'],
           }}
         >
-          <Text style={[typography.size.xs, styles.medium, { color: colors.inkSubtle }]}>
+          <Text variant="caption" weight="medium" tone="ink-subtle">
             ACCENT & HUES ({HUE_NAMES.length} SHARED)
           </Text>
           <View style={[styles.wrapRow, { gap: spacing['2'] }]}>
@@ -161,7 +159,7 @@ function TokensPreview({
                 paddingVertical: spacing['1'],
               }}
             >
-              <Text style={[typography.size.xs, styles.medium, { color: colors.accentInk }]}>
+              <Text variant="caption" weight="medium" tone="accent">
                 accent
               </Text>
             </View>
@@ -175,7 +173,7 @@ function TokensPreview({
                   paddingVertical: spacing['1'],
                 }}
               >
-                <Text style={[typography.size.xs, styles.medium, { color: hues[hue].ink }]}>
+                <Text variant="caption" weight="medium" tone={hue}>
                   {hue}
                 </Text>
               </View>
@@ -209,6 +207,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
   wrapRow: { flexDirection: 'row', flexWrap: 'wrap' },
   surfaceBox: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 48 },
-  bold: { fontWeight: '600' },
-  medium: { fontWeight: '500' },
 });

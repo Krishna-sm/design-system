@@ -30,11 +30,13 @@ const TONE_COLOR_KEYS: Record<SemanticTextTone, keyof ResolvedThemeTokens['color
   warning: 'warningInk',
 };
 
-/** Resolves a semantic or hue tone name to a theme-aware native color string. */
+function isSemanticTone(tone: TextTone): tone is SemanticTextTone {
+  return SEMANTIC_TEXT_TONES.some((candidate) => candidate === tone);
+}
+
 export function resolveToneColor(tokens: ResolvedThemeTokens, tone: TextTone = 'ink'): string {
-  if (tone in TONE_COLOR_KEYS) {
-    const key = TONE_COLOR_KEYS[tone as SemanticTextTone];
-    return tokens.colors[key];
+  if (isSemanticTone(tone)) {
+    return tokens.colors[TONE_COLOR_KEYS[tone]];
   }
-  return tokens.hues[tone as HueName].ink;
+  return tokens.hues[tone].ink;
 }
