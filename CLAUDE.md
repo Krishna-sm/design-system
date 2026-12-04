@@ -17,7 +17,7 @@ A Storybook of Vasu's visual language, built on Base UI, that he studies and reu
 ## Ship
 
 - **Run** — `bun run storybook`, port 6006. The toolbar "Theme" menu switches `dark` and `light` (`data-theme` on `<html>`). A phone or tablet viewport sets `data-touch-device="true"` on `<html>`.
-- **Gate** — `bun run format:check`, `bun run lint`, `bun run typecheck` and `bun run build-storybook` pass. A change to `Chart` also passes `node apps/storybook/checks/chart.check.mjs` against the running Storybook, a change to `RankedBars` passes `node apps/storybook/checks/ranked-bars.check.mjs`, a change to `Donut` passes `node apps/storybook/checks/donut.check.mjs`, and a change to a focus outline or to the layers in `packages/web/src/styles` passes `node apps/storybook/checks/focus-ring.check.mjs`. Look at a changed story in Dark and Light, and at iPhone 14 when it has a phone form.
+- **Gate** — `bun run format:check`, `bun run lint`, `bun run typecheck`, `bun run test` and `bun run build-storybook` pass. If tokens change, run `bun run tokens:build` to regenerate web CSS and `tokens.native.ts`. A change to `Chart` also passes `node apps/storybook/checks/chart.check.mjs` against the running Storybook, a change to `RankedBars` passes `node apps/storybook/checks/ranked-bars.check.mjs`, a change to `Donut` passes `node apps/storybook/checks/donut.check.mjs`, and a change to a focus outline or to the layers in `packages/web/src/styles` passes `node apps/storybook/checks/focus-ring.check.mjs`. Look at a changed story in Dark and Light, and at iPhone 14 when it has a phone form.
 - **Ship** — none. Local only; land on `main`.
 
 ## Where things live
@@ -26,9 +26,12 @@ A Storybook of Vasu's visual language, built on Base UI, that he studies and reu
 package.json                     Bun workspaces (`packages/*`, `apps/*`) and root scripts
 .oxlintrc.json / .oxlint/        oxlint configuration and local React 19 lint rules
 tsconfig.base.json               shared TypeScript compiler options extended by each workspace
+packages/tokens/ (@base-ds/tokens)
+  src/source/     single source of truth for palette, themes, derived recipes, scales, and motion
+  src/build/      generators for web CSS (palette.css, themes.css, tokens.css) and resolved tokens.native.ts
+  src/native/     ThemeProvider and useTokens() keyed on React Native's useColorScheme()
 packages/web/ (@base-ds/web)
-  src/styles/     palette.css (raw colors) -> themes.css (roles per theme) -> tokens.css (Tailwind @theme, layers, glass,
-                  motion, touch), copied as is from the prototype; base-ui.css adds what Base UI needs, chart.css the series colors
+  src/styles/     generated palette.css, themes.css, tokens.css + hand-authored base-ui.css, grain.css, chart.css
   src/lib/        cn (clsx + tailwind-merge), touch (data-touch-device, useTouch), mobile (useMobile), hue,
                   variants (createVariants), placement, chart (window math; ring.ts, the donut's maths; motion.ts, chart timings and the
                   glide hook; parts.tsx, the key, legend and tooltip body charts share; tanstack*, the only files that import
@@ -40,6 +43,8 @@ apps/storybook/ (@base-ds/storybook)
   .storybook/     Storybook config, Vite @/ alias into packages/web, Tailwind @source, preview decorators
   src/stories/    one folder per Storybook section; consumes @base-ds/web/* (patterns/lead-detail/ composes ResourceDetail)
   checks/         Playwright behaviour and focus-ring checks run against the live Storybook
+apps/mobile/ (@base-ds/mobile)
+  App.tsx         Expo screen verifying shared surfaces, ink, and hues across dark/light color schemes
 ```
 
 ## Conventions
