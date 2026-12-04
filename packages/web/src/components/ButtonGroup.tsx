@@ -90,7 +90,7 @@ function Root({
   ...props
 }: ButtonGroupProps) {
   return (
-    <ButtonGroupContext.Provider value={{ variant, size, orientation }}>
+    <ButtonGroupContext value={{ variant, size, orientation }}>
       <Layer depth={depth ?? 0}>
         <div
           {...props}
@@ -109,7 +109,7 @@ function Root({
           </div>
         </div>
       </Layer>
-    </ButtonGroupContext.Provider>
+    </ButtonGroupContext>
   );
 }
 

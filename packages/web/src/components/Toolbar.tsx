@@ -42,7 +42,7 @@ function ToolbarRoot({
   ...props
 }: ToolbarProps) {
   return (
-    <ToolbarContext.Provider value={{ size, variant, orientation }}>
+    <ToolbarContext value={{ size, variant, orientation }}>
       <Layer depth={depth}>
         <Base.Root
           data-slot="toolbar"
@@ -55,7 +55,7 @@ function ToolbarRoot({
           )}
         />
       </Layer>
-    </ToolbarContext.Provider>
+    </ToolbarContext>
   );
 }
 

@@ -62,7 +62,7 @@ function DialogRoot(props: DialogProps) {
 
 function DialogDrawer(props: DialogProps) {
   return (
-    <DrawerContext.Provider value>
+    <DrawerContext value>
       <MobileDrawer
         side="bottom"
         open={props.open}
@@ -90,7 +90,7 @@ function DialogDrawer(props: DialogProps) {
           </MobileDrawer.Content>
         </MobileDrawer.Portal>
       </MobileDrawer>
-    </DrawerContext.Provider>
+    </DrawerContext>
   );
 }
 

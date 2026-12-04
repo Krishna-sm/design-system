@@ -47,10 +47,8 @@ function TextFieldRoot({
 }: TextFieldProps) {
   const invalid = validationState === 'invalid';
   return (
-    <FieldInvalidContext.Provider value={invalid}>
-      <TextFieldContext.Provider
-        value={{ value, defaultValue, onChange, required, readOnly, disabled }}
-      >
+    <FieldInvalidContext value={invalid}>
+      <TextFieldContext value={{ value, defaultValue, onChange, required, readOnly, disabled }}>
         <Field.Root
           data-slot="text-field"
           {...props}
@@ -59,8 +57,8 @@ function TextFieldRoot({
           invalid={invalid || undefined}
           className={cn('grid w-full gap-1.5', className)}
         />
-      </TextFieldContext.Provider>
-    </FieldInvalidContext.Provider>
+      </TextFieldContext>
+    </FieldInvalidContext>
   );
 }
 

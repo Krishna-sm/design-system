@@ -129,9 +129,9 @@ export function BottomNav({ items, activeId, onSelect, mark, footer }: BottomNav
                 </MobileDrawer.Section>
               )}
               {footer && (
-                <RailFormContext.Provider value="sheet">
+                <RailFormContext value="sheet">
                   <MobileDrawer.Section>{footer}</MobileDrawer.Section>
-                </RailFormContext.Provider>
+                </RailFormContext>
               )}
             </MobileDrawer.ScrollBody>
           </MobileDrawer.Content>

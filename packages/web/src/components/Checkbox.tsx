@@ -126,8 +126,8 @@ function CheckboxRoot({
 }: CheckboxProps) {
   const invalid = validationState === 'invalid';
   return (
-    <FieldInvalidContext.Provider value={invalid}>
-      <CheckboxContext.Provider
+    <FieldInvalidContext value={invalid}>
+      <CheckboxContext
         value={{
           checked,
           defaultChecked,
@@ -146,8 +146,8 @@ function CheckboxRoot({
           invalid={invalid || undefined}
           className={cn('inline-flex items-center gap-2', className)}
         />
-      </CheckboxContext.Provider>
-    </FieldInvalidContext.Provider>
+      </CheckboxContext>
+    </FieldInvalidContext>
   );
 }
 
