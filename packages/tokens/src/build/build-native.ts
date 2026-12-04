@@ -41,6 +41,14 @@ function resolveThemeColors(themeName: ThemeName) {
   const extras = THEME_EXTRAS[themeName];
   const resolvedVars = new Map<string, ColorValue>();
 
+  const requireVar = (name: string): ColorValue => {
+    const found = resolvedVars.get(name);
+    if (!found) {
+      throw new Error(`Unresolved token reference "--${name}" in theme "${themeName}"`);
+    }
+    return found;
+  };
+
   const evalExpr = (expr: ColorExpr, surfaceOverride?: ColorValue): ColorValue => {
     switch (expr.kind) {
       case 'palette':
@@ -49,16 +57,12 @@ function resolveThemeColors(themeName: ThemeName) {
         return parseCssColor(expr.css);
       case 'var': {
         if (expr.name === 'layer-surface' || expr.name === 'color-surface') {
-          return surfaceOverride ?? resolvedVars.get('surface-0')!;
+          return surfaceOverride ?? requireVar('surface-0');
         }
         if (expr.name === 'layer-inset') {
-          return resolvedVars.get('surface-0')!;
+          return requireVar('surface-0');
         }
-        const found = resolvedVars.get(expr.name);
-        if (!found) {
-          throw new Error(`Unresolved token reference "--${expr.name}" in theme "${themeName}"`);
-        }
-        return found;
+        return requireVar(expr.name);
       }
       case 'mix':
         return mixColors(
@@ -117,7 +121,7 @@ function resolveThemeColors(themeName: ThemeName) {
         if (entry.cssName === 'avatar-edge') {
           val = evalExpr(extras.avatarEdge);
         } else if (entry.cssName === 'thread-rail') {
-          const surface0 = resolvedVars.get('surface-0')!;
+          const surface0 = requireVar('surface-0');
           const ink = resolvedVars.get('color-ink');
           if (!ink) continue;
           val = mixColors('oklch', surface0, extras.threadRailSurfaceWeight, ink);
@@ -137,31 +141,43 @@ function resolveThemeColors(themeName: ThemeName) {
     throw new Error(`Circular or missing derived tokens in "${themeName}": ${missing.join(', ')}`);
   }
 
-  const surfaces = [0, 1, 2, 3, 4].map((d) =>
-    formatNativeColor(resolvedVars.get(`surface-${d}`)!)
-  ) as [string, string, string, string, string];
+  const surfaces = [0, 1, 2, 3, 4].map((d) => formatNativeColor(requireVar(`surface-${d}`))) as [
+    string,
+    string,
+    string,
+    string,
+    string,
+  ];
 
   const threadRailByDepth = [0, 1, 2, 3, 4].map((d) => {
-    const surface = resolvedVars.get(`surface-${d}`)!;
-    const ink = resolvedVars.get('color-ink')!;
+    const surface = requireVar(`surface-${d}`);
+    const ink = requireVar('color-ink');
     return formatNativeColor(mixColors('oklch', surface, extras.threadRailSurfaceWeight, ink));
   }) as [string, string, string, string, string];
+
+  const requireColor = (key: string): string => {
+    const value = colorRecord[key];
+    if (!value) {
+      throw new Error(`Missing derived color "${key}" in theme "${themeName}"`);
+    }
+    return value;
+  };
 
   const hues = Object.fromEntries(
     HUE_NAMES.map((hue) => [
       hue,
       {
-        base: colorRecord[hue]!,
-        bg: colorRecord[`${hue}Bg`]!,
-        ink: colorRecord[`${hue}Ink`]!,
-        hover: colorRecord[`${hue}Hover`]!,
+        base: requireColor(hue),
+        bg: requireColor(`${hue}Bg`),
+        ink: requireColor(`${hue}Ink`),
+        hover: requireColor(`${hue}Hover`),
       },
     ])
   );
 
   const chart = Object.fromEntries(
     CHART_SERIES_HUES.map((hue) => {
-      const base = resolvedVars.get(`color-${hue}`)!;
+      const base = requireVar(`color-${hue}`);
       const capped = applyRelativeOklch(base, { l: { minCap: extras.chartLightnessCap } });
       return [hue, formatNativeColor(capped)];
     })
