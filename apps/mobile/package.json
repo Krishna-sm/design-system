@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@base-ds/native": "workspace:*",
     "@base-ds/tokens": "workspace:*",
     "expo": "^58.1.1",
     "expo-status-bar": "~58.0.5",

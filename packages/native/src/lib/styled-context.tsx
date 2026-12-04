@@ -1,16 +1,10 @@
 import { createContext, type ReactNode, useContext } from 'react';
 
-export type StyledContextProviderProps<T> = {
+type StyledContextProviderProps<T> = {
   value: T;
   children?: ReactNode;
 };
 
-/**
- * Creates a typed, component-scoped style context following the gluestack-ui /
- * Tamagui parts pattern. Each component owns its own context so nested
- * components never inherit parent visual styles, and parts throw in dev when
- * rendered outside their root.
- */
 export function createStyledContext<T>(componentName: string) {
   const Context = createContext<T | null>(null);
 
