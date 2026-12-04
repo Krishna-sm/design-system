@@ -1,0 +1,59 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "import"],
+  "jsPlugins": ["./.oxlint/react19-plugin.mjs"],
+  "ignorePatterns": ["storybook-static/**", "apps/storybook/storybook-static/**"],
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react",
+            "importNames": ["forwardRef"],
+            "message": "Do not use forwardRef in React 19 — pass `ref` as a regular prop."
+          },
+          {
+            "name": "react",
+            "importNames": ["MutableRefObject"],
+            "message": "MutableRefObject is deprecated in React 19 — use `RefObject` or `Ref`."
+          }
+        ]
+      }
+    ],
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "React",
+        "property": "forwardRef",
+        "message": "Do not use React.forwardRef in React 19 — pass `ref` as a regular prop."
+      },
+      {
+        "property": "propTypes",
+        "message": "propTypes are ignored in React 19 — use TypeScript types instead."
+      },
+      {
+        "property": "defaultProps",
+        "message": "defaultProps on function components are removed in React 19 — use default parameter values."
+      }
+    ],
+    "typescript/no-restricted-types": [
+      "error",
+      {
+        "types": {
+          "MutableRefObject": "MutableRefObject is deprecated in React 19 — use `RefObject` or `Ref`.",
+          "React.MutableRefObject": "React.MutableRefObject is deprecated in React 19 — use `RefObject` or `Ref`."
+        }
+      }
+    ],
+    "react19/no-context-provider": "error",
+    "react19/no-react-namespace-deprecated": "error",
+    "react/no-string-refs": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-did-mount-set-state": "error",
+    "react/no-did-update-set-state": "error",
+    "react/no-will-update-set-state": "error"
+  }
+}

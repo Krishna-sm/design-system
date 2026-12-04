@@ -17,13 +17,14 @@ A Storybook of Vasu's visual language, built on Base UI, that he studies and reu
 ## Ship
 
 - **Run** — `bun run storybook`, port 6006. The toolbar "Theme" menu switches `dark` and `light` (`data-theme` on `<html>`). A phone or tablet viewport sets `data-touch-device="true"` on `<html>`.
-- **Gate** — `bun run format:check`, `bun run typecheck` and `bun run build-storybook` pass. A change to `Chart` also passes `node apps/storybook/checks/chart.check.mjs` against the running Storybook, a change to `RankedBars` passes `node apps/storybook/checks/ranked-bars.check.mjs`, a change to `Donut` passes `node apps/storybook/checks/donut.check.mjs`, and a change to a focus outline or to the layers in `packages/web/src/styles` passes `node apps/storybook/checks/focus-ring.check.mjs`. Look at a changed story in Dark and Light, and at iPhone 14 when it has a phone form.
+- **Gate** — `bun run format:check`, `bun run lint`, `bun run typecheck` and `bun run build-storybook` pass. A change to `Chart` also passes `node apps/storybook/checks/chart.check.mjs` against the running Storybook, a change to `RankedBars` passes `node apps/storybook/checks/ranked-bars.check.mjs`, a change to `Donut` passes `node apps/storybook/checks/donut.check.mjs`, and a change to a focus outline or to the layers in `packages/web/src/styles` passes `node apps/storybook/checks/focus-ring.check.mjs`. Look at a changed story in Dark and Light, and at iPhone 14 when it has a phone form.
 - **Ship** — none. Local only; land on `main`.
 
 ## Where things live
 
 ```
 package.json                     Bun workspaces (`packages/*`, `apps/*`) and root scripts
+.oxlintrc.json / .oxlint/        oxlint configuration and local React 19 lint rules
 tsconfig.base.json               shared TypeScript compiler options extended by each workspace
 packages/web/ (@base-ds/web)
   src/styles/     palette.css (raw colors) -> themes.css (roles per theme) -> tokens.css (Tailwind @theme, layers, glass,
@@ -54,3 +55,4 @@ apps/storybook/ (@base-ds/storybook)
 - Icons are `@phosphor-icons/react`. A component sizes them with `[&_svg]:size-*`.
 - A story file opens with a doc comment that says what the component is for.
 - A detail page composes `ResourceDetail` and `PropertyGrid`; extend a part with a prop or slot rather than redrawing the layout.
+- React 19: no `forwardRef` (`ref` is a regular prop), no `MutableRefObject` (use `RefObject` or `Ref`), and render `<Context>` directly instead of `<Context.Provider>`.
