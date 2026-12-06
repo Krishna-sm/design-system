@@ -5,7 +5,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 export const rnMockState = {
   pressed: false,
   platformOS: 'ios' as 'ios' | 'android' | 'macos',
+  reducedMotion: false,
+  pressHandlers: [] as Array<{ label?: string; onPress?: (event: unknown) => void }>,
+  lastModalOnRequestClose: undefined as (() => void) | undefined,
 };
+
+export function resetRnMockHandlers() {
+  rnMockState.pressHandlers = [];
+  rnMockState.lastModalOnRequestClose = undefined;
+}
 
 mock.module('react-native', () => ({
   Platform: {
@@ -34,6 +42,7 @@ mock.module('react-native', () => ({
     accessibilityLabel,
     accessibilityLiveRegion,
     accessibilityValue,
+    accessibilityViewIsModal,
   }: {
     children?: ReactNode;
     style?: unknown;
@@ -43,11 +52,15 @@ mock.module('react-native', () => ({
     accessibilityLabel?: string;
     accessibilityLiveRegion?: 'polite' | 'assertive' | 'off';
     accessibilityValue?: { now?: number; text?: string };
+    accessibilityViewIsModal?: boolean;
   }) => (
     <div
       data-rn-view=""
       data-accessible={accessible === undefined ? undefined : String(accessible)}
       data-role={role ?? accessibilityRole}
+      data-modal-view={
+        accessibilityViewIsModal === undefined ? undefined : String(accessibilityViewIsModal)
+      }
       aria-label={accessibilityLabel}
       aria-live={accessibilityLiveRegion}
       data-value-now={accessibilityValue?.now}
@@ -61,6 +74,7 @@ mock.module('react-native', () => ({
     children,
     style,
     disabled,
+    onPress,
     accessibilityRole,
     accessibilityLabel,
     accessibilityState,
@@ -68,6 +82,7 @@ mock.module('react-native', () => ({
     children?: ReactNode | ((state: { pressed: boolean }) => ReactNode);
     style?: unknown;
     disabled?: boolean;
+    onPress?: (event: unknown) => void;
     accessibilityRole?: string;
     accessibilityLabel?: string;
     accessibilityState?: {
@@ -78,6 +93,10 @@ mock.module('react-native', () => ({
       expanded?: boolean;
     };
   }) => {
+    rnMockState.pressHandlers.push({
+      label: accessibilityLabel,
+      onPress: disabled ? undefined : onPress,
+    });
     const state = { pressed: rnMockState.pressed };
     const resolvedStyle = typeof style === 'function' ? style(state) : style;
     const resolvedChildren = typeof children === 'function' ? children(state) : children;
@@ -219,6 +238,41 @@ mock.module('react-native', () => ({
   ActivityIndicator: ({ size, color }: { size?: string | number; color?: string }) => (
     <span data-spinner="" data-size={String(size)} data-color={color} />
   ),
+  Modal: ({
+    children,
+    visible,
+    transparent,
+    onRequestClose,
+  }: {
+    children?: ReactNode;
+    visible?: boolean;
+    transparent?: boolean;
+    onRequestClose?: () => void;
+  }) => {
+    rnMockState.lastModalOnRequestClose = onRequestClose;
+    return (
+      <div
+        data-rn-modal=""
+        data-visible={String(Boolean(visible))}
+        data-transparent={String(Boolean(transparent))}
+      >
+        {visible ? children : null}
+      </div>
+    );
+  },
+  KeyboardAvoidingView: ({
+    children,
+    behavior,
+    style,
+  }: {
+    children?: ReactNode;
+    behavior?: string;
+    style?: unknown;
+  }) => (
+    <div data-rn-keyboard-avoiding="" data-behavior={behavior} data-style={JSON.stringify(style)}>
+      {children}
+    </div>
+  ),
   StyleSheet: {
     absoluteFill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
     create: <T extends Record<string, unknown>>(styles: T) => styles,
@@ -296,4 +350,48 @@ mock.module('@gorhom/bottom-sheet', () => ({
     </div>
   ),
   BottomSheetBackdrop: () => <div data-bottom-sheet-backdrop="" />,
+}));
+
+mock.module('expo-blur', () => ({
+  BlurView: ({
+    tint,
+    intensity,
+    blurMethod,
+    style,
+    children,
+  }: {
+    tint?: string;
+    intensity?: number;
+    blurMethod?: string;
+    style?: unknown;
+    children?: ReactNode;
+  }) => (
+    <div
+      data-expo-blur=""
+      data-tint={tint}
+      data-intensity={intensity}
+      data-blur-method={blurMethod}
+      data-style={JSON.stringify(style)}
+    >
+      {children}
+    </div>
+  ),
+}));
+
+mock.module('react-native-reanimated', () => ({
+  __esModule: true,
+  default: {
+    View: ({ children, style }: { children?: ReactNode; style?: unknown }) => (
+      <div data-reanimated-view="" data-style={JSON.stringify(style)}>
+        {children}
+      </div>
+    ),
+  },
+  Easing: {
+    bezier: () => () => 0,
+  },
+  useReducedMotion: () => rnMockState.reducedMotion,
+  useSharedValue: (initial: number) => ({ value: initial }),
+  useAnimatedStyle: (updater: () => unknown) => updater(),
+  withTiming: (toValue: number) => toValue,
 }));
