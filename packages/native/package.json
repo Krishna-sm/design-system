@@ -5,8 +5,6 @@
   "type": "module",
   "exports": {
     "./components/*": "./src/components/*.tsx",
-    "./lib/anchored-overlay": "./src/lib/anchored-overlay.tsx",
-    "./lib/overlay": "./src/lib/overlay.tsx",
     "./lib/styled-context": "./src/lib/styled-context.tsx",
     "./lib/*": "./src/lib/*.ts"
   },
