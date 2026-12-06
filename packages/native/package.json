@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./components/*": "./src/components/*.tsx",
+    "./lib/overlay": "./src/lib/overlay.tsx",
     "./lib/styled-context": "./src/lib/styled-context.tsx",
     "./lib/*": "./src/lib/*.ts"
   },
@@ -21,6 +22,7 @@
     "@types/bun": "^1.4.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "expo-blur": "~58.0.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-native": "^0.88.1",
@@ -31,6 +33,7 @@
   },
   "peerDependencies": {
     "@gorhom/bottom-sheet": "*",
+    "expo-blur": "*",
     "react": "^19.0.0",
     "react-native": "*",
     "react-native-gesture-handler": "*",
