@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FolderSimple, PencilSimple, Star, Trash } from '@phosphor-icons/react';
+import { Folder, Pencil, Star, Trash } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
@@ -24,11 +24,11 @@ const ACTIONS = (
         Star
       </Dropdown.Item>
       <Dropdown.Item>
-        <PencilSimple className="size-3.5 text-ink-muted" />
+        <Pencil className="size-3.5 text-ink-muted" />
         Rename
       </Dropdown.Item>
       <Dropdown.Item>
-        <FolderSimple className="size-3.5 text-ink-muted" />
+        <Folder className="size-3.5 text-ink-muted" />
         Move to…
       </Dropdown.Item>
     </Dropdown.Group>
@@ -47,7 +47,7 @@ const BULK = (
       <Star />
     </Toolbar.Button>
     <Toolbar.Button label="Move to…">
-      <FolderSimple />
+      <Folder />
     </Toolbar.Button>
     <Toolbar.Button label="Delete">
       <Trash />

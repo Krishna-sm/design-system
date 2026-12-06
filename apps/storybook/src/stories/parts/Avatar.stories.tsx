@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { User } from '@phosphor-icons/react';
+import { User } from 'lucide-react';
 import { Avatar, AvatarGroup } from '@base-ds/web/components/Avatar';
 import { getHashedPaletteColor } from '@base-ds/web/lib/hue';
 

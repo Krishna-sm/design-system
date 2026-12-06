@@ -1,9 +1,9 @@
 import type { HueName } from '@base-ds/tokens';
 import type { Meta, StoryObj } from '@storybook/react-native';
-import type { IconProps as PhosphorIconProps } from 'phosphor-react-native';
-import { Check, Sparkle, Tag, Warning } from 'phosphor-react-native';
+import type { LucideProps } from 'lucide-react-native';
+import { Check, Sparkles, Tag, TriangleExclamationPoint } from 'lucide-react-native';
 import { Component, type ComponentType, type ReactNode, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { LogBox, StyleSheet, View } from 'react-native';
 import { Icon } from '@base-ds/native/components/Icon';
 import { Text, type TextProps } from '@base-ds/native/components/Text';
 import { createStyledContext } from '@base-ds/native/lib/styled-context';
@@ -51,7 +51,7 @@ function Chip({
   );
 }
 
-function ChipIcon({ as }: { as: ComponentType<PhosphorIconProps> }) {
+function ChipIcon({ as }: { as: ComponentType<LucideProps> }) {
   const { hue, size } = useChipStyle();
   const tokens = useTokens();
   return <Icon as={as} size={size === 'sm' ? 'xs' : 'sm'} color={tokens.hues[hue].ink} />;
@@ -145,13 +145,13 @@ export const ChipDemo: Story = {
             <ChipText>Facebook</ChipText>
           </Chip>
           <Chip hue="violet" size="sm">
-            <ChipIcon as={Sparkle} />
+            <ChipIcon as={Sparkles} />
             <ChipText>Priority</ChipText>
           </Chip>
         </View>
         <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
           <Chip hue="amber" size="md">
-            <ChipIcon as={Warning} />
+            <ChipIcon as={TriangleExclamationPoint} />
             <ChipText>Follow-up due</ChipText>
           </Chip>
           <Chip hue="red" size="md">
@@ -229,16 +229,20 @@ class GuardBoundary extends Component<{ children?: ReactNode }, { errorMessage: 
 }
 
 export const MissingProviderGuard: Story = {
-  render: () => (
-    <View style={{ gap: 8 }}>
-      <Text variant="caption" tone="ink-muted">
-        Rendering ChipText outside Chip throws immediately:
-      </Text>
-      <GuardBoundary>
-        <ChipText>Outside root</ChipText>
-      </GuardBoundary>
-    </View>
-  ),
+  render: () => {
+    // Suppress the RedBox for this intentional error-boundary demonstration.
+    LogBox?.ignoreLogs?.(['<Chip> part must be rendered inside <Chip>.']);
+    return (
+      <View style={{ gap: 8 }}>
+        <Text variant="caption" tone="ink-muted">
+          Rendering ChipText outside Chip throws immediately:
+        </Text>
+        <GuardBoundary>
+          <ChipText>Outside root</ChipText>
+        </GuardBoundary>
+      </View>
+    );
+  },
 };
 
 const styles = StyleSheet.create({

@@ -1,13 +1,5 @@
 import type { ReactNode } from 'react';
-import {
-  DotsThree,
-  FileText,
-  MagnifyingGlass,
-  PencilSimple,
-  Plus,
-  ShareNetwork,
-  Trash,
-} from '@phosphor-icons/react';
+import { Ellipsis, FileText, Pencil, Plus, Search, Share2, Trash } from 'lucide-react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 import { Card } from '@base-ds/web/components/Card';
@@ -88,10 +80,10 @@ export function QuietChrome() {
         </span>
         <span className="ml-auto flex gap-1">
           <Button size="icon-sm" label="Share">
-            <ShareNetwork />
+            <Share2 />
           </Button>
           <Button size="icon-sm" label="More actions">
-            <DotsThree />
+            <Ellipsis />
           </Button>
         </span>
       </div>
@@ -158,8 +150,8 @@ export function GlassSample() {
       </div>
       <div className="glass relative ml-6 flex w-48 flex-col rounded-lg border border-edge-muted bg-menu-glass p-1 text-sm">
         {[
-          [PencilSimple, 'Rename'],
-          [ShareNetwork, 'Share'],
+          [Pencil, 'Rename'],
+          [Share2, 'Share'],
           [Trash, 'Delete'],
         ].map(([Icon, label]) => {
           const I = Icon as typeof Trash;
@@ -209,7 +201,7 @@ export function CenterLine() {
           New
         </Button>
         <Button variant="outlined">
-          <MagnifyingGlass />
+          <Search />
           Search
         </Button>
         <Badge className="border-transparent bg-green-bg text-green-ink">Live</Badge>
@@ -318,7 +310,7 @@ export function IconLabels() {
   return (
     <Example caption="Hover or focus a button. An icon-only control still has a name: its tooltip and its accessible label.">
       <Button size="icon-md" variant="outlined" label="Search" shortcut="⌘K">
-        <MagnifyingGlass />
+        <Search />
       </Button>
       <Button size="icon-md" variant="outlined" label="New document">
         <Plus />

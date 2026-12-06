@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MagnifyingGlass, Plus, Trash } from '@phosphor-icons/react';
+import { Plus, Search, Trash } from 'lucide-react';
 import { Button, type ButtonVariant } from '@base-ds/web/components/Button';
 
 const VARIANTS: ButtonVariant[] = ['ghost', 'outlined', 'accent', 'danger', 'cta'];
@@ -55,7 +55,7 @@ export const IconOnly: Story = {
   render: () => (
     <div className="flex items-center gap-2">
       <Button size="icon-sm" label="Search" shortcut="cmd+k">
-        <MagnifyingGlass />
+        <Search />
       </Button>
       <Button size="icon-md" variant="outlined" label="Create">
         <Plus />

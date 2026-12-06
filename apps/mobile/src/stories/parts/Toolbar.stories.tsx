@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
 import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
   Copy,
+  Italic,
+  LetterB,
   Link,
-  MagnifyingGlassMinus,
-  MagnifyingGlassPlus,
-  TextB,
-  TextItalic,
-  TextUnderline,
+  RotateCcw,
+  RotateCw,
   Trash,
-} from 'phosphor-react-native';
+  Underline,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { ButtonIcon, ButtonText } from '@base-ds/native/components/Button';
@@ -30,7 +30,7 @@ const NOTES = `### Usage
 <Toolbar size="icon-sm">
   <ToolbarGroup>
     <ToolbarButton accessibilityLabel="Undo">
-      <ButtonIcon as={ArrowCounterClockwise} />
+      <ButtonIcon as={RotateCcw} />
     </ToolbarButton>
   </ToolbarGroup>
   <ToolbarDivider />
@@ -83,7 +83,7 @@ export const Basic: Story = {
       <Toolbar {...args} size="icon-sm">
         <ToolbarGroup>
           <ToolbarButton accessibilityLabel="Undo">
-            <ButtonIcon as={ArrowCounterClockwise} />
+            <ButtonIcon as={RotateCcw} />
           </ToolbarButton>
         </ToolbarGroup>
         <ToolbarDivider />
@@ -118,7 +118,7 @@ function ZoomToolbarPreview() {
           accessibilityLabel="Zoom out"
           onPress={() => setZoom((value) => Math.max(25, value - 25))}
         >
-          <ButtonIcon as={MagnifyingGlassMinus} />
+          <ButtonIcon as={ZoomOut} />
         </ToolbarButton>
         <ToolbarText>{zoom}%</ToolbarText>
         <ToolbarButton
@@ -126,7 +126,7 @@ function ZoomToolbarPreview() {
           accessibilityLabel="Zoom in"
           onPress={() => setZoom((value) => Math.min(200, value + 25))}
         >
-          <ButtonIcon as={MagnifyingGlassPlus} />
+          <ButtonIcon as={ZoomIn} />
         </ToolbarButton>
       </ToolbarGroup>
     </Toolbar>
@@ -144,13 +144,13 @@ export const Vertical: Story = {
       <Toolbar size="icon-sm" orientation="vertical">
         <ToolbarGroup>
           <ToolbarButton accessibilityLabel="Bold">
-            <ButtonIcon as={TextB} />
+            <ButtonIcon as={LetterB} />
           </ToolbarButton>
           <ToolbarButton accessibilityLabel="Italic">
-            <ButtonIcon as={TextItalic} />
+            <ButtonIcon as={Italic} />
           </ToolbarButton>
           <ToolbarButton accessibilityLabel="Underline">
-            <ButtonIcon as={TextUnderline} />
+            <ButtonIcon as={Underline} />
           </ToolbarButton>
         </ToolbarGroup>
         <ToolbarDivider />
@@ -168,10 +168,10 @@ export const WithSpacer: Story = {
       <Toolbar size="icon-sm" style={{ width: '100%' }}>
         <ToolbarGroup>
           <ToolbarButton accessibilityLabel="Undo">
-            <ButtonIcon as={ArrowCounterClockwise} />
+            <ButtonIcon as={RotateCcw} />
           </ToolbarButton>
           <ToolbarButton accessibilityLabel="Redo">
-            <ButtonIcon as={ArrowClockwise} />
+            <ButtonIcon as={RotateCw} />
           </ToolbarButton>
         </ToolbarGroup>
         <ToolbarText>2 selected</ToolbarText>

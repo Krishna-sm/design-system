@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FileText, ShareNetwork } from '@phosphor-icons/react';
+import { FileText, Share2 } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
 import { Property, PropertyGrid } from '@base-ds/web/patterns/PropertyGrid';
 import { ResourceDetail } from '@base-ds/web/patterns/ResourceDetail';
@@ -67,7 +67,7 @@ export const Default: Story = {
               ]}
               actions={
                 <Button variant="outlined" size="sm">
-                  <ShareNetwork />
+                  <Share2 />
                   Share
                 </Button>
               }

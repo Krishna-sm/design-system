@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FileText } from '@phosphor-icons/react';
+import { FileText } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
 import { Card, type CardVariant } from '@base-ds/web/components/Card';
 

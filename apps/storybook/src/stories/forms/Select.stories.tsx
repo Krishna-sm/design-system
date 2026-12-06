@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { Check, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { Select, type SelectItemNode } from '@base-ds/web/components/Select';
 
@@ -66,7 +66,7 @@ export const Basic: Story = {
       >
         <Select.Trigger className="h-8 w-44 rounded-md border border-edge-muted px-2 text-sm text-ink-muted">
           <Select.Value<Option>>{(state) => state.selectedOption().label}</Select.Value>
-          <CaretDown className="size-3 shrink-0 text-ink-subtle" />
+          <ChevronDown className="size-3 shrink-0 text-ink-subtle" />
         </Select.Trigger>
         <Select.Content>
           <Select.Listbox />
@@ -105,7 +105,7 @@ export const RichItems: Story = {
       >
         <Select.Trigger className="h-8 w-56 rounded-md border border-edge-muted px-2 text-sm text-ink-muted">
           <Select.Value<Option>>{(state) => state.selectedOption().label}</Select.Value>
-          <CaretDown className="size-3 shrink-0 text-ink-subtle" />
+          <ChevronDown className="size-3 shrink-0 text-ink-subtle" />
         </Select.Trigger>
         <Select.Content className="min-w-56">
           <Select.Listbox />
@@ -132,7 +132,7 @@ export const Disabled: Story = {
     >
       <Select.Trigger className="h-8 w-44 rounded-md border border-edge-muted px-2 text-sm text-ink-disabled">
         <Select.Value<Option>>{(state) => state.selectedOption().label}</Select.Value>
-        <CaretDown className="size-3 shrink-0" />
+        <ChevronDown className="size-3 shrink-0" />
       </Select.Trigger>
       <Select.Content>
         <Select.Listbox />

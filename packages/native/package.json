@@ -14,20 +14,28 @@
   },
   "dependencies": {
     "@base-ds/tokens": "workspace:*",
-    "phosphor-react-native": "^3.0.6"
+    "lucide-react-native": "^1.88.0"
   },
   "devDependencies": {
+    "@gorhom/bottom-sheet": "^5.2.14",
     "@types/bun": "^1.4.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-native": "^0.88.1",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
     "react-native-svg": "^15.16.2"
   },
   "peerDependencies": {
+    "@gorhom/bottom-sheet": "*",
     "react": "^19.0.0",
     "react-native": "*",
+    "react-native-gesture-handler": "*",
+    "react-native-reanimated": "*",
+    "react-native-safe-area-context": "*",
     "react-native-svg": "*"
   }
 }

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CaretLeft, CaretRight, ListBullets, SquaresFour } from '@phosphor-icons/react';
+import { ChevronLeft, ChevronRight, LayoutGrid, List } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
 import { ButtonGroup } from '@base-ds/web/components/ButtonGroup';
 
@@ -39,20 +39,20 @@ export const Icons: Story = {
     <div className="flex items-center gap-4">
       <ButtonGroup variant="outlined" size="icon-md" aria-label="Pages">
         <Button label="Previous">
-          <CaretLeft />
+          <ChevronLeft />
         </Button>
         <ButtonGroup.Divider />
         <Button label="Next">
-          <CaretRight />
+          <ChevronRight />
         </Button>
       </ButtonGroup>
       <ButtonGroup variant="outlined" size="icon-sm" aria-label="Layout">
         <Button label="List">
-          <ListBullets />
+          <List />
         </Button>
         <ButtonGroup.Divider />
         <Button label="Grid">
-          <SquaresFour />
+          <LayoutGrid />
         </Button>
       </ButtonGroup>
     </div>
@@ -64,11 +64,11 @@ export const Vertical: Story = {
   render: () => (
     <ButtonGroup variant="outlined" size="icon-md" orientation="vertical" aria-label="Zoom">
       <Button label="Previous">
-        <CaretLeft />
+        <ChevronLeft />
       </Button>
       <ButtonGroup.Divider />
       <Button label="Next">
-        <CaretRight />
+        <ChevronRight />
       </Button>
     </ButtonGroup>
   ),

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Plus } from 'phosphor-react-native';
+import { Plus } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   PILL_BUTTON_TONES,

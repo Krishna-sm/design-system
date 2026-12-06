@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Info } from '@phosphor-icons/react';
+import { Info } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Callout } from '@base-ds/web/components/Callout';

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ArrowSquareOut, Copy, PencilSimple, PushPin, Trash } from '@phosphor-icons/react';
+import { Copy, ExternalLink, Pencil, Pin, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { MobileDrawer } from '@base-ds/web/components/MobileDrawer';
@@ -40,7 +40,7 @@ function ActionSheetDemo() {
           <MobileDrawer.ScrollBody className="gap-4">
             <MobileDrawer.Section>
               <MobileDrawer.Item onClick={close}>
-                <ArrowSquareOut className={ROW_ICON} />
+                <ExternalLink className={ROW_ICON} />
                 Open in new tab
               </MobileDrawer.Item>
               <MobileDrawer.Item onClick={close}>
@@ -48,7 +48,7 @@ function ActionSheetDemo() {
                 Copy link
               </MobileDrawer.Item>
               <MobileDrawer.Item onClick={close}>
-                <PushPin className={ROW_ICON} />
+                <Pin className={ROW_ICON} />
                 Pin to sidebar
               </MobileDrawer.Item>
             </MobileDrawer.Section>
@@ -56,7 +56,7 @@ function ActionSheetDemo() {
               <MobileDrawer.Label>Edit</MobileDrawer.Label>
               <MobileDrawer.Section>
                 <MobileDrawer.Item onClick={close}>
-                  <PencilSimple className={ROW_ICON} />
+                  <Pencil className={ROW_ICON} />
                   Rename
                 </MobileDrawer.Item>
                 <MobileDrawer.Item className="text-failure" onClick={close}>

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Check, EnvelopeSimple, EnvelopeSimpleOpen, Trash } from '@phosphor-icons/react';
+import { Check, Mail, MailOpen, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Toolbar } from '@base-ds/web/components/Toolbar';
@@ -44,7 +44,7 @@ function Inbox({ initialSelected = [] }: { initialSelected?: string[] }) {
           <SwipableRow
             leading={{
               label: item.unread ? 'Read' : 'Unread',
-              icon: item.unread ? <EnvelopeSimpleOpen /> : <EnvelopeSimple />,
+              icon: item.unread ? <MailOpen /> : <Mail />,
               tone: 'accent',
               onAction: () => toggleUnread(item.id),
             }}

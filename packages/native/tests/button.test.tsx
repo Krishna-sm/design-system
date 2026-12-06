@@ -1,3 +1,4 @@
+import type { LucideProps } from 'lucide-react-native';
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getTokensForTheme } from '@base-ds/tokens/native';
@@ -8,16 +9,8 @@ const { Button, BUTTON_VARIANTS, ButtonIcon, ButtonSpinner, ButtonText, resolveB
   await import('../src/components/Button.tsx');
 const { ButtonGroup, ButtonGroupDivider } = await import('../src/components/ButtonGroup.tsx');
 
-function MockPhosphor({
-  size,
-  color,
-  weight,
-}: {
-  size?: string | number;
-  color?: string;
-  weight?: string;
-}) {
-  return <svg data-icon="" data-size={String(size)} data-color={color} data-weight={weight} />;
+function MockIcon({ size, color }: LucideProps) {
+  return <svg data-icon="" data-size={String(size)} data-color={String(color)} />;
 }
 
 describe('Button', () => {
@@ -38,7 +31,7 @@ describe('Button', () => {
         const html = renderToStaticMarkup(
           <ThemeProvider theme={themeName}>
             <Button variant={variant}>
-              <ButtonIcon as={MockPhosphor} />
+              <ButtonIcon as={MockIcon} />
               <ButtonSpinner />
               <ButtonText>{variant}</ButtonText>
             </Button>
@@ -60,7 +53,7 @@ describe('Button', () => {
         const html = renderToStaticMarkup(
           <ThemeProvider theme="dark">
             <Button variant={variant}>
-              <ButtonIcon as={MockPhosphor} />
+              <ButtonIcon as={MockIcon} />
               <ButtonText>{variant}</ButtonText>
             </Button>
           </ThemeProvider>
@@ -78,7 +71,7 @@ describe('Button', () => {
     const smHtml = renderToStaticMarkup(
       <ThemeProvider theme="dark">
         <Button size="sm">
-          <ButtonIcon as={MockPhosphor} />
+          <ButtonIcon as={MockIcon} />
           <ButtonText>Small</ButtonText>
         </Button>
       </ThemeProvider>
@@ -89,7 +82,7 @@ describe('Button', () => {
     const mdHtml = renderToStaticMarkup(
       <ThemeProvider theme="dark">
         <Button size="md">
-          <ButtonIcon as={MockPhosphor} />
+          <ButtonIcon as={MockIcon} />
           <ButtonText>Medium</ButtonText>
         </Button>
       </ThemeProvider>
@@ -100,7 +93,7 @@ describe('Button', () => {
     const iconMdHtml = renderToStaticMarkup(
       <ThemeProvider theme="dark">
         <Button size="icon-md" accessibilityLabel="Add">
-          <ButtonIcon as={MockPhosphor} />
+          <ButtonIcon as={MockIcon} />
         </Button>
       </ThemeProvider>
     );
@@ -111,7 +104,7 @@ describe('Button', () => {
     expect(() => renderToStaticMarkup(<ButtonText>Orphan</ButtonText>)).toThrow(
       '<Button> part must be rendered inside <Button>.'
     );
-    expect(() => renderToStaticMarkup(<ButtonIcon as={MockPhosphor} />)).toThrow(
+    expect(() => renderToStaticMarkup(<ButtonIcon as={MockIcon} />)).toThrow(
       '<Button> part must be rendered inside <Button>.'
     );
     expect(() => renderToStaticMarkup(<ButtonSpinner />)).toThrow(

@@ -1,12 +1,4 @@
-import {
-  CalendarBlank,
-  DotsThree,
-  Link,
-  PencilSimple,
-  Phone,
-  Plus,
-  Users,
-} from '@phosphor-icons/react';
+import { Calendar, Ellipsis, Link, Pencil, Phone, Plus, Users } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Button, buttonClasses } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
@@ -260,18 +252,18 @@ export function LeadDetail({ lead: initial = LEAD }: { lead?: Lead }) {
               </a>
               {!followUp && (
                 <Button variant="outlined" size="sm">
-                  <CalendarBlank />
+                  <Calendar />
                   Schedule follow-up
                 </Button>
               )}
               <Dropdown placement="bottom-end">
                 <Dropdown.Trigger variant="ghost" size="icon-md" label="More actions">
-                  <DotsThree />
+                  <Ellipsis />
                 </Dropdown.Trigger>
                 <Dropdown.Content>
                   <Dropdown.Group>
                     <Dropdown.Item>
-                      <PencilSimple className="size-3.5 text-ink-muted" />
+                      <Pencil className="size-3.5 text-ink-muted" />
                       Edit lead
                     </Dropdown.Item>
                     <Dropdown.Item>

@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { Toast as Base } from '@base-ui/react/toast';
-import { Check, ExclamationMark, Spinner, X } from '@phosphor-icons/react';
+import { Check, CircleExclamationPoint, LoaderCircle, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { isMobile } from '@/lib/mobile';
 import { Button } from './Button';
@@ -23,9 +23,9 @@ interface ToastStyle {
 
 const TOAST_STYLES: Record<ToastType, ToastStyle> = {
   [ToastType.SUCCESS]: { borderColor: 'var(--color-success)', icon: Check },
-  [ToastType.FAILURE]: { borderColor: 'var(--color-failure)', icon: ExclamationMark },
-  [ToastType.ALERT]: { borderColor: 'var(--color-alert)', icon: ExclamationMark },
-  [ToastType.LOADING]: { borderColor: 'var(--color-edge)', icon: Spinner },
+  [ToastType.FAILURE]: { borderColor: 'var(--color-failure)', icon: CircleExclamationPoint },
+  [ToastType.ALERT]: { borderColor: 'var(--color-alert)', icon: CircleExclamationPoint },
+  [ToastType.LOADING]: { borderColor: 'var(--color-edge)', icon: LoaderCircle },
 };
 
 /** A single entry in the actions row — icon and label rendered as a button */

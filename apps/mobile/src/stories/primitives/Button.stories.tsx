@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { MagnifyingGlass, Plus, Trash } from 'phosphor-react-native';
+import { Plus, Search, Trash } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Button,
@@ -123,7 +123,7 @@ export const IconOnly: Story = {
     return (
       <View style={[styles.row, { gap: tokens.spacing['2'] }]}>
         <Button size="icon-sm" variant="ghost" accessibilityLabel="Search">
-          <ButtonIcon as={MagnifyingGlass} />
+          <ButtonIcon as={Search} />
         </Button>
         <Button size="icon-md" variant="outlined" accessibilityLabel="Create">
           <ButtonIcon as={Plus} />

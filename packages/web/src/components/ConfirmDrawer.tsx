@@ -1,5 +1,5 @@
 import type { ConfirmDialogProps } from './ConfirmDialog';
-import { Spinner, X } from '@phosphor-icons/react';
+import { LoaderCircle, X } from 'lucide-react';
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
@@ -71,7 +71,7 @@ export function ConfirmDrawer(props: ConfirmDialogProps) {
                 disabled={props.pending}
                 onClick={() => !props.pending && props.onConfirm()}
               >
-                {props.pending && <Spinner className="size-4 animate-spin" />}
+                {props.pending && <LoaderCircle className="size-4 animate-spin" />}
                 {props.confirmLabel ?? 'Confirm'}
               </Button>
             </div>

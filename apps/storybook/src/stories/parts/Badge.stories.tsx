@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { Check, ChevronDown } from 'lucide-react';
 import { Badge, type BadgeVariant, badgeTriggerClasses } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 
@@ -94,7 +94,7 @@ export const ComposedContent: Story = {
           <Check aria-hidden className="size-[0.65em]" />
         </span>
         Completed
-        <CaretDown aria-hidden />
+        <ChevronDown aria-hidden />
       </Badge>
     </div>
   ),
@@ -110,7 +110,7 @@ export const AsTrigger: Story = {
       <button type="button" className={badgeTriggerClasses({ variant: 'outlined', size: 'sm' })}>
         <span aria-hidden className="size-2 rounded-full bg-violet" />
         In review
-        <CaretDown aria-hidden />
+        <ChevronDown aria-hidden />
       </button>
       <button type="button" className={badgeTriggerClasses({ size: 'sm' })}>
         3 more

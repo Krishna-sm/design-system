@@ -1,4 +1,4 @@
-import { Check } from '@phosphor-icons/react';
+import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { Avatar } from '@base-ds/web/components/Avatar';
 import { Badge } from '@base-ds/web/components/Badge';

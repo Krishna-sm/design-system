@@ -1,4 +1,4 @@
-import type { Icon } from '@phosphor-icons/react';
+import type { LucideIcon } from 'lucide-react';
 import { Menu } from '@base-ui/react/menu';
 import { Toolbar } from '@base-ui/react/toolbar';
 import { type ReactNode, useContext } from 'react';
@@ -13,7 +13,7 @@ import { BottomNav, RailFormContext } from './BottomNav';
 export type RailItem = {
   id: string;
   label: string;
-  icon: Icon;
+  icon: LucideIcon;
   /** A key shown in the tooltip, such as "G D". */
   hotkey?: string;
   /** A dot on the glyph: something new waits in that view. */
@@ -168,7 +168,7 @@ export function SidebarRail({
                   />
                 }
               >
-                <Glyph weight={active ? 'fill' : 'regular'} />
+                <Glyph strokeWidth={active ? 2.25 : 1.75} />
                 {item.unread && (
                   <span
                     aria-hidden
