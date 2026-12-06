@@ -72,7 +72,20 @@ export function resolveAvatarMetrics(
   };
 }
 
-type AvatarImageStatus = 'idle' | 'loaded' | 'error';
+export type AvatarImageStatus = 'idle' | 'loaded' | 'error';
+
+export function resolveAvatarImagePresentation(
+  borderRadius: number,
+  status: AvatarImageStatus
+): { accessible: boolean; style: { borderRadius: number; opacity: number } } {
+  return {
+    accessible: status !== 'error',
+    style: {
+      borderRadius,
+      opacity: status === 'error' ? 0 : 1,
+    },
+  };
+}
 
 type AvatarStyleContext = {
   size: AvatarSize;
@@ -178,13 +191,15 @@ export function AvatarImage({
     shapeProp ?? context.shape
   );
 
-  if (context.imageStatus === 'error') {
-    return null;
-  }
+  const imagePresentation = resolveAvatarImagePresentation(
+    metrics.borderRadius,
+    context.imageStatus
+  );
 
   return (
     <Image
       resizeMode="cover"
+      accessible={imagePresentation.accessible}
       {...props}
       onLoadStart={() => {
         context.setImageStatus('idle');
@@ -198,7 +213,7 @@ export function AvatarImage({
         context.setImageStatus('error');
         onError?.(event);
       }}
-      style={[StyleSheet.absoluteFill, { borderRadius: metrics.borderRadius }, style]}
+      style={[StyleSheet.absoluteFill, imagePresentation.style, style]}
     />
   );
 }

@@ -15,6 +15,7 @@ const {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
+  resolveAvatarImagePresentation,
 } = await import('../src/components/Avatar.tsx');
 const { Callout, CalloutIcon, CalloutText, CALLOUT_TONES, resolveCalloutColors } =
   await import('../src/components/Callout.tsx');
@@ -53,6 +54,33 @@ describe('PillButton', () => {
     expect(() => renderToStaticMarkup(<PillButtonIcon as={MockPhosphor} />)).toThrow(
       '<PillButton> part must be rendered inside <PillButton>.'
     );
+  });
+
+  it('updates subtle foreground/background and cta opacity when pressed', () => {
+    const dark = getTokensForTheme('dark');
+    rnMockState.pressed = true;
+    try {
+      const subtleHtml = renderToStaticMarkup(
+        <ThemeProvider theme="dark">
+          <PillButton tone="subtle">
+            <PillButtonText>More</PillButtonText>
+          </PillButton>
+        </ThemeProvider>
+      );
+      expect(subtleHtml).toContain(dark.colors.active);
+      expect(subtleHtml).toContain(`&quot;color&quot;:&quot;${dark.colors.ink}&quot;`);
+
+      const ctaHtml = renderToStaticMarkup(
+        <ThemeProvider theme="dark">
+          <PillButton tone="cta">
+            <PillButtonText>Create</PillButtonText>
+          </PillButton>
+        </ThemeProvider>
+      );
+      expect(ctaHtml).toContain('&quot;opacity&quot;:0.85');
+    } finally {
+      rnMockState.pressed = false;
+    }
   });
 });
 
@@ -137,10 +165,24 @@ describe('Avatar & AvatarGroup', () => {
     );
 
     expect(html).toContain('data-rn-image=""');
+    expect(html).toContain('data-accessible="true"');
     expect(html).toContain('AR');
     expect(html).toContain('data-size="12"');
     expect(html).toContain('+3');
     expect(html).toContain(dark.colors.avatarEdge);
+
+    expect(resolveAvatarImagePresentation(12, 'idle')).toEqual({
+      accessible: true,
+      style: { borderRadius: 12, opacity: 1 },
+    });
+    expect(resolveAvatarImagePresentation(12, 'error')).toEqual({
+      accessible: false,
+      style: { borderRadius: 12, opacity: 0 },
+    });
+    expect(resolveAvatarImagePresentation(12, 'loaded')).toEqual({
+      accessible: true,
+      style: { borderRadius: 12, opacity: 1 },
+    });
 
     expect(() => renderToStaticMarkup(<AvatarFallbackText>AR</AvatarFallbackText>)).toThrow(
       '<Avatar> part must be rendered inside <Avatar>.'
@@ -213,6 +255,28 @@ describe('Toolbar', () => {
       '<Toolbar> part must be rendered inside <Toolbar>.'
     );
   });
+
+  it('stacks controls and switches divider axis in vertical orientation', () => {
+    const dark = getTokensForTheme('dark');
+    const html = renderToStaticMarkup(
+      <ThemeProvider theme="dark">
+        <Toolbar orientation="vertical">
+          <ToolbarGroup>
+            <ToolbarButton>
+              <ButtonText>One</ButtonText>
+            </ToolbarButton>
+          </ToolbarGroup>
+          <ToolbarDivider />
+          <ToolbarButton>
+            <ButtonText>Two</ButtonText>
+          </ToolbarButton>
+        </Toolbar>
+      </ThemeProvider>
+    );
+
+    expect(html).toContain('&quot;flexDirection&quot;:&quot;column&quot;');
+    expect(html).toContain(`&quot;height&quot;:${dark.borderWidth.hairline}`);
+  });
 });
 
 describe('Progress', () => {
@@ -266,7 +330,24 @@ describe('Hotkey', () => {
         <Hotkey shortcut="mod+k" showOnTouch />
       </ThemeProvider>
     );
+    expect(visibleHtml).toContain('data-accessible="true"');
+    expect(visibleHtml).toContain('aria-label="⌘K"');
     expect(visibleHtml).toContain('⌘');
     expect(visibleHtml).toContain('K');
+
+    rnMockState.platformOS = 'android';
+    try {
+      expect(hotkeyKeys('mod+shift+k')).toEqual(['Ctrl', 'Shift', 'K']);
+      expect(hotkeyText('mod+k')).toBe('Ctrl+K');
+      expect(
+        renderToStaticMarkup(
+          <ThemeProvider theme="dark">
+            <Hotkey shortcut="mod+k" />
+          </ThemeProvider>
+        )
+      ).toBe('');
+    } finally {
+      rnMockState.platformOS = 'ios';
+    }
   });
 });

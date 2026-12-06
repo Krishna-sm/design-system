@@ -102,8 +102,22 @@ mock.module('react-native', () => ({
       {children}
     </div>
   ),
-  Image: ({ source, style }: { source?: { uri?: string }; style?: unknown }) => (
-    <img data-rn-image="" src={source?.uri} data-style={JSON.stringify(style)} alt="" />
+  Image: ({
+    source,
+    style,
+    accessible,
+  }: {
+    source?: { uri?: string };
+    style?: unknown;
+    accessible?: boolean;
+  }) => (
+    <img
+      data-rn-image=""
+      data-accessible={accessible === undefined ? undefined : String(accessible)}
+      src={source?.uri}
+      data-style={JSON.stringify(style)}
+      alt=""
+    />
   ),
   ActivityIndicator: ({ size, color }: { size?: string | number; color?: string }) => (
     <span data-spinner="" data-size={String(size)} data-color={color} />

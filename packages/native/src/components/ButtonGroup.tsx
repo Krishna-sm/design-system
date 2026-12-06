@@ -60,7 +60,7 @@ export function ButtonGroup({
   const groupStyle: ViewStyle = {
     flexDirection: orientation === 'vertical' ? 'column' : 'row',
     borderRadius: tokens.radius.md,
-    borderWidth: variant && variant !== 'ghost' ? tokens.borderWidth.ios : 0,
+    borderWidth: borderKey ? tokens.borderWidth.ios : 0,
     borderColor: borderKey ? tokens.colors[borderKey] : 'transparent',
   };
 
