@@ -60,6 +60,17 @@ function parseIconRegistryFile(filePath: string): {
       }
     } else if (isExported && ts.isFunctionDeclaration(statement) && statement.name) {
       exportedNames.push(statement.name.text);
+    } else if (
+      ts.isExportDeclaration(statement) &&
+      !statement.isTypeOnly &&
+      statement.exportClause &&
+      ts.isNamedExports(statement.exportClause)
+    ) {
+      for (const spec of statement.exportClause.elements) {
+        if (!spec.isTypeOnly) exportedNames.push(spec.name.text);
+      }
+    } else if (ts.isExportAssignment(statement)) {
+      exportedNames.push('default');
     }
 
     if (!ts.isVariableStatement(statement)) continue;
@@ -123,7 +134,7 @@ describe('icon registry parity', () => {
   const webKeys = Object.keys(webParsed.specs).sort();
   const nativeKeys = Object.keys(nativeParsed.specs).sort();
 
-  it('keeps ICON_SPECS unexported in both web and native Icons.tsx', () => {
+  it('keeps ICON_SPECS unexported and freezes runtime Icons objects', () => {
     expect(webParsed.exportedNames).toEqual(['Icons']);
     expect(nativeParsed.exportedNames).toEqual([
       'DEFAULT_ICON_SIZE',
@@ -131,6 +142,7 @@ describe('icon registry parity', () => {
       'Icon',
       'Icons',
     ]);
+    expect(Object.isFrozen(WebIcons)).toBe(true);
   });
 
   it('keeps identical icon keys and metadata between web and native registries', () => {
@@ -143,6 +155,7 @@ describe('icon registry parity', () => {
       const nativeSpec = nativeParsed.specs[key];
       expect(webSpec).toBeDefined();
       expect(nativeSpec).toEqual(webSpec);
+      expect(WebIcons[key as keyof typeof WebIcons].displayName).toBe(`Icons.${key}`);
       expect(webSpec?.glyph.length).toBeGreaterThan(0);
       expect(webSpec?.actions.length).toBeGreaterThan(0);
       for (const action of webSpec?.actions ?? []) {

@@ -49,7 +49,7 @@ Single-value picker whose options open in a \`@gorhom/bottom-sheet\` modal (\`Se
 | \`Select\` | \`Field\` (\`disabled\`, \`invalid\`, \`readOnly\`) | \`value\`, \`defaultValue\`, \`onValueChange\`, \`open\`, \`onOpenChange\`, \`disabled\`, \`invalid\`, \`formatValue\`, render-prop \`children\` |
 | \`SelectTrigger\` | \`open\`, \`disabled\`, \`invalid\` | \`PressableProps\`, \`ref\` |
 | \`SelectValue\` | \`value\`, \`label\`, \`disabled\` | \`placeholder\`, render-prop \`children\` |
-| \`SelectIcon\` | \`disabled\` | \`as\` (default \`ChevronDown\`), \`size\`, \`color\` |
+| \`SelectIcon\` | \`disabled\` | \`as\` (default \`Icons.ChevronDown\`), \`size\`, \`color\` |
 | \`SelectContent\` | \`open\`, \`setOpen\` | \`snapPoints\`, \`ViewProps\` |
 | \`SelectItem\` | \`Select\` (\`value\`, \`onSelect\`) | \`value\`, \`label\`, \`disabled\`, render-prop \`children\` |
 | \`SelectItemText\` | \`selected\`, \`disabled\` | \`TextProps\` |

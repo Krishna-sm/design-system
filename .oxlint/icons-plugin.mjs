@@ -15,6 +15,19 @@ function matchIconSource(source) {
   return null;
 }
 
+function getStaticString(node) {
+  if (!node) return null;
+  if (node.type === 'Literal' && typeof node.value === 'string') return node.value;
+  if (
+    node.type === 'TemplateLiteral' &&
+    node.expressions.length === 0 &&
+    node.quasis.length === 1
+  ) {
+    return node.quasis[0]?.value?.cooked ?? null;
+  }
+  return null;
+}
+
 function isAllowed(filename, sourceKind) {
   if (!filename) return false;
   const normalized = filename.replace(/\\/g, '/');
@@ -56,8 +69,15 @@ export default {
             checkSource(node, node.source?.value);
           },
           ImportExpression(node) {
-            if (node.source?.type === 'Literal') {
-              checkSource(node, node.source.value);
+            checkSource(node, getStaticString(node.source));
+          },
+          CallExpression(node) {
+            if (
+              node.callee?.type === 'Identifier' &&
+              node.callee.name === 'require' &&
+              node.arguments?.length > 0
+            ) {
+              checkSource(node, getStaticString(node.arguments[0]));
             }
           },
         };

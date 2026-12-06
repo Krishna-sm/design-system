@@ -50,7 +50,7 @@ Generic form-field wrapper that owns \`invalid\`, \`disabled\`, \`readOnly\`, an
 | \`FieldLabel\` | \`invalid\`, \`disabled\` | \`TextProps\` |
 | \`FieldHelper\` | \`disabled\` | \`TextProps\` |
 | \`FieldError\` | \`invalid\`, \`registerError\` | \`errors\`, \`forceMount\`, render-prop \`children\` |
-| \`FieldErrorIcon\` | \`FieldError\` | \`as\` (default \`WarningCircle\`), \`size\`, \`color\` |
+| \`FieldErrorIcon\` | \`FieldError\` | \`as\` (default \`Icons.CircleExclamationPoint\`), \`size\`, \`color\` |
 | \`FieldErrorText\` | \`FieldError\` | \`TextProps\` |
 `;
 
