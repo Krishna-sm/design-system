@@ -169,7 +169,13 @@ export function DialogContent({
               {...props}
               style={[fullscreen ? styles.fullscreenSurface : styles.floatingSurface, style]}
             >
-              <View style={[styles.contentInner, fullscreen && styles.fullscreenInner, cardPaddingStyle]}>
+              <View
+                style={[
+                  styles.contentInner,
+                  fullscreen && styles.fullscreenInner,
+                  cardPaddingStyle,
+                ]}
+              >
                 {children}
               </View>
             </GlassSurface>
