@@ -1,5 +1,4 @@
 import type { Decorator, Preview } from '@storybook/react-native';
-import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useState } from 'react';
 import {
@@ -10,8 +9,6 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ImperativeDialogHost } from '@base-ds/native/components/ImperativeDialog';
 import { Text } from '@base-ds/native/components/Text';
 import { type ThemeName, ThemeProvider, useTokens } from '@base-ds/tokens/react-native';
@@ -103,21 +100,15 @@ function ThemedDecorator({
   const activeTheme = override ?? initialTheme;
 
   return (
-    <GestureHandlerRootView style={styles.root}>
-      <SafeAreaProvider>
-        <ThemeProvider theme={activeTheme}>
-          <BottomSheetModalProvider>
-            <StorySurface
-              theme={activeTheme}
-              onToggleTheme={() => setOverride(activeTheme === 'dark' ? 'light' : 'dark')}
-            >
-              {children}
-            </StorySurface>
-            <ImperativeDialogHost />
-          </BottomSheetModalProvider>
-        </ThemeProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <ThemeProvider theme={activeTheme}>
+      <StorySurface
+        theme={activeTheme}
+        onToggleTheme={() => setOverride(activeTheme === 'dark' ? 'light' : 'dark')}
+      >
+        {children}
+      </StorySurface>
+      <ImperativeDialogHost />
+    </ThemeProvider>
   );
 }
 

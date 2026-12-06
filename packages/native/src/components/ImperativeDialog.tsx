@@ -169,6 +169,71 @@ export function useImperativeDialog<P extends ManagedDialogProps>(
   return { open, close, isOpen: handle?.isOpen() ?? false, handle };
 }
 
+type ConfirmableProps<D extends object> = ManagedDialogProps &
+  D & {
+    onConfirm: () => void;
+  };
+
+type ManagedConfirmProps<D extends object> = ManagedDialogProps & {
+  Component: ComponentType<ConfirmableProps<D>>;
+  displayProps: D;
+  onChoice: (confirmed: boolean) => void;
+};
+
+function ManagedConfirm<D extends object>({
+  Component,
+  displayProps,
+  open: managedOpen,
+  onOpenChange,
+  onChoice,
+}: ManagedConfirmProps<D>) {
+  const [open, setOpen] = useState(true);
+
+  const close = (choice: boolean) => {
+    if (!open) return;
+    setOpen(false);
+    onChoice(choice);
+    onOpenChange(false);
+  };
+
+  return (
+    <Component
+      {...displayProps}
+      open={managedOpen && open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) close(false);
+      }}
+      onConfirm={() => close(true)}
+    />
+  );
+}
+
+/**
+ * Opens a controlled confirmation component (`ConfirmDialog` or `ConfirmDrawer`)
+ * through `<ImperativeDialogHost />` and resolves with the user's boolean choice.
+ */
+export async function openConfirm<D extends object>(
+  Component: ComponentType<ConfirmableProps<D>>,
+  props: PropsSource<D>,
+  options?: OpenDialogOptions
+): Promise<boolean> {
+  let confirmed = false;
+  const display = typeof props === 'function' ? props : () => props;
+  const handle = openDialog(
+    ManagedConfirm<D>,
+    () => ({
+      Component,
+      displayProps: display(),
+      onChoice: (choice: boolean) => {
+        confirmed = choice;
+      },
+    }),
+    options
+  );
+  await handle.closed;
+  return confirmed;
+}
+
 function resolveProps(source: PropsSource<Record<string, unknown>>) {
   return typeof source === 'function' ? source() : source;
 }

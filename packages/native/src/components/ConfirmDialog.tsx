@@ -1,5 +1,5 @@
 import type { StyleProp, ViewStyle } from 'react-native';
-import { Activity, type ReactNode, useState } from 'react';
+import { Activity, type ReactNode } from 'react';
 import { Button, ButtonSpinner, ButtonText, type ButtonVariant } from './Button.tsx';
 import {
   Dialog,
@@ -13,14 +13,14 @@ import {
 import {
   type ManagedDialogProps,
   type OpenDialogOptions,
-  openDialog,
+  openConfirm,
   type PropsSource,
 } from './ImperativeDialog.tsx';
 
 export const CONFIRM_VARIANTS = ['default', 'danger', 'success'] as const;
 export type ConfirmVariant = (typeof CONFIRM_VARIANTS)[number];
 
-const BUTTON_VARIANT: Record<ConfirmVariant, ButtonVariant> = {
+export const CONFIRM_BUTTON_VARIANT: Record<ConfirmVariant, ButtonVariant> = {
   default: 'accent',
   danger: 'danger',
   success: 'cta',
@@ -85,22 +85,10 @@ export function ConfirmDialog({
           <DialogBody>{children}</DialogBody>
         </Activity>
         <DialogFooter>
-          <Button
-            variant="ghost"
-            disabled={pending}
-            onPress={() => {
-              if (!pending) onOpenChange(false);
-            }}
-          >
+          <Button variant="ghost" disabled={pending} onPress={() => onOpenChange(false)}>
             <ButtonText>{cancelLabel}</ButtonText>
           </Button>
-          <Button
-            variant={BUTTON_VARIANT[variant]}
-            loading={pending}
-            onPress={() => {
-              if (!pending) onConfirm();
-            }}
-          >
+          <Button variant={CONFIRM_BUTTON_VARIANT[variant]} loading={pending} onPress={onConfirm}>
             <Activity mode={pending ? 'visible' : 'hidden'}>
               <ButtonSpinner />
             </Activity>
@@ -112,60 +100,15 @@ export function ConfirmDialog({
   );
 }
 
-type ManagedConfirmProps = ManagedDialogProps &
-  ConfirmDialogDisplayProps & {
-    onChoice: (confirmed: boolean) => void;
-  };
-
-function ManagedConfirm({
-  onChoice,
-  open: managedOpen,
-  onOpenChange,
-  ...display
-}: ManagedConfirmProps) {
-  const [open, setOpen] = useState(true);
-
-  const close = (choice: boolean) => {
-    if (!open) return;
-    setOpen(false);
-    onChoice(choice);
-    onOpenChange(false);
-  };
-
-  return (
-    <ConfirmDialog
-      {...display}
-      open={managedOpen && open}
-      onOpenChange={(nextOpen) => {
-        if (!nextOpen) close(false);
-      }}
-      onConfirm={() => close(true)}
-    />
-  );
-}
-
 /**
  * Opens a confirmation `Dialog` through `<ImperativeDialogHost />` and resolves
  * `true` when confirmed or `false` when cancelled or dismissed.
  */
-export async function confirm(
+export function confirm(
   props: PropsSource<ConfirmDialogDisplayProps>,
   options?: OpenDialogOptions
 ): Promise<boolean> {
-  let confirmed = false;
-  const display = typeof props === 'function' ? props : () => props;
-  const handle = openDialog(
-    ManagedConfirm,
-    () => ({
-      ...display(),
-      onChoice: (choice: boolean) => {
-        confirmed = choice;
-      },
-    }),
-    options
-  );
-  await handle.closed;
-  return confirmed;
+  return openConfirm(ConfirmDialog, props, options);
 }
 
 /** Alias for `confirm` matching `@base-ds/web`'s export name. */

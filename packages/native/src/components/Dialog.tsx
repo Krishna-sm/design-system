@@ -1,10 +1,4 @@
-import {
-  cloneElement,
-  isValidElement,
-  type ReactElement,
-  type ReactNode,
-  useCallback,
-} from 'react';
+import { type ReactNode, useCallback } from 'react';
 import {
   KeyboardAvoidingView,
   Modal,
@@ -20,7 +14,12 @@ import {
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTokens } from '@base-ds/tokens/react-native';
-import { GlassSurface, OverlayScrim, useDialogOpenStyle } from '../lib/overlay.tsx';
+import {
+  clonePressChild,
+  GlassSurface,
+  OverlayScrim,
+  useDialogOpenStyle,
+} from '../lib/overlay.tsx';
 import { createStyledContext } from '../lib/styled-context.tsx';
 import { Button, ButtonIcon } from './Button.tsx';
 import { Icons } from './Icons.tsx';
@@ -160,6 +159,7 @@ export function DialogContent({
           >
             <GlassSurface
               glass={!fullscreen}
+              stretch={fullscreen}
               depth={2}
               borderRadius={fullscreen ? 0 : tokens.radius.xl}
               shadow={!fullscreen}
@@ -169,7 +169,9 @@ export function DialogContent({
               {...props}
               style={[fullscreen ? styles.fullscreenSurface : styles.floatingSurface, style]}
             >
-              <View style={[styles.contentInner, cardPaddingStyle]}>{children}</View>
+              <View style={[styles.contentInner, fullscreen && styles.fullscreenInner, cardPaddingStyle]}>
+                {children}
+              </View>
             </GlassSurface>
           </Animated.View>
         </KeyboardAvoidingView>
@@ -228,13 +230,14 @@ export function DialogBody({
   children,
   ...props
 }: DialogBodyProps) {
-  useDialogStyle();
+  const { fullscreen } = useDialogStyle();
   const tokens = useTokens();
 
   if (scroll) {
     return (
       <Scroll
-        style={[styles.bodyScroll, style]}
+        fit={!fullscreen}
+        style={style}
         contentContainerStyle={[{ gap: tokens.spacing['3'] }, contentContainerStyle]}
       >
         {children}
@@ -243,7 +246,14 @@ export function DialogBody({
   }
 
   return (
-    <View {...props} style={[styles.body, { gap: tokens.spacing['3'] }, style]}>
+    <View
+      {...props}
+      style={[
+        fullscreen ? styles.fullscreenBody : styles.body,
+        { gap: tokens.spacing['3'] },
+        style,
+      ]}
+    >
       {children}
     </View>
   );
@@ -279,10 +289,6 @@ export type DialogCloseProps = Omit<PressableProps, 'children'> & {
   children?: ReactNode;
 };
 
-type PressableChild = ReactElement<{
-  onPress?: PressableProps['onPress'];
-}>;
-
 /**
  * Dismisses the enclosing `Dialog`. Wraps a child button without nesting
  * `Pressable`s, or renders a default ghost close icon button when empty.
@@ -313,15 +319,8 @@ export function DialogClose({
     );
   }
 
-  if (isValidElement(children)) {
-    const child = children as PressableChild;
-    return cloneElement(child, {
-      onPress: (event) => {
-        child.props.onPress?.(event);
-        handlePress(event);
-      },
-    });
-  }
+  const composed = clonePressChild(children, handlePress);
+  if (composed) return composed;
 
   return (
     <Pressable
@@ -369,13 +368,16 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minHeight: 0,
   },
+  fullscreenInner: {
+    flex: 1,
+  },
   body: {
     flexShrink: 1,
     minHeight: 0,
   },
-  bodyScroll: {
-    flexGrow: 0,
-    flexShrink: 1,
+  fullscreenBody: {
+    flex: 1,
+    minHeight: 0,
   },
   footer: {
     flexDirection: 'row',
