@@ -1,5 +1,5 @@
 import './rn-mock.tsx';
-import type { LucideProps } from 'lucide-react-native';
+import type { NativeIconProps } from '../src/components/Icons.tsx';
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getTokensForTheme } from '@base-ds/tokens/native';
@@ -11,7 +11,7 @@ const { Input, INPUT_SIZES, InputField, InputIcon } = await import('../src/compo
 const { InputGroup, InputGroupAddon, InputGroupText } =
   await import('../src/components/InputGroup.tsx');
 
-function MockIcon({ size, color }: LucideProps) {
+function MockIcon({ size, color }: NativeIconProps) {
   return <svg data-icon="" data-size={String(size)} data-color={String(color)} />;
 }
 

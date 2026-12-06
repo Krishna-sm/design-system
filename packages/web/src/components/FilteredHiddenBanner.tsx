@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Icons } from '@/components/Icons';
 import { cn } from '@/lib/cn';
 
 export type FilteredHiddenBannerProps = {
@@ -36,7 +36,7 @@ export function FilteredHiddenBanner({
         className="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-colors"
       >
         Clear Filters
-        <X className="size-3.5" />
+        <Icons.X className="size-3.5" />
       </button>
     </div>
   );

@@ -1,10 +1,8 @@
 import type { HueName } from '@base-ds/tokens';
 import type { Meta, StoryObj } from '@storybook/react-native';
-import type { LucideProps } from 'lucide-react-native';
-import { Check, Sparkles, Tag, TriangleExclamationPoint } from 'lucide-react-native';
-import { Component, type ComponentType, type ReactNode, useState } from 'react';
+import { Component, type ReactNode, useState } from 'react';
 import { LogBox, StyleSheet, View } from 'react-native';
-import { Icon } from '@base-ds/native/components/Icon';
+import { Icon, type IconComponent, Icons } from '@base-ds/native/components/Icons';
 import { Text, type TextProps } from '@base-ds/native/components/Text';
 import { createStyledContext } from '@base-ds/native/lib/styled-context';
 import { useTokens } from '@base-ds/tokens/react-native';
@@ -51,10 +49,10 @@ function Chip({
   );
 }
 
-function ChipIcon({ as }: { as: ComponentType<LucideProps> }) {
+function ChipIcon({ as }: { as: IconComponent }) {
   const { hue, size } = useChipStyle();
   const tokens = useTokens();
-  return <Icon as={as} size={size === 'sm' ? 'xs' : 'sm'} color={tokens.hues[hue].ink} />;
+  return <Icon as={as} size={size === 'sm' ? 12 : 14} color={tokens.hues[hue].ink} />;
 }
 
 function ChipText({ style, onTextLayout, ...props }: TextProps) {
@@ -137,21 +135,21 @@ export const ChipDemo: Story = {
       <View style={{ gap: tokens.spacing['3'] }}>
         <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
           <Chip hue="green" size="sm">
-            <ChipIcon as={Check} />
+            <ChipIcon as={Icons.Check} />
             <ChipText>Won</ChipText>
           </Chip>
           <Chip hue="blue" size="sm">
-            <ChipIcon as={Tag} />
+            <ChipIcon as={Icons.Tag} />
             <ChipText>Facebook</ChipText>
           </Chip>
           <Chip hue="violet" size="sm">
-            <ChipIcon as={Sparkles} />
+            <ChipIcon as={Icons.Sparkles} />
             <ChipText>Priority</ChipText>
           </Chip>
         </View>
         <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
           <Chip hue="amber" size="md">
-            <ChipIcon as={TriangleExclamationPoint} />
+            <ChipIcon as={Icons.TriangleExclamationPoint} />
             <ChipText>Follow-up due</ChipText>
           </Chip>
           <Chip hue="red" size="md">
@@ -173,11 +171,11 @@ export const NestingIsolation: Story = {
         </BannerText>
         <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
           <Chip hue="green" size="md">
-            <ChipIcon as={Check} />
+            <ChipIcon as={Icons.Check} />
             <ChipText>Synced</ChipText>
           </Chip>
           <Chip hue="blue" size="sm">
-            <ChipIcon as={Tag} />
+            <ChipIcon as={Icons.Tag} />
             <ChipText>CRM</ChipText>
           </Chip>
         </View>
@@ -194,7 +192,7 @@ export const ChildToParentCallback: Story = {
       <View style={{ gap: tokens.spacing['2'] }}>
         <View style={{ maxWidth: 160 }}>
           <Chip hue="cyan" size="md" onTruncate={() => setTruncated(true)}>
-            <ChipIcon as={Tag} />
+            <ChipIcon as={Icons.Tag} />
             <ChipText numberOfLines={1}>Very long enterprise account tag</ChipText>
           </Chip>
         </View>

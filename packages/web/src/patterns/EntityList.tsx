@@ -1,6 +1,6 @@
-import { X } from 'lucide-react';
 import { Fragment, type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react';
 import { EmptyStatePanel, type EmptyStatePanelProps } from '@/components/EmptyStatePanel';
+import { Icons } from '@/components/Icons';
 import { Scroll } from '@/components/Scroll';
 import { Toolbar } from '@/components/Toolbar';
 import { cn } from '@/lib/cn';
@@ -187,7 +187,7 @@ export function EntityList({
               shortcut="Esc"
               onClick={() => onSelectedChange?.(new Set())}
             >
-              <X />
+              <Icons.X />
             </Toolbar.Button>
           </Toolbar>
         </div>

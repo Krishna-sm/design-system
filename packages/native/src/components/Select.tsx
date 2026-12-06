@@ -4,7 +4,6 @@ import {
   BottomSheetModal,
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
-import { Check, ChevronDown } from 'lucide-react-native';
 import {
   Children,
   type ComponentRef,
@@ -30,7 +29,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemeProvider, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
 import { useFieldContext } from './Field.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps, Icons } from './Icons.tsx';
 import { Text, type TextProps } from './Text.tsx';
 
 export type SelectRenderState<T = string> = {
@@ -270,10 +269,15 @@ export function SelectValue<T = string>({
 
 export type SelectIconProps = Omit<IconProps, 'as' | 'size'> & {
   as?: IconProps['as'];
-  size?: IconSize;
+  size?: number;
 };
 
-export function SelectIcon({ as = ChevronDown, size = 'xs', color, ...props }: SelectIconProps) {
+export function SelectIcon({
+  as = Icons.ChevronDown,
+  size = 12,
+  color,
+  ...props
+}: SelectIconProps) {
   const { disabled } = useSelectContext();
   const tokens = useTokens();
 
@@ -447,7 +451,7 @@ export function SelectItem<T = string>({
             ) : (
               <>
                 <View style={styles.itemBody}>{children}</View>
-                {selected ? <Icon as={Check} size="sm" color={tokens.colors.accent} /> : null}
+                {selected ? <Icons.Check size={14} color={tokens.colors.accent} /> : null}
               </>
             )}
           </SelectItemProvider>

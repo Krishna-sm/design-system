@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Check, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Select, type SelectItemNode } from '@base-ds/web/components/Select';
 
 type Option = { value: string; label: string; hint?: string };
@@ -59,14 +59,14 @@ export const Basic: Story = {
           <Select.Item item={props.item} className={ITEM_CLASS}>
             <Select.ItemLabel>{props.item.rawValue.label}</Select.ItemLabel>
             <Select.ItemIndicator>
-              <Check className="size-3" />
+              <Icons.Check className="size-3" />
             </Select.ItemIndicator>
           </Select.Item>
         )}
       >
         <Select.Trigger className="h-8 w-44 rounded-md border border-edge-muted px-2 text-sm text-ink-muted">
           <Select.Value<Option>>{(state) => state.selectedOption().label}</Select.Value>
-          <ChevronDown className="size-3 shrink-0 text-ink-subtle" />
+          <Icons.ChevronDown className="size-3 shrink-0 text-ink-subtle" />
         </Select.Trigger>
         <Select.Content>
           <Select.Listbox />
@@ -98,14 +98,14 @@ export const RichItems: Story = {
               <span className="text-xs text-ink-subtle">{props.item.rawValue.hint}</span>
             </span>
             <Select.ItemIndicator>
-              <Check className="size-3" />
+              <Icons.Check className="size-3" />
             </Select.ItemIndicator>
           </Select.Item>
         )}
       >
         <Select.Trigger className="h-8 w-56 rounded-md border border-edge-muted px-2 text-sm text-ink-muted">
           <Select.Value<Option>>{(state) => state.selectedOption().label}</Select.Value>
-          <ChevronDown className="size-3 shrink-0 text-ink-subtle" />
+          <Icons.ChevronDown className="size-3 shrink-0 text-ink-subtle" />
         </Select.Trigger>
         <Select.Content className="min-w-56">
           <Select.Listbox />
@@ -132,7 +132,7 @@ export const Disabled: Story = {
     >
       <Select.Trigger className="h-8 w-44 rounded-md border border-edge-muted px-2 text-sm text-ink-disabled">
         <Select.Value<Option>>{(state) => state.selectedOption().label}</Select.Value>
-        <ChevronDown className="size-3 shrink-0" />
+        <Icons.ChevronDown className="size-3 shrink-0" />
       </Select.Trigger>
       <Select.Content>
         <Select.Listbox />

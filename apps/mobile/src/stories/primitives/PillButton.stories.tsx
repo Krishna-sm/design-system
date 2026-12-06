@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Plus } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
+import { Icons } from '@base-ds/native/components/Icons';
 import {
   PILL_BUTTON_TONES,
   PillButton,
@@ -12,7 +12,7 @@ import { useTokens } from '@base-ds/tokens/react-native';
 const NOTES = `### Usage
 \`\`\`tsx
 <PillButton tone="cta" onPress={create}>
-  <PillButtonIcon as={Plus} />
+  <PillButtonIcon as={Icons.Plus} />
   <PillButtonText>New document</PillButtonText>
 </PillButton>
 <PillButton tone="subtle" onPress={learnMore}>
@@ -54,7 +54,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <PillButton {...args}>
-      <PillButtonIcon as={Plus} />
+      <PillButtonIcon as={Icons.Plus} />
       <PillButtonText>New document</PillButtonText>
     </PillButton>
   ),
@@ -66,7 +66,7 @@ export const Tones: Story = {
     return (
       <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
         <PillButton tone="cta">
-          <PillButtonIcon as={Plus} />
+          <PillButtonIcon as={Icons.Plus} />
           <PillButtonText>New document</PillButtonText>
         </PillButton>
         <PillButton tone="cta">

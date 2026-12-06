@@ -1,5 +1,5 @@
 import './rn-mock.tsx';
-import type { LucideProps } from 'lucide-react-native';
+import type { NativeIconProps } from '../src/components/Icons.tsx';
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { HUE_NAMES } from '@base-ds/tokens';
@@ -8,8 +8,9 @@ import { getTokensForTheme } from '@base-ds/tokens/native';
 const { ThemeProvider } = await import('@base-ds/tokens/react-native');
 const { Text, TEXT_VARIANTS, TEXT_WEIGHTS, resolveTextStyle } =
   await import('../src/components/Text.tsx');
-const { Icon, ICON_SIZES, resolveIconColor, resolveIconSize } =
-  await import('../src/components/Icon.tsx');
+const { DEFAULT_ICON_SIZE, Icon, Icons, resolveIconColor } =
+  await import('../src/components/Icons.tsx');
+const { Button, ButtonIcon } = await import('../src/components/Button.tsx');
 const { SEMANTIC_TEXT_TONES, resolveToneColor } = await import('../src/lib/tones.ts');
 
 describe('Text', () => {
@@ -97,12 +98,8 @@ describe('Text', () => {
 });
 
 describe('Icon', () => {
-  it('maps named and numeric sizes and resolves explicit color over tone', () => {
-    expect(resolveIconSize('xs')).toBe(ICON_SIZES.xs);
-    expect(resolveIconSize('sm')).toBe(ICON_SIZES.sm);
-    expect(resolveIconSize('md')).toBe(ICON_SIZES.md);
-    expect(resolveIconSize('lg')).toBe(ICON_SIZES.lg);
-    expect(resolveIconSize(27)).toBe(27);
+  it('uses numeric default size 16 and resolves explicit color over tone', () => {
+    expect(DEFAULT_ICON_SIZE).toBe(16);
 
     const dark = getTokensForTheme('dark');
     expect(resolveIconColor(dark)).toBe(dark.colors.ink);
@@ -111,7 +108,7 @@ describe('Icon', () => {
   });
 
   it('forwards resolved props to the Lucide icon component', () => {
-    function MockIcon({ size, color, strokeWidth, accessibilityLabel }: LucideProps) {
+    function MockIcon({ size, color, strokeWidth, accessibilityLabel }: NativeIconProps) {
       return (
         <svg
           data-size={String(size)}
@@ -125,7 +122,7 @@ describe('Icon', () => {
     const dark = getTokensForTheme('dark');
     const html = renderToStaticMarkup(
       <ThemeProvider theme="dark">
-        <Icon as={MockIcon} size="sm" tone="accent" strokeWidth={2.5} accessibilityLabel="Trash" />
+        <Icon as={MockIcon} size={14} tone="accent" strokeWidth={2.5} accessibilityLabel="Trash" />
       </ThemeProvider>
     );
 
@@ -133,5 +130,34 @@ describe('Icon', () => {
     expect(html).toContain(`data-color="${dark.colors.accent}"`);
     expect(html).toContain('data-stroke-width="2.5"');
     expect(html).toContain('data-label="Trash"');
+  });
+
+  it('renders Icons.* directly and inside slot components with numeric sizes', () => {
+    const html = renderToStaticMarkup(
+      <ThemeProvider theme="dark">
+        <Icons.Mail size={20} tone="ink-subtle" />
+        <Button size="sm">
+          <ButtonIcon as={Icons.Plus} />
+        </Button>
+      </ThemeProvider>
+    );
+
+    expect(html).toContain('width="20"');
+    expect(html).toContain('height="20"');
+    expect(html).toContain('width="12"');
+    expect(html).toContain('height="12"');
+  });
+
+  it('exposes every approved icon on Icons with numeric default sizing', () => {
+    const names = Object.keys(Icons) as (keyof typeof Icons)[];
+    expect(names.length).toBeGreaterThan(0);
+    const Sample = Icons[names[0]!];
+    const html = renderToStaticMarkup(
+      <ThemeProvider theme="dark">
+        <Sample />
+      </ThemeProvider>
+    );
+    expect(html).toContain('width="16"');
+    expect(html).toContain('height="16"');
   });
 });

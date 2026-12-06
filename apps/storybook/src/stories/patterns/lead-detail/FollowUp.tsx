@@ -1,8 +1,8 @@
 import type { FollowUp } from './data';
-import { Check, CircleExclamationPoint, Clock } from 'lucide-react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
+import { Icons } from '@base-ds/web/components/Icons';
 import { TintRow } from './TintRow';
 
 const MOVE_OPTIONS = ['Tomorrow, 10:00 am', 'Sep 21, 4:30 pm', 'Sep 25, 11:00 am'];
@@ -24,7 +24,7 @@ export function FollowUpRow({
   return (
     <TintRow
       tone={missed ? 'warning' : 'accent'}
-      icon={missed ? <CircleExclamationPoint /> : <Clock />}
+      icon={missed ? <Icons.CircleExclamationPoint /> : <Icons.Clock />}
       label={missed ? 'Follow-up missed' : 'Follow-up'}
       aria-label={missed ? 'Missed follow-up' : 'Next follow-up'}
       actions={
@@ -45,7 +45,7 @@ export function FollowUpRow({
             </Dropdown.Content>
           </Dropdown>
           <Button variant="cta" size="sm" onClick={onDone}>
-            <Check />
+            <Icons.Check />
             Done
           </Button>
         </>

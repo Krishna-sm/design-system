@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Plus } from 'lucide-react';
+import { Icons } from '@base-ds/web/components/Icons';
 import { PillButton } from '@base-ds/web/components/PillButton';
 
 /**
@@ -23,7 +23,7 @@ export const Playground: Story = {};
 export const Tones: Story = {
   render: () => (
     <div className="flex items-center gap-2">
-      <PillButton icon={Plus} onClick={() => {}}>
+      <PillButton icon={Icons.Plus} onClick={() => {}}>
         New document
       </PillButton>
       <PillButton onClick={() => {}}>Get started</PillButton>

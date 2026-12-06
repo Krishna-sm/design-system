@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
-import { Icon, type IconProps } from './Icon.tsx';
+import { Icon, type IconProps } from './Icons.tsx';
 import { Text, type TextProps } from './Text.tsx';
 
 export const AVATAR_SIZES = ['sm', 'md', 'lg', 'fill'] as const;

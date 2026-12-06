@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { ChartBar, ListChecks, Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { Icons } from '@base-ds/native/components/Icons';
 import {
   Tabs,
   TabsList,
@@ -110,15 +110,15 @@ export const WithIcons: Story = {
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTab value="overview">
-            <TabsTabIcon as={ChartBar} />
+            <TabsTabIcon as={Icons.ChartBar} />
             <TabsTabText>Overview</TabsTabText>
           </TabsTab>
           <TabsTab value="tasks">
-            <TabsTabIcon as={ListChecks} />
+            <TabsTabIcon as={Icons.ListChecks} />
             <TabsTabText>Tasks</TabsTabText>
           </TabsTab>
           <TabsTab value="team">
-            <TabsTabIcon as={Users} />
+            <TabsTabIcon as={Icons.Users} />
             <TabsTabText>Team</TabsTabText>
           </TabsTab>
         </TabsList>

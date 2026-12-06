@@ -1,18 +1,5 @@
 import type { ComponentProps } from 'react';
-import {
-  AudioLines,
-  Bell,
-  File,
-  FileText,
-  Folder,
-  Image,
-  Link,
-  type LucideIcon,
-  Phone,
-  SquareCheck,
-  Table,
-  Video,
-} from 'lucide-react';
+import { Icons, type WebIconComponent } from '@/components/Icons';
 import { cn } from '@/lib/cn';
 
 export const ENTITY_KINDS = [
@@ -39,40 +26,60 @@ export type EntityKind = (typeof ENTITY_KINDS)[number];
  */
 export const ENTITY: Record<
   EntityKind,
-  { icon: LucideIcon; name: string; ink: string; tile: string }
+  { icon: WebIconComponent; name: string; ink: string; tile: string }
 > = {
   document: {
-    icon: FileText,
+    icon: Icons.FileText,
     name: 'Document',
     ink: 'text-blue',
     tile: 'bg-blue-bg text-blue-ink',
   },
-  file: { icon: File, name: 'File', ink: 'text-ink-muted', tile: 'bg-hover text-ink-muted' },
-  image: { icon: Image, name: 'Image', ink: 'text-orange', tile: 'bg-orange-bg text-orange-ink' },
+  file: { icon: Icons.File, name: 'File', ink: 'text-ink-muted', tile: 'bg-hover text-ink-muted' },
+  image: {
+    icon: Icons.Image,
+    name: 'Image',
+    ink: 'text-orange',
+    tile: 'bg-orange-bg text-orange-ink',
+  },
   video: {
-    icon: Video,
+    icon: Icons.Video,
     name: 'Video',
     ink: 'text-violet',
     tile: 'bg-violet-bg text-violet-ink',
   },
-  audio: { icon: AudioLines, name: 'Audio', ink: 'text-pink', tile: 'bg-pink-bg text-pink-ink' },
-  folder: { icon: Folder, name: 'Folder', ink: 'text-amber', tile: 'bg-amber-bg text-amber-ink' },
-  task: { icon: SquareCheck, name: 'Task', ink: 'text-green', tile: 'bg-green-bg text-green-ink' },
-  call: { icon: Phone, name: 'Call', ink: 'text-teal', tile: 'bg-teal-bg text-teal-ink' },
+  audio: {
+    icon: Icons.AudioLines,
+    name: 'Audio',
+    ink: 'text-pink',
+    tile: 'bg-pink-bg text-pink-ink',
+  },
+  folder: {
+    icon: Icons.Folder,
+    name: 'Folder',
+    ink: 'text-amber',
+    tile: 'bg-amber-bg text-amber-ink',
+  },
+  task: {
+    icon: Icons.SquareCheck,
+    name: 'Task',
+    ink: 'text-green',
+    tile: 'bg-green-bg text-green-ink',
+  },
+  call: { icon: Icons.Phone, name: 'Call', ink: 'text-teal', tile: 'bg-teal-bg text-teal-ink' },
   reminder: {
-    icon: Bell,
+    icon: Icons.Bell,
     name: 'Reminder',
     ink: 'text-yellow',
     tile: 'bg-yellow-bg text-yellow-ink',
   },
-  pdf: { icon: FileText, name: 'PDF', ink: 'text-red', tile: 'bg-red-bg text-red-ink' },
+  pdf: { icon: Icons.FileText, name: 'PDF', ink: 'text-red', tile: 'bg-red-bg text-red-ink' },
   spreadsheet: {
-    icon: Table,
+    icon: Icons.Table,
     name: 'Spreadsheet',
     ink: 'text-lime',
     tile: 'bg-lime-bg text-lime-ink',
   },
-  link: { icon: Link, name: 'Link', ink: 'text-cyan', tile: 'bg-cyan-bg text-cyan-ink' },
+  link: { icon: Icons.Link, name: 'Link', ink: 'text-cyan', tile: 'bg-cyan-bg text-cyan-ink' },
 };
 
 export type EntityIconProps = ComponentProps<'span'> & {

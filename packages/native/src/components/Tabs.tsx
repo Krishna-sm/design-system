@@ -22,7 +22,7 @@ import {
 } from 'react-native';
 import { useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps } from './Icons.tsx';
 import { Text, type TextProps } from './Text.tsx';
 
 type TabsContextValue = {
@@ -288,11 +288,11 @@ export function TabsTabText({
 }
 
 export type TabsTabIconProps = Omit<IconProps, 'size'> & {
-  size?: IconSize;
+  size?: number;
 };
 
 /** Tab icon reading active, pressed, and disabled state from `TabsTab`. */
-export function TabsTabIcon({ size = 'sm', color, ...props }: TabsTabIconProps) {
+export function TabsTabIcon({ size = 14, color, ...props }: TabsTabIconProps) {
   const { active, disabled, pressed } = useTabsTabStyle();
   const tokens = useTokens();
 

@@ -1,10 +1,10 @@
-import type { LucideIcon } from 'lucide-react';
 import { Menu } from '@base-ui/react/menu';
 import { Toolbar } from '@base-ui/react/toolbar';
 import { type ReactNode, useContext } from 'react';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { Dropdown } from '@/components/Dropdown';
+import { type WebIconComponent } from '@/components/Icons';
 import { MobileDrawer } from '@/components/MobileDrawer';
 import { cn } from '@/lib/cn';
 import { useTouch } from '@/lib/touch';
@@ -13,7 +13,7 @@ import { BottomNav, RailFormContext } from './BottomNav';
 export type RailItem = {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon: WebIconComponent;
   /** A key shown in the tooltip, such as "G D". */
   hotkey?: string;
   /** A dot on the glyph: something new waits in that view. */

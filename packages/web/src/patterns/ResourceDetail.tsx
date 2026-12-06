@@ -1,8 +1,8 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Fragment, type ComponentProps, type ReactNode } from 'react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { Icons } from '@/components/Icons';
 import { cn } from '@/lib/cn';
 
 /**
@@ -50,7 +50,7 @@ function Header({ crumbs, actions }: { crumbs: Crumb[]; actions?: ReactNode }) {
           return (
             <Fragment key={index}>
               {index > 0 && (
-                <ChevronRight aria-hidden className="size-3 shrink-0 text-ink-subtle" />
+                <Icons.ChevronRight aria-hidden className="size-3 shrink-0 text-ink-subtle" />
               )}
               <span
                 aria-current={last ? 'page' : undefined}
@@ -143,7 +143,7 @@ function Fold({
       <div className="flex h-7 min-w-0 items-center gap-2">
         <Collapsible.Trigger className="-mx-1 flex shrink-0 items-center gap-1 rounded-md px-1 text-xs font-medium text-ink-muted outline-none transition-colors hover:text-ink focus-visible:focus-ring">
           {label}
-          <ChevronDown className="size-2.5 -rotate-90 text-ink-extra-muted transition-transform duration-200 group-has-data-panel-open/fold:rotate-0" />
+          <Icons.ChevronDown className="size-2.5 -rotate-90 text-ink-extra-muted transition-transform duration-200 group-has-data-panel-open/fold:rotate-0" />
         </Collapsible.Trigger>
         {summary && (
           <span className="truncate text-xs text-ink-subtle group-has-data-panel-open/fold:hidden">

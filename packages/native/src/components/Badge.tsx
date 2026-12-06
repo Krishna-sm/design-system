@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps } from './Icons.tsx';
 import { Text, type TextProps, type TextVariant } from './Text.tsx';
 
 export const BADGE_VARIANTS = ['ghost', 'outlined'] as const;
@@ -29,9 +29,9 @@ const TEXT_VARIANT_BY_SIZE: Record<BadgeSize, TextVariant> = {
   md: 'label',
 };
 
-const ICON_SIZE_BY_SIZE: Record<BadgeSize, IconSize> = {
-  sm: 'xs',
-  md: 'sm',
+const ICON_SIZE_BY_SIZE: Record<BadgeSize, number> = {
+  sm: 12,
+  md: 14,
 };
 
 const HEIGHT_BY_SIZE: Record<BadgeSize, number> = {
@@ -146,7 +146,7 @@ export function BadgeText({
 }
 
 export type BadgeIconProps = Omit<IconProps, 'size'> & {
-  size?: IconSize;
+  size?: number;
 };
 
 export function BadgeIcon({ size: sizeProp, color, ...props }: BadgeIconProps) {

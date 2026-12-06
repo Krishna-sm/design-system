@@ -1,8 +1,8 @@
-import { Ellipsis } from 'lucide-react';
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
 import { Avatar, AvatarGroup } from '@/components/Avatar';
 import { Checkbox } from '@/components/Checkbox';
 import { Dropdown } from '@/components/Dropdown';
+import { Icons } from '@/components/Icons';
 import { cn } from '@/lib/cn';
 import { useTouch } from '@/lib/touch';
 import { EntityIcon, type EntityKind } from './EntityIcon';
@@ -276,7 +276,7 @@ export function ListEntity({
               tabIndex={-1}
               className="-mr-1 opacity-0 group-hover/row:opacity-100 group-focus-visible/row:opacity-100 data-popup-open:opacity-100"
             >
-              <Ellipsis strokeWidth={2.25} />
+              <Icons.Ellipsis strokeWidth={2.25} />
             </Dropdown.Trigger>
             <Dropdown.Content finalFocus={rowRef}>{actions}</Dropdown.Content>
           </Dropdown>

@@ -1,6 +1,6 @@
 import { Toggle } from '@base-ui/react/toggle';
-import { Eye, EyeOff } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
+import { Icons } from '@/components/Icons';
 import { cn } from '@/lib/cn';
 import { Callout } from './Callout';
 
@@ -114,13 +114,13 @@ export function MaskReveal({
           aria-hidden
           className="pointer-events-none col-start-1 row-start-1 flex justify-center opacity-0 transition-opacity touch:hidden not-touch:group-hover/mask:opacity-100 group-data-pressed/mask:hidden [&_svg]:size-4"
         >
-          <Eye />
+          <Icons.Eye />
         </span>
         <span
           aria-hidden
           className="pointer-events-none absolute top-1/2 left-full hidden -translate-y-1/2 pl-1 text-ink-subtle not-touch:group-hover/mask:group-data-pressed/mask:block [&_svg]:size-3.5"
         >
-          <EyeOff />
+          <Icons.EyeOff />
         </span>
       </Toggle>
       {status === 'denied' && (

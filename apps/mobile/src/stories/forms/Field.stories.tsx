@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { ChevronDown, Mail, User } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, ButtonText } from '@base-ds/native/components/Button';
@@ -12,6 +11,7 @@ import {
   FieldHelper,
   FieldLabel,
 } from '@base-ds/native/components/Field';
+import { Icons } from '@base-ds/native/components/Icons';
 import { Input, InputField, InputIcon } from '@base-ds/native/components/Input';
 import {
   Select,
@@ -34,7 +34,7 @@ Generic form-field wrapper that owns \`invalid\`, \`disabled\`, \`readOnly\`, an
 <Field invalid={!!errors.email}>
   <FieldLabel>Email</FieldLabel>
   <Input>
-    <InputIcon as={Mail} />
+    <InputIcon as={Icons.Mail} />
     <InputField value={email} onChangeText={setEmail} keyboardType="email-address" />
   </Input>
   <FieldError>
@@ -90,7 +90,7 @@ export const Playground: Story = {
       <Field {...args}>
         <FieldLabel>Email</FieldLabel>
         <Input>
-          <InputIcon as={Mail} />
+          <InputIcon as={Icons.Mail} />
           <InputField
             value={email}
             onChangeText={setEmail}
@@ -120,7 +120,7 @@ export const WithHelperAndError: Story = {
         <Field>
           <FieldLabel>Lead owner</FieldLabel>
           <Input>
-            <InputIcon as={User} />
+            <InputIcon as={Icons.User} />
             <InputField value={name} onChangeText={setName} placeholder="Full name" />
           </Input>
           <FieldHelper>Assigned automatically to new inbound leads.</FieldHelper>
@@ -129,7 +129,7 @@ export const WithHelperAndError: Story = {
         <Field>
           <FieldLabel>Work email</FieldLabel>
           <Input>
-            <InputIcon as={Mail} />
+            <InputIcon as={Icons.Mail} />
             <InputField defaultValue="not-an-email" keyboardType="email-address" />
           </Input>
           <FieldError>
@@ -152,7 +152,7 @@ export const States: Story = {
         <Field disabled>
           <FieldLabel>Account email (disabled)</FieldLabel>
           <Input>
-            <InputIcon as={Mail} />
+            <InputIcon as={Icons.Mail} />
             <InputField value="you@example.com" />
           </Input>
           <FieldHelper>Managed by your workspace administrator.</FieldHelper>
@@ -196,7 +196,7 @@ export const RenderPropAndFormAdapter: Story = {
             <>
               <FieldLabel>Contact email ({invalid ? 'invalid' : 'ready'})</FieldLabel>
               <Input>
-                <InputIcon as={Mail} />
+                <InputIcon as={Icons.Mail} />
                 <InputField
                   ref={emailField.ref}
                   value={emailField.value}
@@ -216,7 +216,7 @@ export const RenderPropAndFormAdapter: Story = {
           <Select value={stage} onValueChange={setStage}>
             <SelectTrigger>
               <SelectValue placeholder="Choose stage" />
-              <SelectIcon as={ChevronDown} />
+              <SelectIcon as={Icons.ChevronDown} />
             </SelectTrigger>
             <SelectContent>
               {(['Qualified', 'Proposal', 'Negotiation'] as const).map((item) => (

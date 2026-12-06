@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, ExternalLink, Pencil, Pin, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 import { MobileDrawer } from '@base-ds/web/components/MobileDrawer';
 import { PHONE } from '../phone';
 
@@ -40,15 +40,15 @@ function ActionSheetDemo() {
           <MobileDrawer.ScrollBody className="gap-4">
             <MobileDrawer.Section>
               <MobileDrawer.Item onClick={close}>
-                <ExternalLink className={ROW_ICON} />
+                <Icons.ExternalLink className={ROW_ICON} />
                 Open in new tab
               </MobileDrawer.Item>
               <MobileDrawer.Item onClick={close}>
-                <Copy className={ROW_ICON} />
+                <Icons.Copy className={ROW_ICON} />
                 Copy link
               </MobileDrawer.Item>
               <MobileDrawer.Item onClick={close}>
-                <Pin className={ROW_ICON} />
+                <Icons.Pin className={ROW_ICON} />
                 Pin to sidebar
               </MobileDrawer.Item>
             </MobileDrawer.Section>
@@ -56,11 +56,11 @@ function ActionSheetDemo() {
               <MobileDrawer.Label>Edit</MobileDrawer.Label>
               <MobileDrawer.Section>
                 <MobileDrawer.Item onClick={close}>
-                  <Pencil className={ROW_ICON} />
+                  <Icons.Pencil className={ROW_ICON} />
                   Rename
                 </MobileDrawer.Item>
                 <MobileDrawer.Item className="text-failure" onClick={close}>
-                  <Trash className="size-5" />
+                  <Icons.Trash className="size-5" />
                   Move to Trash
                 </MobileDrawer.Item>
               </MobileDrawer.Section>

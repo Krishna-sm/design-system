@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChevronLeft, ChevronRight, LayoutGrid, List } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
 import { ButtonGroup } from '@base-ds/web/components/ButtonGroup';
+import { Icons as DsIcons } from '@base-ds/web/components/Icons';
 
 /**
  * Buttons joined into one frame. The group owns the rim, the rounding and
@@ -39,20 +39,20 @@ export const Icons: Story = {
     <div className="flex items-center gap-4">
       <ButtonGroup variant="outlined" size="icon-md" aria-label="Pages">
         <Button label="Previous">
-          <ChevronLeft />
+          <DsIcons.ChevronLeft />
         </Button>
         <ButtonGroup.Divider />
         <Button label="Next">
-          <ChevronRight />
+          <DsIcons.ChevronRight />
         </Button>
       </ButtonGroup>
       <ButtonGroup variant="outlined" size="icon-sm" aria-label="Layout">
         <Button label="List">
-          <List />
+          <DsIcons.List />
         </Button>
         <ButtonGroup.Divider />
         <Button label="Grid">
-          <LayoutGrid />
+          <DsIcons.LayoutGrid />
         </Button>
       </ButtonGroup>
     </div>
@@ -64,11 +64,11 @@ export const Vertical: Story = {
   render: () => (
     <ButtonGroup variant="outlined" size="icon-md" orientation="vertical" aria-label="Zoom">
       <Button label="Previous">
-        <ChevronLeft />
+        <DsIcons.ChevronLeft />
       </Button>
       <ButtonGroup.Divider />
       <Button label="Next">
-        <ChevronRight />
+        <DsIcons.ChevronRight />
       </Button>
     </ButtonGroup>
   ),

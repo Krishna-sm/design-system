@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { ChevronDown } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { Icons } from '@base-ds/native/components/Icons';
 import {
   Select,
   SelectContent,
@@ -32,7 +32,7 @@ Single-value picker whose options open in a \`@gorhom/bottom-sheet\` modal (\`Se
 <Select value={stage} onValueChange={setStage}>
   <SelectTrigger>
     <SelectValue placeholder="Stage" />
-    <SelectIcon as={ChevronDown} />
+    <SelectIcon as={Icons.ChevronDown} />
   </SelectTrigger>
   <SelectContent>
     {stages.map((s) => (
@@ -90,7 +90,7 @@ export const Playground: Story = {
       >
         <SelectTrigger>
           <SelectValue placeholder="Stage" />
-          <SelectIcon as={ChevronDown} />
+          <SelectIcon as={Icons.ChevronDown} />
         </SelectTrigger>
         <SelectContent>
           {STAGES.map((item) => (
@@ -116,7 +116,7 @@ export const RichItems: Story = {
       >
         <SelectTrigger>
           <SelectValue placeholder="Select role" />
-          <SelectIcon as={ChevronDown} />
+          <SelectIcon as={Icons.ChevronDown} />
         </SelectTrigger>
         <SelectContent>
           {ROLES.map((item) => (
@@ -143,7 +143,7 @@ export const States: Story = {
         <Select invalid defaultValue="Lead">
           <SelectTrigger>
             <SelectValue placeholder="Stage" />
-            <SelectIcon as={ChevronDown} />
+            <SelectIcon as={Icons.ChevronDown} />
           </SelectTrigger>
           <SelectContent>
             {STAGES.map((item) => (
@@ -157,7 +157,7 @@ export const States: Story = {
         <Select disabled defaultValue="Qualified">
           <SelectTrigger>
             <SelectValue placeholder="Stage" />
-            <SelectIcon as={ChevronDown} />
+            <SelectIcon as={Icons.ChevronDown} />
           </SelectTrigger>
           <SelectContent>
             {STAGES.map((item) => (

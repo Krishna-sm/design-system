@@ -1,8 +1,8 @@
-import { Calendar, Ellipsis, Link, Pencil, Phone, Plus, Users } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Button, buttonClasses } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
 import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Input } from '@base-ds/web/components/Input';
 import { MaskReveal } from '@base-ds/web/components/MaskReveal';
 import { cn } from '@base-ds/web/lib/cn';
@@ -95,7 +95,7 @@ function Properties({ lead, draft, onDraft, onAssign, onSave, onDiscard }: Prope
           className="-mx-2"
           onClick={() => onDraft({ ...draft, fields: [...draft.fields, ['', '']] })}
         >
-          <Plus />
+          <Icons.Plus />
           Add field
         </Button>
       </Property>
@@ -240,34 +240,34 @@ export function LeadDetail({ lead: initial = LEAD }: { lead?: Lead }) {
     <ResourceDetail.Root grain>
       <ResourceDetail.Main>
         <ResourceDetail.Header
-          crumbs={[{ label: 'Leads', icon: <Users /> }, { label: lead.name }]}
+          crumbs={[{ label: 'Leads', icon: <Icons.Users /> }, { label: lead.name }]}
           actions={
             <>
               <a
                 href={`tel:${lead.phone.full.replace(/\s/g, '')}`}
                 className={buttonClasses({ variant: 'accent', size: 'sm' })}
               >
-                <Phone />
+                <Icons.Phone />
                 Call
               </a>
               {!followUp && (
                 <Button variant="outlined" size="sm">
-                  <Calendar />
+                  <Icons.Calendar />
                   Schedule follow-up
                 </Button>
               )}
               <Dropdown placement="bottom-end">
                 <Dropdown.Trigger variant="ghost" size="icon-md" label="More actions">
-                  <Ellipsis />
+                  <Icons.Ellipsis />
                 </Dropdown.Trigger>
                 <Dropdown.Content>
                   <Dropdown.Group>
                     <Dropdown.Item>
-                      <Pencil className="size-3.5 text-ink-muted" />
+                      <Icons.Pencil className="size-3.5 text-ink-muted" />
                       Edit lead
                     </Dropdown.Item>
                     <Dropdown.Item>
-                      <Link className="size-3.5 text-ink-muted" />
+                      <Icons.Link className="size-3.5 text-ink-muted" />
                       Copy link
                     </Dropdown.Item>
                   </Dropdown.Group>

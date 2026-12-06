@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps } from './Icons.tsx';
 import { Text, type TextProps } from './Text.tsx';
 
 export const PILL_BUTTON_TONES = ['cta', 'subtle'] as const;
@@ -162,10 +162,10 @@ export function PillButtonText({
 }
 
 export type PillButtonIconProps = Omit<IconProps, 'size'> & {
-  size?: IconSize;
+  size?: number;
 };
 
-export function PillButtonIcon({ size = 'md', color, ...props }: PillButtonIconProps) {
+export function PillButtonIcon({ size = 16, color, ...props }: PillButtonIconProps) {
   const { tone, pressed, disabled } = usePillButtonStyle();
   const tokens = useTokens();
   const { foregroundColor } = resolvePillButtonColors(tokens, { tone, pressed, disabled });

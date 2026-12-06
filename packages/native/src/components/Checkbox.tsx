@@ -1,4 +1,3 @@
-import { Check, Minus } from 'lucide-react-native';
 import { type ComponentRef, type ReactNode, type Ref, useState } from 'react';
 import {
   Keyboard,
@@ -13,7 +12,7 @@ import {
 import { useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
 import { useFieldContext } from './Field.tsx';
-import { Icon } from './Icon.tsx';
+import { Icons } from './Icons.tsx';
 import { Text, type TextProps } from './Text.tsx';
 
 export type CheckboxRenderState = {
@@ -151,9 +150,9 @@ export function CheckboxIndicator({ style, children, ...props }: CheckboxIndicat
     >
       {children ??
         (indeterminate ? (
-          <Icon as={Minus} size="xs" strokeWidth={2.5} color={tokens.colors.accentContrast} />
+          <Icons.Minus size={12} strokeWidth={2.5} color={tokens.colors.accentContrast} />
         ) : checked ? (
-          <Icon as={Check} size="xs" strokeWidth={2.5} color={tokens.colors.accentContrast} />
+          <Icons.Check size={12} strokeWidth={2.5} color={tokens.colors.accentContrast} />
         ) : null)}
     </View>
   );

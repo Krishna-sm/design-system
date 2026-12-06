@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Search, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Button, ButtonIcon, ButtonText } from '@base-ds/native/components/Button';
+import { Icons } from '@base-ds/native/components/Icons';
 import { Input, INPUT_SIZES, INPUT_VARIANTS, InputField } from '@base-ds/native/components/Input';
 import { InputGroup, InputGroupAddon, InputGroupText } from '@base-ds/native/components/InputGroup';
 import { Text } from '@base-ds/native/components/Text';
@@ -116,7 +116,7 @@ export const AddonsAndActions: Story = {
       <View style={{ gap: tokens.spacing['3'] }}>
         <InputGroup>
           <InputGroupAddon align="inline-start">
-            <Search size={14} color={tokens.colors.inkSubtle} />
+            <Icons.Search size={14} color={tokens.colors.inkSubtle} />
           </InputGroupAddon>
           <Input>
             <InputField value={query} onChangeText={setQuery} placeholder="Search…" />
@@ -129,7 +129,7 @@ export const AddonsAndActions: Story = {
                 accessibilityLabel="Clear search"
                 onPress={() => setQuery('')}
               >
-                <ButtonIcon as={X} />
+                <ButtonIcon as={Icons.X} />
               </Button>
             </InputGroupAddon>
           ) : null}

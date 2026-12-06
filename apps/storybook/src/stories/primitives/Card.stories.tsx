@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FileText } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
 import { Card, type CardVariant } from '@base-ds/web/components/Card';
+import { Icons } from '@base-ds/web/components/Icons';
 
 /**
  * An intrinsic-height frame for rich content. It composes the same Title,
@@ -21,7 +21,7 @@ const meta = {
       <Card.Header>
         <Card.Row>
           <Card.Tile className="text-write">
-            <FileText />
+            <Icons.FileText />
           </Card.Tile>
           <Card.Content>
             <Card.Title>Launch plan</Card.Title>

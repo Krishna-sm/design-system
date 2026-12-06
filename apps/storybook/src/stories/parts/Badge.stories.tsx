@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Check, ChevronDown } from 'lucide-react';
 import { Badge, type BadgeVariant, badgeTriggerClasses } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 
 const VARIANTS: BadgeVariant[] = ['ghost', 'outlined'];
 
@@ -44,7 +44,7 @@ export const Variants: Story = {
           <span className="w-16 shrink-0 font-mono text-xs text-ink-subtle">{variant}</span>
           <Badge variant={variant}>Badge</Badge>
           <Badge variant={variant}>
-            <Check />
+            <Icons.Check />
             With icon
           </Badge>
         </div>
@@ -91,10 +91,10 @@ export const ComposedContent: Story = {
       </Badge>
       <Badge variant="outlined" size="sm">
         <span className="inline-flex size-[1em] items-center justify-center rounded-full bg-green text-surface-4">
-          <Check aria-hidden className="size-[0.65em]" />
+          <Icons.Check aria-hidden className="size-[0.65em]" />
         </span>
         Completed
-        <ChevronDown aria-hidden />
+        <Icons.ChevronDown aria-hidden />
       </Badge>
     </div>
   ),
@@ -110,7 +110,7 @@ export const AsTrigger: Story = {
       <button type="button" className={badgeTriggerClasses({ variant: 'outlined', size: 'sm' })}>
         <span aria-hidden className="size-2 rounded-full bg-violet" />
         In review
-        <ChevronDown aria-hidden />
+        <Icons.ChevronDown aria-hidden />
       </button>
       <button type="button" className={badgeTriggerClasses({ size: 'sm' })}>
         3 more

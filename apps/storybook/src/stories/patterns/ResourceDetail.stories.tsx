@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FileText, Share2 } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Property, PropertyGrid } from '@base-ds/web/patterns/PropertyGrid';
 import { ResourceDetail } from '@base-ds/web/patterns/ResourceDetail';
 
@@ -63,11 +63,11 @@ export const Default: Story = {
             <ResourceDetail.Header
               crumbs={[
                 { label: 'Product' },
-                { label: 'Launch plan', icon: <FileText className="text-write" /> },
+                { label: 'Launch plan', icon: <Icons.FileText className="text-write" /> },
               ]}
               actions={
                 <Button variant="outlined" size="sm">
-                  <Share2 />
+                  <Icons.Share2 />
                   Share
                 </Button>
               }

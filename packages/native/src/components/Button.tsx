@@ -11,7 +11,7 @@ import {
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
 import { useButtonGroupContext } from './ButtonGroup.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps } from './Icons.tsx';
 import { Text, type TextProps, type TextVariant } from './Text.tsx';
 
 export const BUTTON_VARIANTS = ['ghost', 'outlined', 'accent', 'danger', 'cta'] as const;
@@ -44,11 +44,11 @@ const TEXT_VARIANT_BY_SIZE: Record<ButtonSize, TextVariant> = {
   'icon-md': 'label',
 };
 
-const ICON_SIZE_BY_BUTTON_SIZE: Record<ButtonSize, IconSize> = {
-  sm: 'xs',
-  md: 'sm',
-  'icon-sm': 'sm',
-  'icon-md': 'md',
+const ICON_SIZE_BY_BUTTON_SIZE: Record<ButtonSize, number> = {
+  sm: 12,
+  md: 14,
+  'icon-sm': 14,
+  'icon-md': 16,
 };
 
 export function resolveButtonColors(
@@ -237,7 +237,7 @@ export function ButtonText({
 }
 
 export type ButtonIconProps = Omit<IconProps, 'size'> & {
-  size?: IconSize;
+  size?: number;
 };
 
 export function ButtonIcon({ size: sizeProp, color, ...props }: ButtonIconProps) {

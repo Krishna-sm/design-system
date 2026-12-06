@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Funnel } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Popover } from '@base-ds/web/components/Popover';
 
 const PALETTE = {
@@ -31,7 +31,7 @@ export const Default: Story = {
   render: () => (
     <Popover gutter={6} placement="bottom-start">
       <Popover.Trigger render={<Button variant="outlined" />}>
-        <Funnel />
+        <Icons.Funnel />
         Filter
       </Popover.Trigger>
       <Popover.Content className="flex w-64 flex-col gap-3">

@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { User } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Avatar,
@@ -12,6 +11,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from '@base-ds/native/components/Avatar';
+import { Icons } from '@base-ds/native/components/Icons';
 import { Text } from '@base-ds/native/components/Text';
 import { getHashedPaletteColor } from '@base-ds/native/lib/hue';
 import { useTokens } from '@base-ds/tokens/react-native';
@@ -153,7 +153,7 @@ export const ImageAndFallback: Story = {
         </View>
         <View style={[styles.colCenter, { gap: tokens.spacing['1.5'] }]}>
           <Avatar size="lg">
-            <AvatarFallbackIcon as={User} />
+            <AvatarFallbackIcon as={Icons.User} />
           </Avatar>
           <Text variant="caption" tone="ink-subtle">
             Icon

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { Ellipsis, FileText, Pencil, Plus, Search, Share2, Trash } from 'lucide-react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 import { Card } from '@base-ds/web/components/Card';
 import { confirmDialog } from '@base-ds/web/components/ConfirmDialog';
 import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
+import { Icons } from '@base-ds/web/components/Icons';
 import { ImperativeDialogHost } from '@base-ds/web/components/ImperativeDialog';
 import { Layer } from '@base-ds/web/components/Layer';
 import { toast } from '@base-ds/web/components/Toast';
@@ -75,15 +75,15 @@ export function QuietChrome() {
         <span className="text-ink-subtle">Product</span>
         <span className="text-ink-subtle">/</span>
         <span className="flex items-center gap-1.5">
-          <FileText className="size-4 text-write" />
+          <Icons.FileText className="size-4 text-write" />
           Launch plan
         </span>
         <span className="ml-auto flex gap-1">
           <Button size="icon-sm" label="Share">
-            <Share2 />
+            <Icons.Share2 />
           </Button>
           <Button size="icon-sm" label="More actions">
-            <Ellipsis />
+            <Icons.Ellipsis />
           </Button>
         </span>
       </div>
@@ -150,11 +150,11 @@ export function GlassSample() {
       </div>
       <div className="glass relative ml-6 flex w-48 flex-col rounded-lg border border-edge-muted bg-menu-glass p-1 text-sm">
         {[
-          [Pencil, 'Rename'],
-          [Share2, 'Share'],
-          [Trash, 'Delete'],
+          [Icons.Pencil, 'Rename'],
+          [Icons.Share2, 'Share'],
+          [Icons.Trash, 'Delete'],
         ].map(([Icon, label]) => {
-          const I = Icon as typeof Trash;
+          const I = Icon as typeof Icons.Trash;
           return (
             <span
               key={label as string}
@@ -197,11 +197,11 @@ export function CenterLine() {
       <div className="relative flex items-center gap-3">
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-accent/50" />
         <Button size="sm" variant="outlined">
-          <Plus />
+          <Icons.Plus />
           New
         </Button>
         <Button variant="outlined">
-          <Search />
+          <Icons.Search />
           Search
         </Button>
         <Badge className="border-transparent bg-green-bg text-green-ink">Live</Badge>
@@ -310,13 +310,13 @@ export function IconLabels() {
   return (
     <Example caption="Hover or focus a button. An icon-only control still has a name: its tooltip and its accessible label.">
       <Button size="icon-md" variant="outlined" label="Search" shortcut="⌘K">
-        <Search />
+        <Icons.Search />
       </Button>
       <Button size="icon-md" variant="outlined" label="New document">
-        <Plus />
+        <Icons.Plus />
       </Button>
       <Button size="icon-md" variant="danger" label="Delete">
-        <Trash />
+        <Icons.Trash />
       </Button>
     </Example>
   );
