@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ImperativeDialogHost } from '@base-ds/native/components/ImperativeDialog';
 import { Text } from '@base-ds/native/components/Text';
 import { type ThemeName, ThemeProvider, useTokens } from '@base-ds/tokens/react-native';
 
@@ -112,6 +113,7 @@ function ThemedDecorator({
             >
               {children}
             </StorySurface>
+            <ImperativeDialogHost />
           </BottomSheetModalProvider>
         </ThemeProvider>
       </SafeAreaProvider>
