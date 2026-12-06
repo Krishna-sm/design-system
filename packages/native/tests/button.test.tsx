@@ -166,6 +166,41 @@ describe('Button', () => {
     expect(html).toContain('&quot;borderRadius&quot;:0');
   });
 
+  it('omits group border on cta variant and stretches buttons in vertical orientation', () => {
+    const dark = getTokensForTheme('dark');
+    const ctaHtml = renderToStaticMarkup(
+      <ThemeProvider theme="dark">
+        <ButtonGroup variant="cta">
+          <Button>
+            <ButtonText>Save</ButtonText>
+          </Button>
+          <ButtonGroupDivider />
+          <Button>
+            <ButtonText>Later</ButtonText>
+          </Button>
+        </ButtonGroup>
+      </ThemeProvider>
+    );
+    expect(ctaHtml).toContain('&quot;borderWidth&quot;:0');
+
+    const verticalHtml = renderToStaticMarkup(
+      <ThemeProvider theme="dark">
+        <ButtonGroup variant="outlined" orientation="vertical">
+          <Button>
+            <ButtonText>Top</ButtonText>
+          </Button>
+          <ButtonGroupDivider />
+          <Button>
+            <ButtonText>Bottom</ButtonText>
+          </Button>
+        </ButtonGroup>
+      </ThemeProvider>
+    );
+    expect(verticalHtml).toContain('&quot;flexDirection&quot;:&quot;column&quot;');
+    expect(verticalHtml).toContain('&quot;alignSelf&quot;:&quot;stretch&quot;');
+    expect(verticalHtml).toContain(`&quot;height&quot;:${dark.borderWidth.hairline}`);
+  });
+
   it('throws when ButtonGroupDivider renders outside ButtonGroup', () => {
     expect(() => renderToStaticMarkup(<ButtonGroupDivider />)).toThrow(
       '<ButtonGroup> part must be rendered inside <ButtonGroup>.'

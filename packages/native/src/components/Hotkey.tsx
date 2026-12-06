@@ -103,6 +103,7 @@ export function Hotkey({
 
   return (
     <View
+      accessible
       accessibilityLabel={hotkeyText(shortcut)}
       {...props}
       style={[styles.row, { gap: tokens.spacing['0.5'] }, style]}
