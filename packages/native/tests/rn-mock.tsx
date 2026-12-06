@@ -24,10 +24,16 @@ mock.module('react-native', () => ({
   Text: ({
     style,
     numberOfLines,
+    accessibilityRole,
     ...props
-  }: ComponentProps<'span'> & { style?: unknown; numberOfLines?: number }) => (
+  }: ComponentProps<'span'> & {
+    style?: unknown;
+    numberOfLines?: number;
+    accessibilityRole?: string;
+  }) => (
     <span
       data-rn-text=""
+      data-role={accessibilityRole}
       data-number-of-lines={numberOfLines}
       data-style={JSON.stringify(style)}
       {...props}
