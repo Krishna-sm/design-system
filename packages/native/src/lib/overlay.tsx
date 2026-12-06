@@ -1,6 +1,7 @@
 import { BlurView } from 'expo-blur';
-import { type ReactNode, useEffect } from 'react';
+import { cloneElement, isValidElement, type ReactElement, type ReactNode, useEffect } from 'react';
 import {
+  type GestureResponderEvent,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -16,7 +17,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useTokens } from '@base-ds/tokens/react-native';
+import { Button } from '../components/Button.tsx';
 import { type Depth, Layer } from '../components/Layer.tsx';
+import { PillButton } from '../components/PillButton.tsx';
 
 export type GlassSurfaceProps = ViewProps & {
   /** Whether to render native `BlurView` glass chrome. Disable for fullscreen takeovers. */
@@ -33,6 +36,12 @@ export type GlassSurfaceProps = ViewProps & {
   borderColor?: string;
   /** Whether to cast the floating menu shadow. Defaults to `true` when `glass` is true. */
   shadow?: boolean;
+  /** Expand to fill parent bounds (for background layers with no children). */
+  fill?: boolean;
+  /** Flex-grow to fill a flexed parent container (for fullscreen dialogs). */
+  stretch?: boolean;
+  /** Override bottom corner radius (e.g. `0` for bottom sheets). */
+  bottomRadius?: number;
   children?: ReactNode;
 };
 
@@ -48,6 +57,9 @@ export function GlassSurface({
   backgroundColor,
   borderColor,
   shadow,
+  fill = false,
+  stretch = false,
+  bottomRadius,
   style,
   children,
   ...props
@@ -58,22 +70,37 @@ export function GlassSurface({
   const resolvedTint = glass
     ? (backgroundColor ?? tokens.colors.menuGlass)
     : (backgroundColor ?? tokens.colors.dialog);
+  const bottomCornerStyle: ViewStyle | undefined =
+    bottomRadius !== undefined
+      ? { borderBottomLeftRadius: bottomRadius, borderBottomRightRadius: bottomRadius }
+      : undefined;
 
   return (
     <Layer depth={depth}>
       <View
         {...props}
-        style={[styles.outer, { borderRadius: radius }, showShadow && tokens.shadows.menu, style]}
+        style={[
+          styles.outer,
+          fill && StyleSheet.absoluteFill,
+          stretch && styles.stretch,
+          { borderRadius: radius },
+          bottomCornerStyle,
+          showShadow && tokens.shadows.menu,
+          style,
+        ]}
       >
         <View
           style={[
             styles.inner,
+            fill && StyleSheet.absoluteFill,
+            stretch && styles.stretch,
             {
               borderRadius: radius,
               backgroundColor: glass ? 'transparent' : resolvedTint,
               borderWidth: glass ? tokens.borderWidth.hairline : 0,
               borderColor: glass ? (borderColor ?? tokens.colors.edge) : 'transparent',
             },
+            bottomCornerStyle,
           ]}
         >
           {glass ? (
@@ -105,7 +132,7 @@ export function GlassSurface({
 export function useDialogOpenStyle(open: boolean, fullscreen = false) {
   const tokens = useTokens();
   const reducedMotion = useReducedMotion();
-  const progress = useSharedValue(open ? 1 : 0);
+  const progress = useSharedValue(reducedMotion && open ? 1 : 0);
 
   useEffect(() => {
     if (!open) {
@@ -154,7 +181,7 @@ export type OverlayScrimProps = {
 export function OverlayScrim({ open, onPress, disabled = false, style }: OverlayScrimProps) {
   const tokens = useTokens();
   const reducedMotion = useReducedMotion();
-  const opacity = useSharedValue(open ? 1 : 0);
+  const opacity = useSharedValue(reducedMotion && open ? 1 : 0);
 
   useEffect(() => {
     if (!open) {
@@ -205,6 +232,37 @@ export function OverlayScrim({ open, onPress, disabled = false, style }: Overlay
   );
 }
 
+type PressableElement = ReactElement<{
+  onPress?: (event: GestureResponderEvent) => void;
+  disabled?: boolean;
+}>;
+
+function isPressableElement(node: ReactNode): node is PressableElement {
+  if (!isValidElement(node)) return false;
+  if (node.type === Button || node.type === PillButton || node.type === Pressable) return true;
+  return typeof node.props === 'object' && node.props !== null && 'onPress' in node.props;
+}
+
+/**
+ * Composes `onPress` and `disabled` onto an interactive child element (such as
+ * `Button` or `Pressable`) without wrapping it in a nested `Pressable`.
+ * Returns `null` when `children` is not an element with press props.
+ */
+export function clonePressChild(
+  children: ReactNode,
+  onPress: (event: GestureResponderEvent) => void,
+  disabled = false
+): ReactElement | null {
+  if (!isPressableElement(children)) return null;
+  return cloneElement(children, {
+    disabled: disabled || children.props.disabled,
+    onPress: (event) => {
+      children.props.onPress?.(event);
+      onPress(event);
+    },
+  });
+}
+
 const styles = StyleSheet.create({
   outer: {
     minWidth: 0,
@@ -214,5 +272,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     minWidth: 0,
     minHeight: 0,
+  },
+  stretch: {
+    flex: 1,
   },
 });

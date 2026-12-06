@@ -8,11 +8,17 @@ export const rnMockState = {
   reducedMotion: false,
   pressHandlers: [] as Array<{ label?: string; onPress?: (event: unknown) => void }>,
   lastModalOnRequestClose: undefined as (() => void) | undefined,
+  lastSheetOnDismiss: undefined as (() => void) | undefined,
+  lastSheetPanDownToClose: undefined as boolean | undefined,
+  lastSheetBackdropPressBehavior: undefined as string | undefined,
 };
 
 export function resetRnMockHandlers() {
   rnMockState.pressHandlers = [];
   rnMockState.lastModalOnRequestClose = undefined;
+  rnMockState.lastSheetOnDismiss = undefined;
+  rnMockState.lastSheetPanDownToClose = undefined;
+  rnMockState.lastSheetBackdropPressBehavior = undefined;
 }
 
 mock.module('react-native', () => ({
@@ -283,6 +289,7 @@ mock.module('react-native', () => ({
     absoluteFill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
     create: <T extends Record<string, unknown>>(styles: T) => styles,
   },
+  useWindowDimensions: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }),
   useColorScheme: () => 'dark',
 }));
 
@@ -332,17 +339,58 @@ mock.module('@gorhom/bottom-sheet', () => ({
   BottomSheetModal: ({
     children,
     backgroundStyle,
+    backgroundComponent: Background,
+    backdropComponent: Backdrop,
+    containerComponent: Container,
+    enablePanDownToClose,
+    onDismiss,
   }: {
     children?: ReactNode;
     backgroundStyle?: unknown;
-  }) => (
-    <div
-      data-bottom-sheet-modal=""
-      data-style={JSON.stringify(backgroundStyle)}
-      // BottomSheetModal portals outside parent React contexts in @gorhom/bottom-sheet;
-      // rendering in an isolated root verifies SelectContent bridges required providers.
-      dangerouslySetInnerHTML={{ __html: renderToStaticMarkup(<>{children}</>) }}
-    />
+    backgroundComponent?: (props: {
+      pointerEvents?: 'auto' | 'none' | 'box-none' | 'box-only';
+      style?: unknown;
+      animatedIndex: { value: number };
+      animatedPosition: { value: number };
+    }) => ReactNode;
+    backdropComponent?: (props: {
+      animatedIndex: { value: number };
+      animatedPosition: { value: number };
+      style?: unknown;
+    }) => ReactNode;
+    containerComponent?: (props: { children?: ReactNode }) => ReactNode;
+    enablePanDownToClose?: boolean;
+    onDismiss?: () => void;
+  }) => {
+    rnMockState.lastSheetOnDismiss = onDismiss;
+    rnMockState.lastSheetPanDownToClose = enablePanDownToClose;
+    const vars = { animatedIndex: { value: 0 }, animatedPosition: { value: 0 } };
+    const content = (
+      <>
+        {Backdrop ? <Backdrop {...vars} /> : null}
+        {Background ? <Background {...vars} /> : null}
+        {children}
+      </>
+    );
+    return (
+      <div
+        data-bottom-sheet-modal=""
+        data-pan-down-to-close={
+          enablePanDownToClose === undefined ? undefined : String(enablePanDownToClose)
+        }
+        data-style={JSON.stringify(backgroundStyle)}
+        // BottomSheetModal portals outside parent React contexts in @gorhom/bottom-sheet;
+        // rendering in an isolated root verifies portal content bridges required providers.
+        dangerouslySetInnerHTML={{
+          __html: renderToStaticMarkup(Container ? <Container>{content}</Container> : content),
+        }}
+      />
+    );
+  },
+  BottomSheetView: ({ children, style }: { children?: ReactNode; style?: unknown }) => (
+    <div data-bottom-sheet-view="" data-style={JSON.stringify(style)}>
+      {children}
+    </div>
   ),
   BottomSheetScrollView: ({
     children,
@@ -355,7 +403,18 @@ mock.module('@gorhom/bottom-sheet', () => ({
       {children}
     </div>
   ),
-  BottomSheetBackdrop: () => <div data-bottom-sheet-backdrop="" />,
+  BottomSheetBackdrop: ({ pressBehavior }: { pressBehavior?: string }) => {
+    rnMockState.lastSheetBackdropPressBehavior = pressBehavior;
+    return <div data-bottom-sheet-backdrop="" data-press-behavior={pressBehavior} />;
+  },
+}));
+
+mock.module('react-native-gesture-handler', () => ({
+  GestureHandlerRootView: ({ children, style }: { children?: ReactNode; style?: unknown }) => (
+    <div data-gesture-root="" data-style={JSON.stringify(style)}>
+      {children}
+    </div>
+  ),
 }));
 
 mock.module('expo-blur', () => ({
