@@ -476,7 +476,7 @@ function buildNativeIcons(): { readonly [K in IconName]: NativeIconComponent } {
   for (const name of Object.keys(ICON_SPECS) as IconName[]) {
     registry[name] = createNativeIcon(name, ICON_SPECS[name].glyph);
   }
-  return registry;
+  return Object.freeze(registry);
 }
 
 /** Centralized React Native icon registry (`<Icons.* />`). */

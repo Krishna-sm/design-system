@@ -10,6 +10,7 @@ const { Text, TEXT_VARIANTS, TEXT_WEIGHTS, resolveTextStyle } =
   await import('../src/components/Text.tsx');
 const { DEFAULT_ICON_SIZE, Icon, Icons, resolveIconColor } =
   await import('../src/components/Icons.tsx');
+const { Icons: WebIcons } = await import('../../web/src/components/Icons.tsx');
 const { Button, ButtonIcon } = await import('../src/components/Button.tsx');
 const { SEMANTIC_TEXT_TONES, resolveToneColor } = await import('../src/lib/tones.ts');
 
@@ -148,16 +149,31 @@ describe('Icon', () => {
     expect(html).toContain('height="12"');
   });
 
-  it('exposes every approved icon on Icons with numeric default sizing', () => {
-    const names = Object.keys(Icons) as (keyof typeof Icons)[];
-    expect(names.length).toBeGreaterThan(0);
-    const Sample = Icons[names[0]!];
-    const html = renderToStaticMarkup(
-      <ThemeProvider theme="dark">
-        <Sample />
-      </ThemeProvider>
-    );
-    expect(html).toContain('width="16"');
-    expect(html).toContain('height="16"');
+  it('exposes and renders every approved icon on native and web Icons with default sizing', () => {
+    expect(Object.isFrozen(Icons)).toBe(true);
+    expect(Object.isFrozen(WebIcons)).toBe(true);
+
+    const nativeNames = Object.keys(Icons) as (keyof typeof Icons)[];
+    const webNames = Object.keys(WebIcons) as (keyof typeof WebIcons)[];
+    expect(nativeNames.length).toBeGreaterThan(0);
+    expect(nativeNames.sort()).toEqual(webNames.sort());
+
+    for (const name of nativeNames) {
+      const NativeGlyph = Icons[name];
+      const WebGlyph = WebIcons[name];
+      expect(NativeGlyph.displayName).toBe(`Icons.${name}`);
+      expect(WebGlyph.displayName).toBe(`Icons.${name}`);
+
+      const nativeHtml = renderToStaticMarkup(
+        <ThemeProvider theme="dark">
+          <NativeGlyph />
+        </ThemeProvider>
+      );
+      expect(nativeHtml).toContain('width="16"');
+      expect(nativeHtml).toContain('height="16"');
+
+      const webHtml = renderToStaticMarkup(<WebGlyph />);
+      expect(webHtml).toContain('<svg');
+    }
   });
 });

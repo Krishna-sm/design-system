@@ -82,7 +82,7 @@ export const Catalog: Story = {
                 ]}
               >
                 <Glyph size={20} tone="ink" />
-                <Text variant="mono" tone="ink-muted" numberOfLines={1}>
+                <Text variant="mono" tone="ink-muted" numberOfLines={2} style={styles.cardLabel}>
                   {name}
                 </Text>
               </Surface>
@@ -100,8 +100,11 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   card: {
-    width: '31%',
-    minWidth: 96,
+    width: '48%',
+    minWidth: 120,
     alignItems: 'center',
+  },
+  cardLabel: {
+    textAlign: 'center',
   },
 });

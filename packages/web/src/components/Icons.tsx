@@ -436,7 +436,7 @@ function buildWebIcons(): { readonly [K in IconName]: WebIconComponent } {
   for (const name of Object.keys(ICON_SPECS) as IconName[]) {
     registry[name] = createWebIcon(name, ICON_SPECS[name].glyph);
   }
-  return registry;
+  return Object.freeze(registry);
 }
 
 /** Centralized web icon registry (`<Icons.* />`). */

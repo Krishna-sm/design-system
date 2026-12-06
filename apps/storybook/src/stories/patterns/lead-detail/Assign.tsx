@@ -1,5 +1,3 @@
-import { Check } from 'lucide-react';
-import { X } from 'lucide-react';
 import { useState } from 'react';
 import { Avatar } from '@base-ds/web/components/Avatar';
 import { Badge } from '@base-ds/web/components/Badge';
@@ -9,6 +7,7 @@ import { Popover } from '@base-ds/web/components/Popover';
 import { cn } from '@base-ds/web/lib/cn';
 import { HUE_CLASSES } from '@base-ds/web/lib/hue';
 import { PEOPLE, type Person, SOURCE_HUE, type Source } from './data';
+
 const initials = (name: string) =>
   name
     .split(' ')
@@ -85,7 +84,6 @@ export function AssignPopover({
                   <span className="text-ink">{candidate.name}</span>
                   <span className="text-xs text-ink-subtle">{candidate.role}</span>
                 </span>
-                {current && <Check className="size-3.5 text-accent" />}
                 {current && <Icons.Check className="size-3.5 text-accent" />}
               </button>
             );
