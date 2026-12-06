@@ -1,19 +1,18 @@
 import type { ComponentProps } from 'react';
 import {
+  AudioLines,
   Bell,
-  CheckSquare,
   File,
-  FilePdf,
   FileText,
   Folder,
-  type Icon,
   Image,
-  LinkSimple,
+  Link,
+  type LucideIcon,
   Phone,
+  SquareCheck,
   Table,
-  VideoCamera,
-  Waveform,
-} from '@phosphor-icons/react';
+  Video,
+} from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export const ENTITY_KINDS = [
@@ -38,7 +37,10 @@ export type EntityKind = (typeof ENTITY_KINDS)[number];
  * emits them: `ink` colors the glyph, `tile` the round tile it sits on.
  * A plain file stays neutral.
  */
-export const ENTITY: Record<EntityKind, { icon: Icon; name: string; ink: string; tile: string }> = {
+export const ENTITY: Record<
+  EntityKind,
+  { icon: LucideIcon; name: string; ink: string; tile: string }
+> = {
   document: {
     icon: FileText,
     name: 'Document',
@@ -48,14 +50,14 @@ export const ENTITY: Record<EntityKind, { icon: Icon; name: string; ink: string;
   file: { icon: File, name: 'File', ink: 'text-ink-muted', tile: 'bg-hover text-ink-muted' },
   image: { icon: Image, name: 'Image', ink: 'text-orange', tile: 'bg-orange-bg text-orange-ink' },
   video: {
-    icon: VideoCamera,
+    icon: Video,
     name: 'Video',
     ink: 'text-violet',
     tile: 'bg-violet-bg text-violet-ink',
   },
-  audio: { icon: Waveform, name: 'Audio', ink: 'text-pink', tile: 'bg-pink-bg text-pink-ink' },
+  audio: { icon: AudioLines, name: 'Audio', ink: 'text-pink', tile: 'bg-pink-bg text-pink-ink' },
   folder: { icon: Folder, name: 'Folder', ink: 'text-amber', tile: 'bg-amber-bg text-amber-ink' },
-  task: { icon: CheckSquare, name: 'Task', ink: 'text-green', tile: 'bg-green-bg text-green-ink' },
+  task: { icon: SquareCheck, name: 'Task', ink: 'text-green', tile: 'bg-green-bg text-green-ink' },
   call: { icon: Phone, name: 'Call', ink: 'text-teal', tile: 'bg-teal-bg text-teal-ink' },
   reminder: {
     icon: Bell,
@@ -63,14 +65,14 @@ export const ENTITY: Record<EntityKind, { icon: Icon; name: string; ink: string;
     ink: 'text-yellow',
     tile: 'bg-yellow-bg text-yellow-ink',
   },
-  pdf: { icon: FilePdf, name: 'PDF', ink: 'text-red', tile: 'bg-red-bg text-red-ink' },
+  pdf: { icon: FileText, name: 'PDF', ink: 'text-red', tile: 'bg-red-bg text-red-ink' },
   spreadsheet: {
     icon: Table,
     name: 'Spreadsheet',
     ink: 'text-lime',
     tile: 'bg-lime-bg text-lime-ink',
   },
-  link: { icon: LinkSimple, name: 'Link', ink: 'text-cyan', tile: 'bg-cyan-bg text-cyan-ink' },
+  link: { icon: Link, name: 'Link', ink: 'text-cyan', tile: 'bg-cyan-bg text-cyan-ink' },
 };
 
 export type EntityIconProps = ComponentProps<'span'> & {
@@ -99,7 +101,7 @@ export function EntityIcon({ kind, variant = 'glyph', className, ...props }: Ent
         className
       )}
     >
-      <Glyph weight={variant === 'tile' ? 'duotone' : 'regular'} />
+      <Glyph strokeWidth={variant === 'tile' ? 1.75 : 2} />
     </span>
   );
 }

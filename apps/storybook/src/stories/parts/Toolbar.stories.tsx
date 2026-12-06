@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
   Copy,
+  Italic,
+  LetterB,
   Link,
-  MagnifyingGlassMinus,
-  MagnifyingGlassPlus,
-  TextB,
-  TextItalic,
-  TextUnderline,
+  RotateCcw,
+  RotateCw,
   Trash,
-} from '@phosphor-icons/react';
+  Underline,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Toolbar } from '@base-ds/web/components/Toolbar';
 
@@ -40,7 +40,7 @@ export const Basic: Story = {
     <Toolbar size="icon-sm">
       <Toolbar.Group>
         <Toolbar.Button label="Undo">
-          <ArrowCounterClockwise />
+          <RotateCcw />
         </Toolbar.Button>
       </Toolbar.Group>
       <Toolbar.Divider />
@@ -72,7 +72,7 @@ function ZoomToolbar() {
           label="Zoom out"
           onClick={() => setZoom((value) => Math.max(25, value - 25))}
         >
-          <MagnifyingGlassMinus />
+          <ZoomOut />
         </Toolbar.Button>
         <Toolbar.Button className="w-14 tabular-nums" onClick={() => setZoom(100)}>
           {zoom}%
@@ -82,7 +82,7 @@ function ZoomToolbar() {
           label="Zoom in"
           onClick={() => setZoom((value) => Math.min(200, value + 25))}
         >
-          <MagnifyingGlassPlus />
+          <ZoomIn />
         </Toolbar.Button>
       </Toolbar.Group>
     </Toolbar>
@@ -100,13 +100,13 @@ export const Vertical: Story = {
     <Toolbar size="icon-sm" orientation="vertical">
       <Toolbar.Group>
         <Toolbar.Button label="Bold">
-          <TextB />
+          <LetterB />
         </Toolbar.Button>
         <Toolbar.Button label="Italic">
-          <TextItalic />
+          <Italic />
         </Toolbar.Button>
         <Toolbar.Button label="Underline">
-          <TextUnderline />
+          <Underline />
         </Toolbar.Button>
       </Toolbar.Group>
       <Toolbar.Divider />
@@ -123,10 +123,10 @@ export const WithSpacer: Story = {
     <Toolbar size="icon-sm" className="w-80">
       <Toolbar.Group>
         <Toolbar.Button label="Undo">
-          <ArrowCounterClockwise />
+          <RotateCcw />
         </Toolbar.Button>
         <Toolbar.Button label="Redo">
-          <ArrowClockwise />
+          <RotateCw />
         </Toolbar.Button>
       </Toolbar.Group>
       <Toolbar.Spacer />

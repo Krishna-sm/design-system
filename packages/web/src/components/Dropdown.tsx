@@ -1,6 +1,6 @@
 import type { Depth } from './Layer';
 import { Menu as Base } from '@base-ui/react/menu';
-import { Check } from '@phosphor-icons/react';
+import { Check } from 'lucide-react';
 import {
   type ComponentProps,
   createContext,

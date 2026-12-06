@@ -1,7 +1,7 @@
 import type { CalloutPlacement } from './Callout';
 import { Field } from '@base-ui/react/field';
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { CaretDown, Check } from '@phosphor-icons/react';
+import { Check, ChevronDown } from 'lucide-react';
 import {
   type ComponentProps,
   createContext,
@@ -98,7 +98,7 @@ export type SelectIconProps = Omit<ComponentProps<typeof BaseSelect.Icon>, 'clas
 function SelectIcon({ className, children, ...props }: SelectIconProps) {
   return (
     <BaseSelect.Icon {...props} className={cn('shrink-0 text-ink-extra-muted', className)}>
-      {children ?? <CaretDown className="size-3" />}
+      {children ?? <ChevronDown className="size-3" />}
     </BaseSelect.Icon>
   );
 }

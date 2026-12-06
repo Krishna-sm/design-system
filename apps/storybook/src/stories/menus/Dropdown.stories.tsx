@@ -1,13 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  CaretRight,
-  Copy,
-  DotsThree,
-  Funnel,
-  Link,
-  PencilSimple,
-  Trash,
-} from '@phosphor-icons/react';
+import { ChevronRight, Copy, Ellipsis, Funnel, Link, Pencil, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
 
@@ -35,12 +27,12 @@ export const Default: Story = {
   render: () => (
     <Dropdown>
       <Dropdown.Trigger variant="ghost" size="icon-sm" label="More actions">
-        <DotsThree />
+        <Ellipsis />
       </Dropdown.Trigger>
       <Dropdown.Content className="min-w-48">
         <Dropdown.Group>
           <Dropdown.Item>
-            <PencilSimple className="size-3.5 text-ink-muted" />
+            <Pencil className="size-3.5 text-ink-muted" />
             Rename
           </Dropdown.Item>
           <Dropdown.Item>
@@ -141,7 +133,7 @@ export const Submenu: Story = {
           <Dropdown.Sub>
             <Dropdown.SubTrigger>
               <span className="flex-1">Move to project</span>
-              <CaretRight className="size-3 text-ink-muted" />
+              <ChevronRight className="size-3 text-ink-muted" />
             </Dropdown.SubTrigger>
             <Dropdown.SubContent className="min-w-40">
               <Dropdown.Group>

@@ -1,4 +1,5 @@
 import './rn-mock.tsx';
+import type { LucideProps } from 'lucide-react-native';
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { HUE_NAMES } from '@base-ds/tokens';
@@ -109,33 +110,28 @@ describe('Icon', () => {
     expect(resolveIconColor(dark, { tone: 'failure', color: '#abcdef' })).toBe('#abcdef');
   });
 
-  it('forwards resolved props to the Phosphor icon component', () => {
-    function MockPhosphor({
-      size,
-      color,
-      weight,
-      title,
-    }: {
-      size?: string | number;
-      color?: string;
-      weight?: string;
-      title?: string;
-    }) {
+  it('forwards resolved props to the Lucide icon component', () => {
+    function MockIcon({ size, color, strokeWidth, accessibilityLabel }: LucideProps) {
       return (
-        <svg data-size={String(size)} data-color={color} data-weight={weight} data-title={title} />
+        <svg
+          data-size={String(size)}
+          data-color={String(color)}
+          data-stroke-width={String(strokeWidth)}
+          data-label={accessibilityLabel}
+        />
       );
     }
 
     const dark = getTokensForTheme('dark');
     const html = renderToStaticMarkup(
       <ThemeProvider theme="dark">
-        <Icon as={MockPhosphor} size="sm" tone="accent" weight="bold" accessibilityLabel="Trash" />
+        <Icon as={MockIcon} size="sm" tone="accent" strokeWidth={2.5} accessibilityLabel="Trash" />
       </ThemeProvider>
     );
 
     expect(html).toContain('data-size="14"');
     expect(html).toContain(`data-color="${dark.colors.accent}"`);
-    expect(html).toContain('data-weight="bold"');
-    expect(html).toContain('data-title="Trash"');
+    expect(html).toContain('data-stroke-width="2.5"');
+    expect(html).toContain('data-label="Trash"');
   });
 });

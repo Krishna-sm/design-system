@@ -1,7 +1,15 @@
 import type { Decorator, Preview } from '@storybook/react-native';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Text } from '@base-ds/native/components/Text';
@@ -25,6 +33,7 @@ function StorySurface({
   children: ReactNode;
 }) {
   const tokens = useTokens();
+
   return (
     <View style={[styles.surface, { backgroundColor: tokens.colors.page }]}>
       <StatusBar style={tokens.theme === 'dark' ? 'light' : 'dark'} />
@@ -63,14 +72,21 @@ function StorySurface({
           </Text>
         </Pressable>
       </View>
-      <ScrollView
-        contentContainerStyle={{
-          padding: tokens.spacing['4'],
-          gap: tokens.spacing['4'],
-        }}
+      <KeyboardAvoidingView
+        style={styles.root}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        {children}
-      </ScrollView>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
+          contentContainerStyle={{
+            padding: tokens.spacing['4'],
+            gap: tokens.spacing['4'],
+          }}
+        >
+          {children}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 }
@@ -89,12 +105,14 @@ function ThemedDecorator({
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
         <ThemeProvider theme={activeTheme}>
-          <StorySurface
-            theme={activeTheme}
-            onToggleTheme={() => setOverride(activeTheme === 'dark' ? 'light' : 'dark')}
-          >
-            {children}
-          </StorySurface>
+          <BottomSheetModalProvider>
+            <StorySurface
+              theme={activeTheme}
+              onToggleTheme={() => setOverride(activeTheme === 'dark' ? 'light' : 'dark')}
+            >
+              {children}
+            </StorySurface>
+          </BottomSheetModalProvider>
         </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

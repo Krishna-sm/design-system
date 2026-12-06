@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Bell, Check, MagnifyingGlass, Plus, Trash, Warning } from 'phosphor-react-native';
+import { Bell, Check, Plus, Search, Trash, TriangleExclamationPoint } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { Icon, ICON_SIZES, type IconSizeName } from '@base-ds/native/components/Icon';
 import { Text, type TextTone } from '@base-ds/native/components/Text';
@@ -21,32 +21,32 @@ const TONE_SAMPLES: readonly TextTone[] = [
 const NOTES = `
 # Icon
 
-Wraps \`phosphor-react-native\` icons with design-system size steps and theme-aware ink or explicit part colors.
+Wraps \`lucide-react-native\` icons with design-system size steps and theme-aware ink or explicit part colors.
 
-- **\`as\`:** Phosphor icon component (e.g. \`Trash\`, \`Check\`, \`MagnifyingGlass\`)
+- **\`as\`:** Lucide icon component (e.g. \`Trash\`, \`Check\`, \`Search\`)
 - **\`size\`:** \`'xs'\` (12), \`'sm'\` (14), \`'md'\` (16), \`'lg'\` (20), or a numeric dp value
 - **\`color\` / \`tone\`:** explicit color string (for part overrides) or semantic/hue \`tone\`
 `;
 
 /**
- * Phosphor icon wrapper for React Native. Standardizes icon sizing (`xs`–`lg`)
+ * Lucide icon wrapper for React Native. Standardizes icon sizing (`xs`–`lg`)
  * and defaults to theme-aware `ink` unless a `tone` or explicit `color` is passed.
  */
 const meta = {
   title: 'Foundations/Icon',
   component: Icon,
   args: {
-    as: MagnifyingGlass,
+    as: Search,
     size: 'md',
     tone: 'ink',
-    weight: 'regular',
+    strokeWidth: 2,
   },
   argTypes: {
     size: { control: 'select', options: [...SIZE_NAMES, 24, 27] },
     tone: { control: 'select', options: [...TONE_SAMPLES] },
-    weight: {
+    strokeWidth: {
       control: 'select',
-      options: ['thin', 'light', 'regular', 'bold', 'fill', 'duotone'],
+      options: [1.5, 2, 2.5],
     },
   },
   parameters: {
@@ -70,7 +70,7 @@ export const Sizes: Story = {
               {size} ({ICON_SIZES[size]})
             </Text>
             <Icon as={Plus} size={size} />
-            <Icon as={MagnifyingGlass} size={size} tone="ink-muted" />
+            <Icon as={Search} size={size} tone="ink-muted" />
             <Icon as={Trash} size={size} tone="failure" />
           </View>
         ))}
@@ -124,7 +124,7 @@ export const TonesAndColors: Story = {
             },
           ]}
         >
-          <Icon as={Warning} size="md" color={tokens.colors.accentContrast} />
+          <Icon as={TriangleExclamationPoint} size="md" color={tokens.colors.accentContrast} />
           <Text variant="caption" style={{ color: tokens.colors.accentContrast }}>
             explicit color
           </Text>
@@ -134,17 +134,17 @@ export const TonesAndColors: Story = {
   },
 };
 
-export const Weights: Story = {
+export const StrokeWidths: Story = {
   render: () => {
     const tokens = useTokens();
-    const weights = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone'] as const;
+    const widths = [1.25, 1.75, 2, 2.5] as const;
     return (
       <View style={[styles.wrap, { gap: tokens.spacing['3'] }]}>
-        {weights.map((weight) => (
-          <View key={weight} style={[styles.row, { gap: tokens.spacing['1.5'] }]}>
-            <Icon as={Bell} size="lg" weight={weight} tone="accent" />
+        {widths.map((strokeWidth) => (
+          <View key={strokeWidth} style={[styles.row, { gap: tokens.spacing['1.5'] }]}>
+            <Icon as={Bell} size="lg" strokeWidth={strokeWidth} tone="accent" />
             <Text variant="mono" tone="ink-subtle">
-              {weight}
+              {strokeWidth}
             </Text>
           </View>
         ))}

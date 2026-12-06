@@ -1,20 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  Buildings,
-  CalendarBlank,
-  ChatsCircle,
-  Cube,
+  Box,
+  BuildingComplex,
+  Calendar,
+  CircleUser,
   FileText,
-  FolderSimple,
-  GearSix,
+  Folder,
   House,
   Keyboard,
   ListChecks,
-  ShareNetwork,
-  SignOut,
-  Sparkle,
-  UserCircle,
-} from '@phosphor-icons/react';
+  LogOut,
+  MessageCircle,
+  Settings,
+  Share2,
+  Sparkles,
+} from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
@@ -49,12 +49,12 @@ type Story = StoryObj;
 
 const ITEMS: RailItem[] = [
   { id: 'home', label: 'Home', icon: House, hotkey: 'G H' },
-  { id: 'files', label: 'Files', icon: FolderSimple, hotkey: 'G F' },
-  { id: 'chat', label: 'Chat', icon: ChatsCircle, hotkey: 'G C', unread: true },
+  { id: 'files', label: 'Files', icon: Folder, hotkey: 'G F' },
+  { id: 'chat', label: 'Chat', icon: MessageCircle, hotkey: 'G C', unread: true },
   { id: 'tasks', label: 'Tasks', icon: ListChecks, hotkey: 'G T', unread: true },
-  { id: 'calendar', label: 'Calendar', icon: CalendarBlank, hotkey: 'G R' },
-  { id: 'agents', label: 'Agents', icon: Sparkle, hotkey: 'G A' },
-  { id: 'leads', label: 'Leads', icon: Buildings, hotkey: 'G L' },
+  { id: 'calendar', label: 'Calendar', icon: Calendar, hotkey: 'G R' },
+  { id: 'agents', label: 'Agents', icon: Sparkles, hotkey: 'G A' },
+  { id: 'leads', label: 'Leads', icon: BuildingComplex, hotkey: 'G L' },
 ];
 
 function Rail({ initial }: { initial: string }) {
@@ -64,16 +64,16 @@ function Rail({ initial }: { initial: string }) {
       items={ITEMS}
       activeId={active}
       onSelect={setActive}
-      mark={<Cube weight="fill" className="text-accent" aria-label="Northwind" />}
+      mark={<Box className="text-accent" aria-label="Northwind" />}
       footer={
         <>
           <RailButton label="Settings">
-            <GearSix />
+            <Settings />
           </RailButton>
           <RailAccount name="Priya Shah">
             <Dropdown.Group>
               <Dropdown.Item>
-                <UserCircle className="size-3.5 text-ink-muted" />
+                <CircleUser className="size-3.5 text-ink-muted" />
                 Profile
               </Dropdown.Item>
               <Dropdown.Item>
@@ -83,7 +83,7 @@ function Rail({ initial }: { initial: string }) {
             </Dropdown.Group>
             <Dropdown.Group>
               <Dropdown.Item>
-                <SignOut className="size-3.5 text-ink-muted" />
+                <LogOut className="size-3.5 text-ink-muted" />
                 Sign out
               </Dropdown.Item>
             </Dropdown.Group>
@@ -105,7 +105,7 @@ function LaunchPlan() {
           ]}
           actions={
             <Button variant="outlined" size="sm">
-              <ShareNetwork />
+              <Share2 />
               Share
             </Button>
           }

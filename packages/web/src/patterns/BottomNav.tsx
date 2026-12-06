@@ -1,5 +1,5 @@
 import type { RailItem } from './SidebarRail';
-import { DotsThreeOutline } from '@phosphor-icons/react';
+import { Ellipsis } from 'lucide-react';
 import { createContext, type ReactNode, useState } from 'react';
 import { MobileDrawer } from '@/components/MobileDrawer';
 import { cn } from '@/lib/cn';
@@ -51,7 +51,7 @@ function Tab({
       )}
     >
       <span className="relative [&_svg]:size-6">
-        <Glyph weight={active ? 'fill' : 'regular'} />
+        <Glyph strokeWidth={active ? 2.25 : 1.75} />
         {unread && <UnreadDot />}
       </span>
       {label}
@@ -88,7 +88,7 @@ export function BottomNav({ items, activeId, onSelect, mark, footer }: BottomNav
       ))}
       <Tab
         label="More"
-        icon={DotsThreeOutline}
+        icon={Ellipsis}
         active={moreActive}
         unread={rest.some((item) => item.unread)}
         onClick={() => setOpen(true)}
@@ -119,7 +119,7 @@ export function BottomNav({ items, activeId, onSelect, mark, footer }: BottomNav
                         className={cn('[&_svg]:size-5', active && 'text-accent')}
                       >
                         <span className={cn('relative', !active && 'text-ink-muted')}>
-                          <Glyph weight={active ? 'fill' : 'regular'} />
+                          <Glyph strokeWidth={active ? 2.25 : 1.75} />
                           {item.unread && <UnreadDot />}
                         </span>
                         {item.label}

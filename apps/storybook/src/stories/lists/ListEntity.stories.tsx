@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, PencilSimple, Star, Trash } from '@phosphor-icons/react';
+import { Copy, Pencil, Star, Trash } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
@@ -28,7 +28,7 @@ const ACTIONS = (
         Star
       </Dropdown.Item>
       <Dropdown.Item>
-        <PencilSimple className="size-3.5 text-ink-muted" />
+        <Pencil className="size-3.5 text-ink-muted" />
         Rename
       </Dropdown.Item>
       <Dropdown.Item>

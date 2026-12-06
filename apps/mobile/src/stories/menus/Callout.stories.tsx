@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { CheckCircle, Info, Warning, WarningCircle } from 'phosphor-react-native';
+import {
+  CircleCheck,
+  CircleExclamationPoint,
+  Info,
+  TriangleExclamationPoint,
+} from 'lucide-react-native';
 import { View } from 'react-native';
 import {
   Callout,
@@ -12,7 +17,7 @@ import { useTokens } from '@base-ds/tokens/react-native';
 const NOTES = `### Usage
 \`\`\`tsx
 <Callout tone="warning">
-  <CalloutIcon as={Warning} />
+  <CalloutIcon as={TriangleExclamationPoint} />
   <CalloutText>Trial ends in 3 days</CalloutText>
 </Callout>
 \`\`\`
@@ -50,7 +55,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <Callout {...args}>
-      <CalloutIcon as={Warning} />
+      <CalloutIcon as={TriangleExclamationPoint} />
       <CalloutText>Trial ends in 3 days</CalloutText>
     </Callout>
   ),
@@ -70,15 +75,15 @@ export const Tones: Story = {
           <CalloutText>Follow-up due today at 4:00 PM.</CalloutText>
         </Callout>
         <Callout tone="warning">
-          <CalloutIcon as={Warning} />
+          <CalloutIcon as={TriangleExclamationPoint} />
           <CalloutText>Trial ends in 3 days.</CalloutText>
         </Callout>
         <Callout tone="danger">
-          <CalloutIcon as={WarningCircle} />
+          <CalloutIcon as={CircleExclamationPoint} />
           <CalloutText>Could not sync changes. Check your connection.</CalloutText>
         </Callout>
         <Callout tone="success">
-          <CalloutIcon as={CheckCircle} />
+          <CalloutIcon as={CircleCheck} />
           <CalloutText>Lead converted and assigned to Asha Rao.</CalloutText>
         </Callout>
       </View>

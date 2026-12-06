@@ -1,4 +1,4 @@
-import type { IconProps as PhosphorIconProps, IconWeight } from 'phosphor-react-native';
+import type { LucideProps } from 'lucide-react-native';
 import type { ComponentType } from 'react';
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { resolveToneColor, type TextTone } from '../lib/tones.ts';
@@ -24,12 +24,11 @@ export function resolveIconColor(
   return color ?? resolveToneColor(tokens, tone);
 }
 
-export type IconProps = Omit<PhosphorIconProps, 'size' | 'color'> & {
-  as: ComponentType<PhosphorIconProps>;
+export type IconProps = Omit<LucideProps, 'size' | 'color'> & {
+  as: ComponentType<LucideProps>;
   size?: IconSize;
   color?: string;
   tone?: TextTone;
-  weight?: IconWeight;
   accessibilityLabel?: string;
 };
 
@@ -38,9 +37,7 @@ export function Icon({
   size = 'md',
   color,
   tone = 'ink',
-  weight = 'regular',
   accessibilityLabel,
-  title,
   ...props
 }: IconProps) {
   const tokens = useTokens();
@@ -51,8 +48,7 @@ export function Icon({
     <Component
       size={resolvedSize}
       color={resolvedColor}
-      weight={weight}
-      title={title ?? accessibilityLabel}
+      accessibilityLabel={accessibilityLabel}
       {...props}
     />
   );

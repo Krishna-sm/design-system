@@ -1,5 +1,5 @@
 import type { FollowUp } from './data';
-import { Check, Clock, WarningCircle } from '@phosphor-icons/react';
+import { Check, CircleExclamationPoint, Clock } from 'lucide-react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
@@ -24,7 +24,7 @@ export function FollowUpRow({
   return (
     <TintRow
       tone={missed ? 'warning' : 'accent'}
-      icon={missed ? <WarningCircle /> : <Clock />}
+      icon={missed ? <CircleExclamationPoint /> : <Clock />}
       label={missed ? 'Follow-up missed' : 'Follow-up'}
       aria-label={missed ? 'Missed follow-up' : 'Next follow-up'}
       actions={

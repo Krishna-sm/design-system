@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { mock } from 'bun:test';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 export const rnMockState = {
   pressed: false,
@@ -31,6 +32,7 @@ mock.module('react-native', () => ({
     accessible,
     accessibilityRole,
     accessibilityLabel,
+    accessibilityLiveRegion,
     accessibilityValue,
   }: {
     children?: ReactNode;
@@ -39,6 +41,7 @@ mock.module('react-native', () => ({
     accessible?: boolean;
     accessibilityRole?: string;
     accessibilityLabel?: string;
+    accessibilityLiveRegion?: 'polite' | 'assertive' | 'off';
     accessibilityValue?: { now?: number; text?: string };
   }) => (
     <div
@@ -46,6 +49,7 @@ mock.module('react-native', () => ({
       data-accessible={accessible === undefined ? undefined : String(accessible)}
       data-role={role ?? accessibilityRole}
       aria-label={accessibilityLabel}
+      aria-live={accessibilityLiveRegion}
       data-value-now={accessibilityValue?.now}
       data-value-text={accessibilityValue?.text}
       data-style={JSON.stringify(style)}
@@ -58,13 +62,21 @@ mock.module('react-native', () => ({
     style,
     disabled,
     accessibilityRole,
+    accessibilityLabel,
     accessibilityState,
   }: {
     children?: ReactNode | ((state: { pressed: boolean }) => ReactNode);
     style?: unknown;
     disabled?: boolean;
     accessibilityRole?: string;
-    accessibilityState?: { disabled?: boolean; busy?: boolean };
+    accessibilityLabel?: string;
+    accessibilityState?: {
+      disabled?: boolean;
+      busy?: boolean;
+      checked?: boolean | 'mixed';
+      selected?: boolean;
+      expanded?: boolean;
+    };
   }) => {
     const state = { pressed: rnMockState.pressed };
     const resolvedStyle = typeof style === 'function' ? style(state) : style;
@@ -73,14 +85,99 @@ mock.module('react-native', () => ({
       <button
         type="button"
         disabled={disabled}
+        aria-label={accessibilityLabel}
         data-role={accessibilityRole}
         data-disabled={String(Boolean(accessibilityState?.disabled))}
         data-busy={String(Boolean(accessibilityState?.busy))}
+        data-checked={
+          accessibilityState?.checked === undefined ? undefined : String(accessibilityState.checked)
+        }
+        data-selected={
+          accessibilityState?.selected === undefined
+            ? undefined
+            : String(accessibilityState.selected)
+        }
+        data-expanded={
+          accessibilityState?.expanded === undefined
+            ? undefined
+            : String(accessibilityState.expanded)
+        }
         data-style={JSON.stringify(resolvedStyle)}
       >
         {resolvedChildren}
       </button>
     );
+  },
+  TextInput: ({
+    value,
+    defaultValue,
+    placeholder,
+    placeholderTextColor,
+    editable,
+    autoCapitalize,
+    multiline,
+    keyboardType,
+    accessibilityLabel,
+    accessibilityHint,
+    accessibilityState,
+    style,
+  }: {
+    value?: string;
+    defaultValue?: string;
+    placeholder?: string;
+    placeholderTextColor?: string;
+    editable?: boolean;
+    autoCapitalize?: string;
+    multiline?: boolean;
+    keyboardType?: string;
+    accessibilityLabel?: string;
+    accessibilityHint?: string;
+    accessibilityState?: { disabled?: boolean };
+    style?: unknown;
+  }) => (
+    <input
+      data-rn-text-input=""
+      value={value}
+      defaultValue={defaultValue}
+      placeholder={placeholder}
+      data-placeholder-color={placeholderTextColor}
+      data-editable={String(editable)}
+      data-auto-capitalize={autoCapitalize}
+      data-multiline={multiline ? 'true' : undefined}
+      data-keyboard-type={keyboardType}
+      aria-label={accessibilityLabel}
+      data-hint={accessibilityHint}
+      data-disabled={String(Boolean(accessibilityState?.disabled))}
+      data-style={JSON.stringify(style)}
+      readOnly
+    />
+  ),
+  Keyboard: {
+    dismiss: () => {},
+  },
+  LogBox: {
+    ignoreLogs: () => {},
+  },
+  Animated: {
+    Value: class MockAnimatedValue {
+      value: number;
+      constructor(v: number) {
+        this.value = v;
+      }
+      setValue(v: number) {
+        this.value = v;
+      }
+      interpolate({ outputRange }: { inputRange: number[]; outputRange: number[] }) {
+        return outputRange[this.value ? 1 : 0];
+      }
+    },
+    timing: () => ({ start: () => {} }),
+    parallel: () => ({ start: () => {} }),
+    View: ({ children, style }: { children?: ReactNode; style?: unknown }) => (
+      <div data-rn-animated-view="" data-style={JSON.stringify(style)}>
+        {children}
+      </div>
+    ),
   },
   ScrollView: ({
     children,
@@ -129,9 +226,8 @@ mock.module('react-native', () => ({
   useColorScheme: () => 'dark',
 }));
 
-mock.module('react-native-svg', () => ({
-  __esModule: true,
-  default: ({
+mock.module('react-native-svg', () => {
+  const Svg = ({
     width,
     height,
     children,
@@ -143,6 +239,61 @@ mock.module('react-native-svg', () => ({
     <svg data-svg="" width={width} height={height}>
       {children}
     </svg>
+  );
+  return {
+    __esModule: true,
+    default: Svg,
+    Svg,
+    G: ({ children }: { children?: ReactNode }) => <g>{children}</g>,
+    Path: ({ d, fill }: { d?: string; fill?: string }) => <path d={d} fill={fill} />,
+    Circle: ({ cx, cy, r, fill }: { cx?: number; cy?: number; r?: number; fill?: string }) => (
+      <circle cx={cx} cy={cy} r={r} fill={fill} />
+    ),
+    Rect: ({ width, height, fill }: { width?: number; height?: number; fill?: string }) => (
+      <rect width={width} height={height} fill={fill} />
+    ),
+    Line: () => <line />,
+    Polygon: () => <polygon />,
+    Polyline: () => <polyline />,
+  };
+});
+
+mock.module('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 34, left: 0 }),
+  SafeAreaProvider: ({ children }: { children?: ReactNode }) => (
+    <div data-safe-area="">{children}</div>
   ),
-  Path: ({ d, fill }: { d?: string; fill?: string }) => <path d={d} fill={fill} />,
+}));
+
+mock.module('@gorhom/bottom-sheet', () => ({
+  BottomSheetModalProvider: ({ children }: { children?: ReactNode }) => (
+    <div data-bottom-sheet-provider="">{children}</div>
+  ),
+  BottomSheetModal: ({
+    children,
+    backgroundStyle,
+  }: {
+    children?: ReactNode;
+    backgroundStyle?: unknown;
+  }) => (
+    <div
+      data-bottom-sheet-modal=""
+      data-style={JSON.stringify(backgroundStyle)}
+      // BottomSheetModal portals outside parent React contexts in @gorhom/bottom-sheet;
+      // rendering in an isolated root verifies SelectContent bridges required providers.
+      dangerouslySetInnerHTML={{ __html: renderToStaticMarkup(<>{children}</>) }}
+    />
+  ),
+  BottomSheetScrollView: ({
+    children,
+    contentContainerStyle,
+  }: {
+    children?: ReactNode;
+    contentContainerStyle?: unknown;
+  }) => (
+    <div data-bottom-sheet-scroll="" data-style={JSON.stringify(contentContainerStyle)}>
+      {children}
+    </div>
+  ),
+  BottomSheetBackdrop: () => <div data-bottom-sheet-backdrop="" />,
 }));

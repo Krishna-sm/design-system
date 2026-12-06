@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Plus } from '@phosphor-icons/react';
+import { Plus } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
 import { Input } from '@base-ds/web/components/Input';
 import { Section } from './Swatch';

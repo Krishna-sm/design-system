@@ -1,4 +1,4 @@
-import { ArrowCounterClockwise, X } from '@phosphor-icons/react';
+import { RotateCcw, X } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -601,7 +601,7 @@ export function Chart<Row>({
             shortcut="mod+0"
             onClick={() => setWin(extent)}
           >
-            <ArrowCounterClockwise />
+            <RotateCcw />
             Reset zoom
           </Button>
         )}

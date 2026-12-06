@@ -15,6 +15,8 @@ export function Scroll({
   scrollRef,
   ref,
   showsVerticalScrollIndicator = false,
+  keyboardShouldPersistTaps = 'handled',
+  automaticallyAdjustKeyboardInsets = true,
   style,
   children,
   ...props
@@ -23,6 +25,8 @@ export function Scroll({
     <ScrollView
       ref={scrollRef ?? ref}
       showsVerticalScrollIndicator={showsVerticalScrollIndicator}
+      keyboardShouldPersistTaps={keyboardShouldPersistTaps}
+      automaticallyAdjustKeyboardInsets={automaticallyAdjustKeyboardInsets}
       {...props}
       style={[styles.base, style]}
     >

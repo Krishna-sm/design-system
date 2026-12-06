@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ArrowRight, CheckCircle, Envelope, MagnifyingGlass } from '@phosphor-icons/react';
+import { ArrowRight, CircleCheck, Mail, Search } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { ButtonGroup } from '@base-ds/web/components/ButtonGroup';
@@ -43,7 +43,7 @@ export const SearchAndClear: Story = {
           aria-label="Search documents"
         />
         <InputGroup.Addon align="inline-start">
-          <MagnifyingGlass aria-hidden="true" />
+          <Search aria-hidden="true" />
         </InputGroup.Addon>
         <InputGroup.Addon align="inline-end">
           <InputGroup.ClearButton />
@@ -64,10 +64,10 @@ export const AddonsAndActions: Story = {
       <InputGroup>
         <InputGroup.Input type="email" defaultValue="team@example.com" aria-label="Team email" />
         <InputGroup.Addon align="inline-start">
-          <Envelope aria-hidden="true" />
+          <Mail aria-hidden="true" />
         </InputGroup.Addon>
         <InputGroup.Addon align="inline-end">
-          <CheckCircle className="text-success" aria-hidden="true" />
+          <CircleCheck className="text-success" aria-hidden="true" />
         </InputGroup.Addon>
       </InputGroup>
 
@@ -100,7 +100,7 @@ export const ButtonGroupComposition: Story = {
       <InputGroup>
         <InputGroup.Input placeholder="Search documents" aria-label="Search query" />
         <InputGroup.Addon align="inline-start">
-          <MagnifyingGlass aria-hidden="true" />
+          <Search aria-hidden="true" />
         </InputGroup.Addon>
       </InputGroup>
       <ButtonGroup.Divider />

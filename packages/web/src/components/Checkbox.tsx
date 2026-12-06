@@ -1,6 +1,6 @@
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Field } from '@base-ui/react/field';
-import { Check, Minus } from '@phosphor-icons/react';
+import { Check, Minus } from 'lucide-react';
 import { type ComponentProps, createContext, useContext } from 'react';
 import { cn } from '@/lib/cn';
 import { createFieldErrorMessage, FieldInvalidContext } from './FieldError';

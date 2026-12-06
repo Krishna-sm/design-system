@@ -1,4 +1,4 @@
-import { DotsThree } from '@phosphor-icons/react';
+import { Ellipsis } from 'lucide-react';
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
 import { Avatar, AvatarGroup } from '@/components/Avatar';
 import { Checkbox } from '@/components/Checkbox';
@@ -276,7 +276,7 @@ export function ListEntity({
               tabIndex={-1}
               className="-mr-1 opacity-0 group-hover/row:opacity-100 group-focus-visible/row:opacity-100 data-popup-open:opacity-100"
             >
-              <DotsThree weight="bold" />
+              <Ellipsis strokeWidth={2.25} />
             </Dropdown.Trigger>
             <Dropdown.Content finalFocus={rowRef}>{actions}</Dropdown.Content>
           </Dropdown>

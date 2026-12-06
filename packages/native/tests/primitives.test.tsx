@@ -1,3 +1,4 @@
+import type { LucideProps } from 'lucide-react-native';
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getTokensForTheme } from '@base-ds/tokens/native';
@@ -25,8 +26,8 @@ const { ButtonText } = await import('../src/components/Button.tsx');
 const { Progress, resolveProgressSteps } = await import('../src/components/Progress.tsx');
 const { Hotkey, hotkeyKeys, hotkeyText } = await import('../src/components/Hotkey.tsx');
 
-function MockPhosphor({ size, color }: { size?: string | number; color?: string }) {
-  return <svg data-icon="" data-size={String(size)} data-color={color} />;
+function MockIcon({ size, color }: LucideProps) {
+  return <svg data-icon="" data-size={String(size)} data-color={String(color)} />;
 }
 
 describe('PillButton', () => {
@@ -38,7 +39,7 @@ describe('PillButton', () => {
         const html = renderToStaticMarkup(
           <ThemeProvider theme={themeName}>
             <PillButton tone={tone}>
-              <PillButtonIcon as={MockPhosphor} />
+              <PillButtonIcon as={MockIcon} />
               <PillButtonText>{tone}</PillButtonText>
             </PillButton>
           </ThemeProvider>
@@ -51,7 +52,7 @@ describe('PillButton', () => {
     expect(() => renderToStaticMarkup(<PillButtonText>Orphan</PillButtonText>)).toThrow(
       '<PillButton> part must be rendered inside <PillButton>.'
     );
-    expect(() => renderToStaticMarkup(<PillButtonIcon as={MockPhosphor} />)).toThrow(
+    expect(() => renderToStaticMarkup(<PillButtonIcon as={MockIcon} />)).toThrow(
       '<PillButton> part must be rendered inside <PillButton>.'
     );
   });
@@ -91,7 +92,7 @@ describe('Badge', () => {
       const html = renderToStaticMarkup(
         <ThemeProvider theme="dark">
           <Badge hue="green" size={size}>
-            <BadgeIcon as={MockPhosphor} />
+            <BadgeIcon as={MockIcon} />
             <BadgeText>Won</BadgeText>
           </Badge>
         </ThemeProvider>
@@ -113,7 +114,7 @@ describe('Badge', () => {
     expect(() => renderToStaticMarkup(<BadgeText>Orphan</BadgeText>)).toThrow(
       '<Badge> part must be rendered inside <Badge>.'
     );
-    expect(() => renderToStaticMarkup(<BadgeIcon as={MockPhosphor} />)).toThrow(
+    expect(() => renderToStaticMarkup(<BadgeIcon as={MockIcon} />)).toThrow(
       '<Badge> part must be rendered inside <Badge>.'
     );
   });
@@ -157,7 +158,7 @@ describe('Avatar & AvatarGroup', () => {
             <AvatarFallbackText>AR</AvatarFallbackText>
           </Avatar>
           <Avatar size="md">
-            <AvatarFallbackIcon as={MockPhosphor} />
+            <AvatarFallbackIcon as={MockIcon} />
           </Avatar>
           <AvatarGroupCount>+3</AvatarGroupCount>
         </AvatarGroup>
@@ -190,7 +191,7 @@ describe('Avatar & AvatarGroup', () => {
     expect(() => renderToStaticMarkup(<AvatarImage source={{ uri: 'x' }} />)).toThrow(
       '<Avatar> part must be rendered inside <Avatar>.'
     );
-    expect(() => renderToStaticMarkup(<AvatarFallbackIcon as={MockPhosphor} />)).toThrow(
+    expect(() => renderToStaticMarkup(<AvatarFallbackIcon as={MockIcon} />)).toThrow(
       '<Avatar> part must be rendered inside <Avatar>.'
     );
   });
@@ -205,7 +206,7 @@ describe('Callout', () => {
         const html = renderToStaticMarkup(
           <ThemeProvider theme={themeName}>
             <Callout tone={tone}>
-              <CalloutIcon as={MockPhosphor} />
+              <CalloutIcon as={MockIcon} />
               <CalloutText>Notice</CalloutText>
             </Callout>
           </ThemeProvider>
@@ -218,7 +219,7 @@ describe('Callout', () => {
     expect(() => renderToStaticMarkup(<CalloutText>Orphan</CalloutText>)).toThrow(
       '<Callout> part must be rendered inside <Callout>.'
     );
-    expect(() => renderToStaticMarkup(<CalloutIcon as={MockPhosphor} />)).toThrow(
+    expect(() => renderToStaticMarkup(<CalloutIcon as={MockIcon} />)).toThrow(
       '<Callout> part must be rendered inside <Callout>.'
     );
   });

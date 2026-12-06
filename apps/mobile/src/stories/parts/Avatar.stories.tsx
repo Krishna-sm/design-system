@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { User } from 'phosphor-react-native';
+import { User } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Avatar,

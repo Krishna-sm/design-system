@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { CaretDown, Check } from 'phosphor-react-native';
+import { Check, ChevronDown } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Badge,
@@ -161,7 +161,7 @@ export const ComposedContent: Story = {
         <Badge variant="outlined" size="sm">
           <BadgeIcon as={Check} color={tokens.hues.green.ink} />
           <BadgeText>Completed</BadgeText>
-          <BadgeIcon as={CaretDown} />
+          <BadgeIcon as={ChevronDown} />
         </Badge>
       </View>
     );

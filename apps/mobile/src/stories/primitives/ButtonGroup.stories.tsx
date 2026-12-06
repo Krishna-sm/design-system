@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { CaretLeft, CaretRight, ListBullets, SquaresFour } from 'phosphor-react-native';
+import { ChevronLeft, ChevronRight, LayoutGrid, List } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Button,
@@ -81,20 +81,20 @@ export const Icons: Story = {
       <View style={[styles.row, { gap: tokens.spacing['4'] }]}>
         <ButtonGroup variant="outlined" size="icon-md" accessibilityLabel="Pages">
           <Button accessibilityLabel="Previous">
-            <ButtonIcon as={CaretLeft} />
+            <ButtonIcon as={ChevronLeft} />
           </Button>
           <ButtonGroupDivider />
           <Button accessibilityLabel="Next">
-            <ButtonIcon as={CaretRight} />
+            <ButtonIcon as={ChevronRight} />
           </Button>
         </ButtonGroup>
         <ButtonGroup variant="outlined" size="icon-sm" accessibilityLabel="Layout">
           <Button accessibilityLabel="List">
-            <ButtonIcon as={ListBullets} />
+            <ButtonIcon as={List} />
           </Button>
           <ButtonGroupDivider />
           <Button accessibilityLabel="Grid">
-            <ButtonIcon as={SquaresFour} />
+            <ButtonIcon as={LayoutGrid} />
           </Button>
         </ButtonGroup>
       </View>
@@ -111,11 +111,11 @@ export const Vertical: Story = {
       accessibilityLabel="Pages"
     >
       <Button accessibilityLabel="Previous">
-        <ButtonIcon as={CaretLeft} />
+        <ButtonIcon as={ChevronLeft} />
       </Button>
       <ButtonGroupDivider />
       <Button accessibilityLabel="Next">
-        <ButtonIcon as={CaretRight} />
+        <ButtonIcon as={ChevronRight} />
       </Button>
     </ButtonGroup>
   ),

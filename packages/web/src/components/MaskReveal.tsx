@@ -1,5 +1,5 @@
 import { Toggle } from '@base-ui/react/toggle';
-import { Eye, EyeSlash } from '@phosphor-icons/react';
+import { Eye, EyeOff } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { Callout } from './Callout';
@@ -120,7 +120,7 @@ export function MaskReveal({
           aria-hidden
           className="pointer-events-none absolute top-1/2 left-full hidden -translate-y-1/2 pl-1 text-ink-subtle not-touch:group-hover/mask:group-data-pressed/mask:block [&_svg]:size-3.5"
         >
-          <EyeSlash />
+          <EyeOff />
         </span>
       </Toggle>
       {status === 'denied' && (

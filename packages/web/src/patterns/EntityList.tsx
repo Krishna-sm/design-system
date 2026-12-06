@@ -1,4 +1,4 @@
-import { X } from '@phosphor-icons/react';
+import { X } from 'lucide-react';
 import { Fragment, type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react';
 import { EmptyStatePanel, type EmptyStatePanelProps } from '@/components/EmptyStatePanel';
 import { Scroll } from '@/components/Scroll';
