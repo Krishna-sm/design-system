@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Plus } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Input } from '@base-ds/web/components/Input';
 import { Section } from './Swatch';
 
@@ -32,7 +32,7 @@ export const ControlHeights: Story = {
           <div className="flex max-w-md items-center gap-2">
             <Input size={control.size} placeholder="Title" />
             <Button variant="outlined" size={control.size}>
-              <Plus />
+              <Icons.Plus />
               Add
             </Button>
           </div>

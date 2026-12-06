@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { X } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Dialog } from '@base-ds/web/components/Dialog';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Input } from '@base-ds/web/components/Input';
 import { PHONE } from '../phone';
 
@@ -47,7 +47,7 @@ function RenameDialog({ label }: { label: string }) {
               className="rounded-md p-1 text-ink-muted hover:bg-hover hover:text-ink"
               aria-label="Close"
             >
-              <X className="size-4" />
+              <Icons.X className="size-4" />
             </Dialog.CloseButton>
           </div>
           <Input defaultValue="Launch plan" />

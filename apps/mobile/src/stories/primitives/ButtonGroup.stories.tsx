@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { ChevronLeft, ChevronRight, LayoutGrid, List } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Button,
@@ -9,6 +8,7 @@ import {
   ButtonText,
 } from '@base-ds/native/components/Button';
 import { ButtonGroup, ButtonGroupDivider } from '@base-ds/native/components/ButtonGroup';
+import { Icons as DsIcons } from '@base-ds/native/components/Icons';
 import { useTokens } from '@base-ds/tokens/react-native';
 
 const NOTES = `### Usage
@@ -81,20 +81,20 @@ export const Icons: Story = {
       <View style={[styles.row, { gap: tokens.spacing['4'] }]}>
         <ButtonGroup variant="outlined" size="icon-md" accessibilityLabel="Pages">
           <Button accessibilityLabel="Previous">
-            <ButtonIcon as={ChevronLeft} />
+            <ButtonIcon as={DsIcons.ChevronLeft} />
           </Button>
           <ButtonGroupDivider />
           <Button accessibilityLabel="Next">
-            <ButtonIcon as={ChevronRight} />
+            <ButtonIcon as={DsIcons.ChevronRight} />
           </Button>
         </ButtonGroup>
         <ButtonGroup variant="outlined" size="icon-sm" accessibilityLabel="Layout">
           <Button accessibilityLabel="List">
-            <ButtonIcon as={List} />
+            <ButtonIcon as={DsIcons.List} />
           </Button>
           <ButtonGroupDivider />
           <Button accessibilityLabel="Grid">
-            <ButtonIcon as={LayoutGrid} />
+            <ButtonIcon as={DsIcons.LayoutGrid} />
           </Button>
         </ButtonGroup>
       </View>
@@ -111,11 +111,11 @@ export const Vertical: Story = {
       accessibilityLabel="Pages"
     >
       <Button accessibilityLabel="Previous">
-        <ButtonIcon as={ChevronLeft} />
+        <ButtonIcon as={DsIcons.ChevronLeft} />
       </Button>
       <ButtonGroupDivider />
       <Button accessibilityLabel="Next">
-        <ButtonIcon as={ChevronRight} />
+        <ButtonIcon as={DsIcons.ChevronRight} />
       </Button>
     </ButtonGroup>
   ),

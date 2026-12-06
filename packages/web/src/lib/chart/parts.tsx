@@ -1,5 +1,5 @@
-import { X } from 'lucide-react';
 import { Button } from '@/components/Button';
+import { Icons } from '@/components/Icons';
 import { cn } from '@/lib/cn';
 
 /**
@@ -139,7 +139,7 @@ export function TooltipBody({
         {versus !== undefined && <span>vs {versus}</span>}
         {onClose && (
           <Button size="icon-sm" label="Unpin" shortcut="esc" onClick={onClose}>
-            <X />
+            <Icons.X />
           </Button>
         )}
       </div>

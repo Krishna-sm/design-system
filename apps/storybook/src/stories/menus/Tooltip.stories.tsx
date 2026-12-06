@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Search } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Tooltip } from '@base-ds/web/components/Tooltip';
 
 /**
@@ -42,7 +42,7 @@ export const Shortcut: Story = {
     <div className="flex gap-3">
       <Tooltip label="Search" shortcut="cmd+k">
         <Button variant="ghost" size="icon-sm" aria-label="Search">
-          <Search />
+          <Icons.Search />
         </Button>
       </Tooltip>
       <Tooltip label="Go to projects" shortcut={['g', 'p']}>
@@ -57,7 +57,7 @@ export const ViaButton: Story = {
   render: () => (
     <div className="flex gap-3">
       <Button variant="outlined" size="icon-sm" label="Search" shortcut="cmd+k">
-        <Search />
+        <Icons.Search />
       </Button>
       <Button variant="ghost" tooltip="Permanently deletes the selection">
         Delete

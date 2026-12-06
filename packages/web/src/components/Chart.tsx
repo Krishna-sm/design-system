@@ -1,4 +1,3 @@
-import { RotateCcw, X } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -12,6 +11,7 @@ import {
 } from 'react';
 import { Button } from '@/components/Button';
 import { Hotkey } from '@/components/Hotkey';
+import { Icons } from '@/components/Icons';
 import { CHART_CHANGE_MS, CHART_ENTER_MS, CHART_MOTION_VARS } from '@/lib/chart/motion';
 import { useOutsidePress } from '@/lib/chart/outside';
 import {
@@ -601,7 +601,7 @@ export function Chart<Row>({
             shortcut="mod+0"
             onClick={() => setWin(extent)}
           >
-            <RotateCcw />
+            <Icons.RotateCcw />
             Reset zoom
           </Button>
         )}
@@ -754,7 +754,7 @@ export function Chart<Row>({
               shortcut="esc"
               onClick={() => setSelection(null)}
             >
-              <X />
+              <Icons.X />
             </Button>
           </div>
         )}

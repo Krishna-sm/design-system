@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Check, ChevronDown } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Badge,
@@ -10,6 +9,7 @@ import {
   BadgeText,
 } from '@base-ds/native/components/Badge';
 import { Button, ButtonText } from '@base-ds/native/components/Button';
+import { Icons } from '@base-ds/native/components/Icons';
 import { TagDot } from '@base-ds/native/components/TagDot';
 import { Text } from '@base-ds/native/components/Text';
 import { useTokens } from '@base-ds/tokens/react-native';
@@ -17,7 +17,7 @@ import { useTokens } from '@base-ds/tokens/react-native';
 const NOTES = `### Usage
 \`\`\`tsx
 <Badge hue="green">
-  <BadgeIcon as={Check} />
+  <BadgeIcon as={Icons.Check} />
   <BadgeText>Won</BadgeText>
 </Badge>
 <Badge variant="outlined" size="sm">
@@ -64,7 +64,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <Badge {...args}>
-      <BadgeIcon as={Check} />
+      <BadgeIcon as={Icons.Check} />
       <BadgeText>Won</BadgeText>
     </Badge>
   ),
@@ -84,7 +84,7 @@ export const Variants: Story = {
               <BadgeText>Badge</BadgeText>
             </Badge>
             <Badge variant={variant}>
-              <BadgeIcon as={Check} />
+              <BadgeIcon as={Icons.Check} />
               <BadgeText>With icon</BadgeText>
             </Badge>
           </View>
@@ -100,7 +100,7 @@ export const Hues: Story = {
     return (
       <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
         <Badge hue="green">
-          <BadgeIcon as={Check} />
+          <BadgeIcon as={Icons.Check} />
           <BadgeText>Won</BadgeText>
         </Badge>
         <Badge hue="blue">
@@ -159,9 +159,9 @@ export const ComposedContent: Story = {
           <BadgeText>tags-ux</BadgeText>
         </Badge>
         <Badge variant="outlined" size="sm">
-          <BadgeIcon as={Check} color={tokens.hues.green.ink} />
+          <BadgeIcon as={Icons.Check} color={tokens.hues.green.ink} />
           <BadgeText>Completed</BadgeText>
-          <BadgeIcon as={ChevronDown} />
+          <BadgeIcon as={Icons.ChevronDown} />
         </Badge>
       </View>
     );

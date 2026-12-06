@@ -1,4 +1,3 @@
-import { X } from 'lucide-react';
 import {
   type ComponentProps,
   createContext,
@@ -13,6 +12,7 @@ import { cn } from '@/lib/cn';
 import { createVariants, type VariantProps } from '@/lib/variants';
 import { Button, type ButtonProps, type ButtonSize } from './Button';
 import { useButtonGroupContext } from './ButtonGroup';
+import { Icons } from './Icons';
 import { Input, type InputProps, type InputSize, type InputVariant } from './Input';
 
 const INPUT_GROUP_SIZE_VARIANTS: Record<InputSize, string> = {
@@ -286,7 +286,7 @@ function InputGroupClearButton({ className }: InputGroupClearButtonProps) {
       onPointerDown={(event) => event.preventDefault()}
       onClick={() => group.clear()}
     >
-      <X />
+      <Icons.X />
     </InputGroupButton>
   );
 }

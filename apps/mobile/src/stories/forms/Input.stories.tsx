@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Mail, Search } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { Icons } from '@base-ds/native/components/Icons';
 import {
   Input,
   INPUT_SIZES,
@@ -19,7 +19,7 @@ Framed text-entry container providing \`variant\`, \`size\`, focus, and validati
 
 \`\`\`tsx
 <Input variant="outlined" size="md">
-  <InputIcon as={Mail} />
+  <InputIcon as={Icons.Mail} />
   <InputField value={email} onChangeText={setEmail} placeholder="Email" />
 </Input>
 \`\`\`
@@ -65,7 +65,7 @@ export const Playground: Story = {
     const [value, setValue] = useState('');
     return (
       <Input {...args}>
-        <InputIcon as={Search} />
+        <InputIcon as={Icons.Search} />
         <InputField value={value} onChangeText={setValue} placeholder="Search leads…" />
       </Input>
     );
@@ -83,7 +83,7 @@ export const Variants: Story = {
               {variant}
             </Text>
             <Input variant={variant}>
-              <InputIcon as={Mail} />
+              <InputIcon as={Icons.Mail} />
               <InputField placeholder={`${variant} input`} />
             </Input>
           </View>
@@ -104,7 +104,7 @@ export const Sizes: Story = {
               {size}
             </Text>
             <Input size={size}>
-              <InputIcon as={Search} />
+              <InputIcon as={Icons.Search} />
               <InputField placeholder={`Size ${size}`} />
             </Input>
           </View>
@@ -120,21 +120,21 @@ export const States: Story = {
     return (
       <View style={{ gap: tokens.spacing['3'] }}>
         <Input>
-          <InputIcon as={Mail} />
+          <InputIcon as={Icons.Mail} />
           <InputField placeholder="Default" />
         </Input>
         <Input invalid>
-          <InputIcon as={Mail} />
+          <InputIcon as={Icons.Mail} />
           <InputField defaultValue="invalid@" placeholder="Invalid" />
         </Input>
         <Input disabled>
-          <InputIcon as={Mail} />
+          <InputIcon as={Icons.Mail} />
           <InputField defaultValue="disabled@acme.dev" placeholder="Disabled" />
         </Input>
         <Input>
           {({ focused }) => (
             <>
-              <InputIcon as={Search} />
+              <InputIcon as={Icons.Search} />
               <InputField placeholder={focused ? 'Focused!' : 'Tap to test focus render-prop'} />
             </>
           )}

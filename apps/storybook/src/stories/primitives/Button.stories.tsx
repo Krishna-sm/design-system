@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Plus, Search, Trash } from 'lucide-react';
 import { Button, type ButtonVariant } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 
 const VARIANTS: ButtonVariant[] = ['ghost', 'outlined', 'accent', 'danger', 'cta'];
 
@@ -42,7 +42,7 @@ export const Sizes: Story = {
     <div className="flex flex-wrap items-end gap-2">
       {(['sm', 'md'] as const).map((size) => (
         <Button key={size} variant="outlined" size={size}>
-          <Plus />
+          <Icons.Plus />
           {size}
         </Button>
       ))}
@@ -55,13 +55,13 @@ export const IconOnly: Story = {
   render: () => (
     <div className="flex items-center gap-2">
       <Button size="icon-sm" label="Search" shortcut="cmd+k">
-        <Search />
+        <Icons.Search />
       </Button>
       <Button size="icon-md" variant="outlined" label="Create">
-        <Plus />
+        <Icons.Plus />
       </Button>
       <Button size="icon-md" variant="danger" label="Delete">
-        <Trash />
+        <Icons.Trash />
       </Button>
     </div>
   ),

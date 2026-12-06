@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps } from './Icons.tsx';
 import { Text, type TextProps } from './Text.tsx';
 
 export const CALLOUT_TONES = ['neutral', 'accent', 'warning', 'danger', 'success'] as const;
@@ -77,10 +77,10 @@ export function Callout({ tone = 'neutral', style, children, ...props }: Callout
 }
 
 export type CalloutIconProps = Omit<IconProps, 'size'> & {
-  size?: IconSize;
+  size?: number;
 };
 
-export function CalloutIcon({ size = 'md', color, ...props }: CalloutIconProps) {
+export function CalloutIcon({ size = 16, color, ...props }: CalloutIconProps) {
   const { tone } = useCalloutStyle();
   const tokens = useTokens();
   const { foregroundColor } = resolveCalloutColors(tokens, tone);

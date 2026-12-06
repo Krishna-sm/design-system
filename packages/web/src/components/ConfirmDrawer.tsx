@@ -1,8 +1,8 @@
 import type { ConfirmDialogProps } from './ConfirmDialog';
-import { LoaderCircle, X } from 'lucide-react';
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
 import { Button } from './Button';
+import { Icons } from './Icons';
 import { MobileDrawer } from './MobileDrawer';
 
 /** Controlled confirmation sheet; pending actions remain visible until resolved. */
@@ -40,7 +40,7 @@ export function ConfirmDrawer(props: ConfirmDialogProps) {
               disabled={props.pending}
               onClick={close}
             >
-              <X className="size-5" />
+              <Icons.X className="size-5" />
             </Button>
           </div>
           <MobileDrawer.ScrollBody>
@@ -71,7 +71,7 @@ export function ConfirmDrawer(props: ConfirmDialogProps) {
                 disabled={props.pending}
                 onClick={() => !props.pending && props.onConfirm()}
               >
-                {props.pending && <LoaderCircle className="size-4 animate-spin" />}
+                {props.pending && <Icons.LoaderCircle className="size-4 animate-spin" />}
                 {props.confirmLabel ?? 'Confirm'}
               </Button>
             </div>

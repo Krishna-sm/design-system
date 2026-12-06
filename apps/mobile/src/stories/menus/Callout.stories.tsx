@@ -1,10 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import {
-  CircleCheck,
-  CircleExclamationPoint,
-  Info,
-  TriangleExclamationPoint,
-} from 'lucide-react-native';
 import { View } from 'react-native';
 import {
   Callout,
@@ -12,12 +6,13 @@ import {
   CalloutIcon,
   CalloutText,
 } from '@base-ds/native/components/Callout';
+import { Icons } from '@base-ds/native/components/Icons';
 import { useTokens } from '@base-ds/tokens/react-native';
 
 const NOTES = `### Usage
 \`\`\`tsx
 <Callout tone="warning">
-  <CalloutIcon as={TriangleExclamationPoint} />
+  <CalloutIcon as={Icons.TriangleExclamationPoint} />
   <CalloutText>Trial ends in 3 days</CalloutText>
 </Callout>
 \`\`\`
@@ -55,7 +50,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <Callout {...args}>
-      <CalloutIcon as={TriangleExclamationPoint} />
+      <CalloutIcon as={Icons.TriangleExclamationPoint} />
       <CalloutText>Trial ends in 3 days</CalloutText>
     </Callout>
   ),
@@ -67,23 +62,23 @@ export const Tones: Story = {
     return (
       <View style={{ gap: tokens.spacing['2'] }}>
         <Callout tone="neutral">
-          <CalloutIcon as={Info} />
+          <CalloutIcon as={Icons.Info} />
           <CalloutText>Shared with everyone in the workspace.</CalloutText>
         </Callout>
         <Callout tone="accent">
-          <CalloutIcon as={Info} />
+          <CalloutIcon as={Icons.Info} />
           <CalloutText>Follow-up due today at 4:00 PM.</CalloutText>
         </Callout>
         <Callout tone="warning">
-          <CalloutIcon as={TriangleExclamationPoint} />
+          <CalloutIcon as={Icons.TriangleExclamationPoint} />
           <CalloutText>Trial ends in 3 days.</CalloutText>
         </Callout>
         <Callout tone="danger">
-          <CalloutIcon as={CircleExclamationPoint} />
+          <CalloutIcon as={Icons.CircleExclamationPoint} />
           <CalloutText>Could not sync changes. Check your connection.</CalloutText>
         </Callout>
         <Callout tone="success">
-          <CalloutIcon as={CircleCheck} />
+          <CalloutIcon as={Icons.CircleCheck} />
           <CalloutText>Lead converted and assigned to Asha Rao.</CalloutText>
         </Callout>
       </View>

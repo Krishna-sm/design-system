@@ -58,7 +58,7 @@ apps/mobile/ (@base-ds/mobile)
 - `Layer depth={n}` sets `bg-surface` to surface step n. `Card` takes the depth around it unless you pass `depth` or `offset`.
 - Button variants are `ghost`, `outlined`, `accent`, `danger`, `cta`; sizes are `sm` (24px) and `md` (32px), with `icon-sm` and `icon-md`. A screen has at most one `cta`.
 - `touch:` and `not-touch:` variants style touch mode; `useTouch()` reads it in React.
-- Icons are `lucide-react` on web (`lucide-react-native` in `@base-ds/native`). A web component sizes them with `[&_svg]:size-*`.
+- Icons come from the centralized `<Icons.[Name] />` registry (`@base-ds/web/components/Icons` on web, `@base-ds/native/components/Icons` on React Native; direct imports from `lucide-react` or `lucide-react-native` outside `Icons.tsx` fail `oxlint` `icons/no-direct-icon-import`). Icon `size` is numeric (`number`, default `16` on native); web components size icons with `[&_svg]:size-*`.
 - A story file opens with a doc comment that says what the component is for.
 - A detail page composes `ResourceDetail` and `PropertyGrid`; extend a part with a prop or slot rather than redrawing the layout.
 - React 19: no `forwardRef` (`ref` is a regular prop), no `MutableRefObject` (use `RefObject` or `Ref`), no `element.ref` (use `element.props.ref`), and render `<Context>` directly instead of `<Context.Provider>`.

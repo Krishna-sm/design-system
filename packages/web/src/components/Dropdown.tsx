@@ -1,6 +1,5 @@
 import type { Depth } from './Layer';
 import { Menu as Base } from '@base-ui/react/menu';
-import { Check } from 'lucide-react';
 import {
   type ComponentProps,
   createContext,
@@ -14,6 +13,7 @@ import {
 import { cn } from '@/lib/cn';
 import { fromPlacement, type Placement } from '@/lib/placement';
 import { Button, type ButtonProps } from './Button';
+import { Icons } from './Icons';
 import { Layer } from './Layer';
 import { SURFACE_CLASS, surfaceStyle } from './Surface';
 
@@ -249,7 +249,7 @@ function DropdownCheckboxItem({
       >
         <div className={CHECKBOX_ITEM_BOX_CLASS}>
           <Base.CheckboxItemIndicator render={<div />}>
-            <Check className="size-2.5" />
+            <Icons.Check className="size-2.5" />
           </Base.CheckboxItemIndicator>
         </div>
         {children}

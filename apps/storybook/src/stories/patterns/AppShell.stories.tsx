@@ -1,24 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Box,
-  BuildingComplex,
-  Calendar,
-  CircleUser,
-  FileText,
-  Folder,
-  House,
-  Keyboard,
-  ListChecks,
-  LogOut,
-  MessageCircle,
-  Settings,
-  Share2,
-  Sparkles,
-} from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
 import { EmptyStatePanel } from '@base-ds/web/components/EmptyStatePanel';
+import { Icons } from '@base-ds/web/components/Icons';
 import { AppShell } from '@base-ds/web/patterns/AppShell';
 import { ResourceDetail } from '@base-ds/web/patterns/ResourceDetail';
 import {
@@ -48,13 +33,13 @@ export default meta;
 type Story = StoryObj;
 
 const ITEMS: RailItem[] = [
-  { id: 'home', label: 'Home', icon: House, hotkey: 'G H' },
-  { id: 'files', label: 'Files', icon: Folder, hotkey: 'G F' },
-  { id: 'chat', label: 'Chat', icon: MessageCircle, hotkey: 'G C', unread: true },
-  { id: 'tasks', label: 'Tasks', icon: ListChecks, hotkey: 'G T', unread: true },
-  { id: 'calendar', label: 'Calendar', icon: Calendar, hotkey: 'G R' },
-  { id: 'agents', label: 'Agents', icon: Sparkles, hotkey: 'G A' },
-  { id: 'leads', label: 'Leads', icon: BuildingComplex, hotkey: 'G L' },
+  { id: 'home', label: 'Home', icon: Icons.House, hotkey: 'G H' },
+  { id: 'files', label: 'Files', icon: Icons.Folder, hotkey: 'G F' },
+  { id: 'chat', label: 'Chat', icon: Icons.MessageCircle, hotkey: 'G C', unread: true },
+  { id: 'tasks', label: 'Tasks', icon: Icons.ListChecks, hotkey: 'G T', unread: true },
+  { id: 'calendar', label: 'Calendar', icon: Icons.Calendar, hotkey: 'G R' },
+  { id: 'agents', label: 'Agents', icon: Icons.Sparkles, hotkey: 'G A' },
+  { id: 'leads', label: 'Leads', icon: Icons.BuildingComplex, hotkey: 'G L' },
 ];
 
 function Rail({ initial }: { initial: string }) {
@@ -64,26 +49,26 @@ function Rail({ initial }: { initial: string }) {
       items={ITEMS}
       activeId={active}
       onSelect={setActive}
-      mark={<Box className="text-accent" aria-label="Northwind" />}
+      mark={<Icons.Box className="text-accent" aria-label="Northwind" />}
       footer={
         <>
           <RailButton label="Settings">
-            <Settings />
+            <Icons.Settings />
           </RailButton>
           <RailAccount name="Priya Shah">
             <Dropdown.Group>
               <Dropdown.Item>
-                <CircleUser className="size-3.5 text-ink-muted" />
+                <Icons.CircleUser className="size-3.5 text-ink-muted" />
                 Profile
               </Dropdown.Item>
               <Dropdown.Item>
-                <Keyboard className="size-3.5 text-ink-muted" />
+                <Icons.Keyboard className="size-3.5 text-ink-muted" />
                 Keyboard shortcuts
               </Dropdown.Item>
             </Dropdown.Group>
             <Dropdown.Group>
               <Dropdown.Item>
-                <LogOut className="size-3.5 text-ink-muted" />
+                <Icons.LogOut className="size-3.5 text-ink-muted" />
                 Sign out
               </Dropdown.Item>
             </Dropdown.Group>
@@ -101,11 +86,11 @@ function LaunchPlan() {
         <ResourceDetail.Header
           crumbs={[
             { label: 'Product' },
-            { label: 'Launch plan', icon: <FileText className="text-write" /> },
+            { label: 'Launch plan', icon: <Icons.FileText className="text-write" /> },
           ]}
           actions={
             <Button variant="outlined" size="sm">
-              <Share2 />
+              <Icons.Share2 />
               Share
             </Button>
           }

@@ -1,4 +1,3 @@
-import { X } from 'lucide-react';
 import {
   useMemo,
   useRef,
@@ -14,6 +13,7 @@ import { Legend, formatChange, seriesColor } from '@/lib/chart/parts';
 import { ringSpans, sectorPath, spanAt } from '@/lib/chart/ring';
 import { cn } from '@/lib/cn';
 import { useTouch } from '@/lib/touch';
+import { Icons } from './Icons';
 
 export type DonutProps<Row> = {
   /** One row per slice, in ring order. Fold a long tail into one "Other" row first: there are six hues. */
@@ -180,7 +180,7 @@ export function Donut<Row>({
             shortcut="esc"
             onClick={() => setPin(null)}
           >
-            <X />
+            <Icons.X />
             Unpin
           </Button>
         )}

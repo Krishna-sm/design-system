@@ -1,11 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Bell, Check, Plus, Search, Trash, TriangleExclamationPoint } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
-import { Icon, ICON_SIZES, type IconSizeName } from '@base-ds/native/components/Icon';
+import { Icon, Icons } from '@base-ds/native/components/Icons';
 import { Text, type TextTone } from '@base-ds/native/components/Text';
 import { useTokens } from '@base-ds/tokens/react-native';
 
-const SIZE_NAMES: readonly IconSizeName[] = ['xs', 'sm', 'md', 'lg'];
+const NUMERIC_SIZES = [12, 14, 16, 20] as const;
 const TONE_SAMPLES: readonly TextTone[] = [
   'ink',
   'ink-muted',
@@ -21,28 +20,28 @@ const TONE_SAMPLES: readonly TextTone[] = [
 const NOTES = `
 # Icon
 
-Wraps \`lucide-react-native\` icons with design-system size steps and theme-aware ink or explicit part colors.
+Wraps \`@base-ds/native/components/Icons\` (\`<Icons.* />\`) with numeric dp sizing and theme-aware ink or explicit part colors.
 
-- **\`as\`:** Lucide icon component (e.g. \`Trash\`, \`Check\`, \`Search\`)
-- **\`size\`:** \`'xs'\` (12), \`'sm'\` (14), \`'md'\` (16), \`'lg'\` (20), or a numeric dp value
+- **\`as\`:** Registry icon component (e.g. \`Icons.Trash\`, \`Icons.Check\`, \`Icons.Search\`)
+- **\`size\`:** Numeric dp value (default \`16\`, e.g. \`12\`, \`14\`, \`16\`, \`20\`)
 - **\`color\` / \`tone\`:** explicit color string (for part overrides) or semantic/hue \`tone\`
 `;
 
 /**
- * Lucide icon wrapper for React Native. Standardizes icon sizing (`xs`–`lg`)
- * and defaults to theme-aware `ink` unless a `tone` or explicit `color` is passed.
+ * Lucide icon wrapper for React Native. Standardizes numeric icon sizing
+ * (default 16dp) and defaults to theme-aware `ink` unless a `tone` or explicit `color` is passed.
  */
 const meta = {
   title: 'Foundations/Icon',
   component: Icon,
   args: {
-    as: Search,
-    size: 'md',
+    as: Icons.Search,
+    size: 16,
     tone: 'ink',
     strokeWidth: 2,
   },
   argTypes: {
-    size: { control: 'select', options: [...SIZE_NAMES, 24, 27] },
+    size: { control: 'select', options: [...NUMERIC_SIZES, 24, 27] },
     tone: { control: 'select', options: [...TONE_SAMPLES] },
     strokeWidth: {
       control: 'select',
@@ -64,21 +63,21 @@ export const Sizes: Story = {
     const tokens = useTokens();
     return (
       <View style={{ gap: tokens.spacing['3'] }}>
-        {SIZE_NAMES.map((size) => (
+        {NUMERIC_SIZES.map((size) => (
           <View key={size} style={[styles.row, { gap: tokens.spacing['3'] }]}>
             <Text variant="mono" tone="ink-subtle" style={styles.labelCell}>
-              {size} ({ICON_SIZES[size]})
+              {size}dp
             </Text>
-            <Icon as={Plus} size={size} />
-            <Icon as={Search} size={size} tone="ink-muted" />
-            <Icon as={Trash} size={size} tone="failure" />
+            <Icons.Plus size={size} />
+            <Icons.Search size={size} tone="ink-muted" />
+            <Icons.Trash size={size} tone="failure" />
           </View>
         ))}
         <View style={[styles.row, { gap: tokens.spacing['3'] }]}>
           <Text variant="mono" tone="ink-subtle" style={styles.labelCell}>
-            27 (chrome)
+            27dp (chrome)
           </Text>
-          <Icon as={Bell} size={27} tone="accent" />
+          <Icons.Bell size={27} tone="accent" />
         </View>
       </View>
     );
@@ -106,7 +105,7 @@ export const TonesAndColors: Story = {
               },
             ]}
           >
-            <Icon as={Check} size="md" tone={tone} />
+            <Icons.Check size={16} tone={tone} />
             <Text variant="caption" tone={tone}>
               {tone}
             </Text>
@@ -124,7 +123,7 @@ export const TonesAndColors: Story = {
             },
           ]}
         >
-          <Icon as={TriangleExclamationPoint} size="md" color={tokens.colors.accentContrast} />
+          <Icons.TriangleExclamationPoint size={16} color={tokens.colors.accentContrast} />
           <Text variant="caption" style={{ color: tokens.colors.accentContrast }}>
             explicit color
           </Text>
@@ -142,7 +141,7 @@ export const StrokeWidths: Story = {
       <View style={[styles.wrap, { gap: tokens.spacing['3'] }]}>
         {widths.map((strokeWidth) => (
           <View key={strokeWidth} style={[styles.row, { gap: tokens.spacing['1.5'] }]}>
-            <Icon as={Bell} size="lg" strokeWidth={strokeWidth} tone="accent" />
+            <Icons.Bell size={20} strokeWidth={strokeWidth} tone="accent" />
             <Text variant="mono" tone="ink-subtle">
               {strokeWidth}
             </Text>

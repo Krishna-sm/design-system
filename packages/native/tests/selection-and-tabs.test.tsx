@@ -1,5 +1,5 @@
 import './rn-mock.tsx';
-import type { LucideProps } from 'lucide-react-native';
+import type { NativeIconProps } from '../src/components/Icons.tsx';
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getTokensForTheme } from '@base-ds/tokens/native';
@@ -24,7 +24,7 @@ const { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon, TabsTabText } =
 const { ToggleSwitch, TOGGLE_SWITCH_SIZES, ToggleSwitchLabel } =
   await import('../src/components/ToggleSwitch.tsx');
 
-function MockIcon({ size, color }: LucideProps) {
+function MockIcon({ size, color }: NativeIconProps) {
   return <svg data-icon="" data-size={String(size)} data-color={String(color)} />;
 }
 

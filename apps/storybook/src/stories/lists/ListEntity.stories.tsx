@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Pencil, Star, Trash } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
 import { Hotkey } from '@base-ds/web/components/Hotkey';
+import { Icons } from '@base-ds/web/components/Icons';
 import { TagDot } from '@base-ds/web/components/TagDot';
 import { ENTITY, ENTITY_KINDS } from '@base-ds/web/patterns/EntityIcon';
 import { ListEntity } from '@base-ds/web/patterns/ListEntity';
@@ -24,22 +24,22 @@ const ACTIONS = (
   <>
     <Dropdown.Group>
       <Dropdown.Item>
-        <Star className="size-3.5 text-ink-muted" />
+        <Icons.Star className="size-3.5 text-ink-muted" />
         Star
       </Dropdown.Item>
       <Dropdown.Item>
-        <Pencil className="size-3.5 text-ink-muted" />
+        <Icons.Pencil className="size-3.5 text-ink-muted" />
         Rename
       </Dropdown.Item>
       <Dropdown.Item>
-        <Copy className="size-3.5 text-ink-muted" />
+        <Icons.Copy className="size-3.5 text-ink-muted" />
         Duplicate
         <Hotkey shortcut="⌘D" variant="inline" className="ml-auto" />
       </Dropdown.Item>
     </Dropdown.Group>
     <Dropdown.Group>
       <Dropdown.Item className="text-failure-ink">
-        <Trash className="size-3.5" />
+        <Icons.Trash className="size-3.5" />
         Delete
       </Dropdown.Item>
     </Dropdown.Group>

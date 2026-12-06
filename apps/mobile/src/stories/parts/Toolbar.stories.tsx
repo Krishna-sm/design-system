@@ -1,19 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import {
-  Copy,
-  Italic,
-  LetterB,
-  Link,
-  RotateCcw,
-  RotateCw,
-  Trash,
-  Underline,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { ButtonIcon, ButtonText } from '@base-ds/native/components/Button';
+import { Icons } from '@base-ds/native/components/Icons';
 import {
   Toolbar,
   TOOLBAR_ORIENTATIONS,
@@ -30,7 +19,7 @@ const NOTES = `### Usage
 <Toolbar size="icon-sm">
   <ToolbarGroup>
     <ToolbarButton accessibilityLabel="Undo">
-      <ButtonIcon as={RotateCcw} />
+      <ButtonIcon as={Icons.RotateCcw} />
     </ToolbarButton>
   </ToolbarGroup>
   <ToolbarDivider />
@@ -83,21 +72,21 @@ export const Basic: Story = {
       <Toolbar {...args} size="icon-sm">
         <ToolbarGroup>
           <ToolbarButton accessibilityLabel="Undo">
-            <ButtonIcon as={RotateCcw} />
+            <ButtonIcon as={Icons.RotateCcw} />
           </ToolbarButton>
         </ToolbarGroup>
         <ToolbarDivider />
         <ToolbarGroup>
           <ToolbarButton accessibilityLabel="Copy">
-            <ButtonIcon as={Copy} />
+            <ButtonIcon as={Icons.Copy} />
           </ToolbarButton>
           <ToolbarButton accessibilityLabel="Copy link">
-            <ButtonIcon as={Link} />
+            <ButtonIcon as={Icons.Link} />
           </ToolbarButton>
         </ToolbarGroup>
         <ToolbarDivider />
         <ToolbarButton accessibilityLabel="Delete">
-          <ButtonIcon as={Trash} color={tokens.colors.failureInk} />
+          <ButtonIcon as={Icons.Trash} color={tokens.colors.failureInk} />
         </ToolbarButton>
       </Toolbar>
     );
@@ -118,7 +107,7 @@ function ZoomToolbarPreview() {
           accessibilityLabel="Zoom out"
           onPress={() => setZoom((value) => Math.max(25, value - 25))}
         >
-          <ButtonIcon as={ZoomOut} />
+          <ButtonIcon as={Icons.ZoomOut} />
         </ToolbarButton>
         <ToolbarText>{zoom}%</ToolbarText>
         <ToolbarButton
@@ -126,7 +115,7 @@ function ZoomToolbarPreview() {
           accessibilityLabel="Zoom in"
           onPress={() => setZoom((value) => Math.min(200, value + 25))}
         >
-          <ButtonIcon as={ZoomIn} />
+          <ButtonIcon as={Icons.ZoomIn} />
         </ToolbarButton>
       </ToolbarGroup>
     </Toolbar>
@@ -144,18 +133,18 @@ export const Vertical: Story = {
       <Toolbar size="icon-sm" orientation="vertical">
         <ToolbarGroup>
           <ToolbarButton accessibilityLabel="Bold">
-            <ButtonIcon as={LetterB} />
+            <ButtonIcon as={Icons.LetterB} />
           </ToolbarButton>
           <ToolbarButton accessibilityLabel="Italic">
-            <ButtonIcon as={Italic} />
+            <ButtonIcon as={Icons.Italic} />
           </ToolbarButton>
           <ToolbarButton accessibilityLabel="Underline">
-            <ButtonIcon as={Underline} />
+            <ButtonIcon as={Icons.Underline} />
           </ToolbarButton>
         </ToolbarGroup>
         <ToolbarDivider />
         <ToolbarButton accessibilityLabel="Delete">
-          <ButtonIcon as={Trash} color={tokens.colors.failureInk} />
+          <ButtonIcon as={Icons.Trash} color={tokens.colors.failureInk} />
         </ToolbarButton>
       </Toolbar>
     );
@@ -168,10 +157,10 @@ export const WithSpacer: Story = {
       <Toolbar size="icon-sm" style={{ width: '100%' }}>
         <ToolbarGroup>
           <ToolbarButton accessibilityLabel="Undo">
-            <ButtonIcon as={RotateCcw} />
+            <ButtonIcon as={Icons.RotateCcw} />
           </ToolbarButton>
           <ToolbarButton accessibilityLabel="Redo">
-            <ButtonIcon as={RotateCw} />
+            <ButtonIcon as={Icons.RotateCw} />
           </ToolbarButton>
         </ToolbarGroup>
         <ToolbarText>2 selected</ToolbarText>

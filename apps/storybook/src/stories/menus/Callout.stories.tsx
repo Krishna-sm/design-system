@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Info } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Callout } from '@base-ds/web/components/Callout';
 import { Dialog } from '@base-ds/web/components/Dialog';
+import { Icons } from '@base-ds/web/components/Icons';
 import { TextField } from '@base-ds/web/components/TextField';
 
 /**
@@ -33,7 +33,7 @@ export const Default: Story = {
         <Callout.Trigger
           render={
             <Button variant="ghost" size="icon-sm" aria-label="Why">
-              <Info />
+              <Icons.Info />
             </Button>
           }
         />

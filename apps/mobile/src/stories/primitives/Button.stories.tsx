@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
-import { Plus, Search, Trash } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import {
   Button,
@@ -9,6 +8,7 @@ import {
   ButtonSpinner,
   ButtonText,
 } from '@base-ds/native/components/Button';
+import { Icons } from '@base-ds/native/components/Icons';
 import { Text } from '@base-ds/native/components/Text';
 import { useTokens } from '@base-ds/tokens/react-native';
 
@@ -19,7 +19,7 @@ Triggers an action using \`createStyledContext\` so \`ButtonText\`, \`ButtonIcon
 
 \`\`\`tsx
 <Button variant="danger" size="md">
-  <ButtonIcon as={Trash} />
+  <ButtonIcon as={Icons.Trash} />
   <ButtonText>Delete</ButtonText>
 </Button>
 \`\`\`
@@ -65,7 +65,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <Button {...args}>
-      <ButtonIcon as={Plus} />
+      <ButtonIcon as={Icons.Plus} />
       <ButtonText>New document</ButtonText>
     </Button>
   ),
@@ -77,23 +77,23 @@ export const Variants: Story = {
     return (
       <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
         <Button variant="ghost">
-          <ButtonIcon as={Plus} />
+          <ButtonIcon as={Icons.Plus} />
           <ButtonText>ghost</ButtonText>
         </Button>
         <Button variant="outlined">
-          <ButtonIcon as={Plus} />
+          <ButtonIcon as={Icons.Plus} />
           <ButtonText>outlined</ButtonText>
         </Button>
         <Button variant="accent">
-          <ButtonIcon as={Plus} />
+          <ButtonIcon as={Icons.Plus} />
           <ButtonText>accent</ButtonText>
         </Button>
         <Button variant="danger">
-          <ButtonIcon as={Trash} />
+          <ButtonIcon as={Icons.Trash} />
           <ButtonText>danger</ButtonText>
         </Button>
         <Button variant="cta">
-          <ButtonIcon as={Plus} />
+          <ButtonIcon as={Icons.Plus} />
           <ButtonText>cta</ButtonText>
         </Button>
       </View>
@@ -108,7 +108,7 @@ export const Sizes: Story = {
       <View style={[styles.row, { gap: tokens.spacing['2'] }]}>
         {(['sm', 'md'] as const).map((size) => (
           <Button key={size} variant="outlined" size={size}>
-            <ButtonIcon as={Plus} />
+            <ButtonIcon as={Icons.Plus} />
             <ButtonText>{size}</ButtonText>
           </Button>
         ))}
@@ -123,13 +123,13 @@ export const IconOnly: Story = {
     return (
       <View style={[styles.row, { gap: tokens.spacing['2'] }]}>
         <Button size="icon-sm" variant="ghost" accessibilityLabel="Search">
-          <ButtonIcon as={Search} />
+          <ButtonIcon as={Icons.Search} />
         </Button>
         <Button size="icon-md" variant="outlined" accessibilityLabel="Create">
-          <ButtonIcon as={Plus} />
+          <ButtonIcon as={Icons.Plus} />
         </Button>
         <Button size="icon-md" variant="danger" accessibilityLabel="Delete">
-          <ButtonIcon as={Trash} />
+          <ButtonIcon as={Icons.Trash} />
         </Button>
       </View>
     );
@@ -147,14 +147,14 @@ export const States: Story = {
           </Text>
           <View style={[styles.wrap, { gap: tokens.spacing['2'] }]}>
             <Button variant="outlined" disabled>
-              <ButtonIcon as={Plus} />
+              <ButtonIcon as={Icons.Plus} />
               <ButtonText>Outlined</ButtonText>
             </Button>
             <Button variant="cta" disabled>
               <ButtonText>Continue</ButtonText>
             </Button>
             <Button variant="danger" disabled>
-              <ButtonIcon as={Trash} />
+              <ButtonIcon as={Icons.Trash} />
               <ButtonText>Delete</ButtonText>
             </Button>
           </View>

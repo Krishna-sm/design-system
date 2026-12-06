@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { User } from 'lucide-react';
 import { Avatar, AvatarGroup } from '@base-ds/web/components/Avatar';
+import { Icons } from '@base-ds/web/components/Icons';
 import { getHashedPaletteColor } from '@base-ds/web/lib/hue';
 
 /** A flat head-and-shoulders portrait as an inline SVG, so stories load offline. */
@@ -115,7 +115,7 @@ export const ImageAndFallback: Story = {
       ))}
       <div className="flex flex-col items-center gap-2">
         <Avatar size="lg">
-          <User />
+          <Icons.User />
         </Avatar>
         <span className="text-xs text-ink-subtle">Icon</span>
       </div>

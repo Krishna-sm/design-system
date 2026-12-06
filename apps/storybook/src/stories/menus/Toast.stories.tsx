@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
-import { ExternalLink, Share } from 'lucide-react';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 import { toast } from '@base-ds/web/components/Toast';
 import { ToastRegion } from '@base-ds/web/components/ToastRegion';
 import { PHONE } from '../phone';
@@ -91,8 +91,8 @@ export const WithActions: Story = {
           toast.success('Document shared', {
             subtext: 'Everyone in Design can edit.',
             actions: [
-              { label: 'Open', icon: ExternalLink, onClick: () => {} },
-              { label: 'Share', icon: Share, onClick: () => {} },
+              { label: 'Open', icon: Icons.ExternalLink, onClick: () => {} },
+              { label: 'Share', icon: Icons.Share, onClick: () => {} },
             ],
           })
         }
@@ -148,7 +148,7 @@ export const Phone: Story = {
         onClick={() =>
           toast.success('Document shared', {
             subtext: 'Everyone in Design can edit.',
-            actions: [{ label: 'Open', icon: ExternalLink, onClick: () => {} }],
+            actions: [{ label: 'Open', icon: Icons.ExternalLink, onClick: () => {} }],
           })
         }
       >

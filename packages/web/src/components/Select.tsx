@@ -1,7 +1,6 @@
 import type { CalloutPlacement } from './Callout';
 import { Field } from '@base-ui/react/field';
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { Check, ChevronDown } from 'lucide-react';
 import {
   type ComponentProps,
   createContext,
@@ -12,6 +11,7 @@ import {
 } from 'react';
 import { cn } from '@/lib/cn';
 import { createFieldErrorMessage, FieldInvalidContext } from './FieldError';
+import { Icons } from './Icons';
 import { type Depth, Layer } from './Layer';
 
 /** One option as the item renderer receives it. */
@@ -98,7 +98,7 @@ export type SelectIconProps = Omit<ComponentProps<typeof BaseSelect.Icon>, 'clas
 function SelectIcon({ className, children, ...props }: SelectIconProps) {
   return (
     <BaseSelect.Icon {...props} className={cn('shrink-0 text-ink-extra-muted', className)}>
-      {children ?? <ChevronDown className="size-3" />}
+      {children ?? <Icons.ChevronDown className="size-3" />}
     </BaseSelect.Icon>
   );
 }
@@ -225,7 +225,7 @@ export type SelectItemIndicatorProps = Omit<
 function SelectItemIndicator({ className, children, ...props }: SelectItemIndicatorProps) {
   return (
     <BaseSelect.ItemIndicator {...props} className={cn('shrink-0 text-accent', className)}>
-      {children ?? <Check className="size-3.5" />}
+      {children ?? <Icons.Check className="size-3.5" />}
     </BaseSelect.ItemIndicator>
   );
 }

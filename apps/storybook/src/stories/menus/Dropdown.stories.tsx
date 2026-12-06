@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChevronRight, Copy, Ellipsis, Funnel, Link, Pencil, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
+import { Icons } from '@base-ds/web/components/Icons';
 
 /**
  * The menu surface. `Dropdown.Content` paints `glass` on `bg-menu-glass` at
@@ -27,26 +27,26 @@ export const Default: Story = {
   render: () => (
     <Dropdown>
       <Dropdown.Trigger variant="ghost" size="icon-sm" label="More actions">
-        <Ellipsis />
+        <Icons.Ellipsis />
       </Dropdown.Trigger>
       <Dropdown.Content className="min-w-48">
         <Dropdown.Group>
           <Dropdown.Item>
-            <Pencil className="size-3.5 text-ink-muted" />
+            <Icons.Pencil className="size-3.5 text-ink-muted" />
             Rename
           </Dropdown.Item>
           <Dropdown.Item>
-            <Copy className="size-3.5 text-ink-muted" />
+            <Icons.Copy className="size-3.5 text-ink-muted" />
             Duplicate
           </Dropdown.Item>
           <Dropdown.Item>
-            <Link className="size-3.5 text-ink-muted" />
+            <Icons.Link className="size-3.5 text-ink-muted" />
             Copy link
           </Dropdown.Item>
         </Dropdown.Group>
         <Dropdown.Group>
           <Dropdown.Item className="text-failure-ink">
-            <Trash className="size-3.5" />
+            <Icons.Trash className="size-3.5" />
             Delete
           </Dropdown.Item>
         </Dropdown.Group>
@@ -68,7 +68,7 @@ function ColumnsMenu() {
   return (
     <Dropdown>
       <Dropdown.Trigger>
-        <Funnel />
+        <Icons.Funnel />
         Columns
       </Dropdown.Trigger>
       <Dropdown.Content className="min-w-48">
@@ -133,7 +133,7 @@ export const Submenu: Story = {
           <Dropdown.Sub>
             <Dropdown.SubTrigger>
               <span className="flex-1">Move to project</span>
-              <ChevronRight className="size-3 text-ink-muted" />
+              <Icons.ChevronRight className="size-3 text-ink-muted" />
             </Dropdown.SubTrigger>
             <Dropdown.SubContent className="min-w-40">
               <Dropdown.Group>

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Folder, Pencil, Star, Trash } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Toolbar } from '@base-ds/web/components/Toolbar';
 import { EntityList } from '@base-ds/web/patterns/EntityList';
 import { SwipableRow } from '@base-ds/web/patterns/SwipableRow';
@@ -20,21 +20,21 @@ const ACTIONS = (
   <>
     <Dropdown.Group>
       <Dropdown.Item>
-        <Star className="size-3.5 text-ink-muted" />
+        <Icons.Star className="size-3.5 text-ink-muted" />
         Star
       </Dropdown.Item>
       <Dropdown.Item>
-        <Pencil className="size-3.5 text-ink-muted" />
+        <Icons.Pencil className="size-3.5 text-ink-muted" />
         Rename
       </Dropdown.Item>
       <Dropdown.Item>
-        <Folder className="size-3.5 text-ink-muted" />
+        <Icons.Folder className="size-3.5 text-ink-muted" />
         Move to…
       </Dropdown.Item>
     </Dropdown.Group>
     <Dropdown.Group>
       <Dropdown.Item className="text-failure-ink">
-        <Trash className="size-3.5" />
+        <Icons.Trash className="size-3.5" />
         Delete
       </Dropdown.Item>
     </Dropdown.Group>
@@ -44,13 +44,13 @@ const ACTIONS = (
 const BULK = (
   <>
     <Toolbar.Button label="Star">
-      <Star />
+      <Icons.Star />
     </Toolbar.Button>
     <Toolbar.Button label="Move to…">
-      <Folder />
+      <Icons.Folder />
     </Toolbar.Button>
     <Toolbar.Button label="Delete">
-      <Trash />
+      <Icons.Trash />
     </Toolbar.Button>
   </>
 );
@@ -73,11 +73,11 @@ function Demo({
         items={items.map((item) => ({ ...item, actions: ACTIONS }))}
         renderRow={(item, row) => (
           <SwipableRow
-            leading={{ label: 'Star', icon: <Star />, tone: 'accent', onAction: () => {} }}
+            leading={{ label: 'Star', icon: <Icons.Star />, tone: 'accent', onAction: () => {} }}
             trailing={[
               {
                 label: 'Delete',
-                icon: <Trash />,
+                icon: <Icons.Trash />,
                 tone: 'failure',
                 dismiss: true,
                 onAction: () => remove(item.id),

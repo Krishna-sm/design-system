@@ -1,4 +1,3 @@
-import { CircleExclamationPoint } from 'lucide-react-native';
 import {
   Children,
   createContext,
@@ -13,7 +12,7 @@ import {
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import { useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps, Icons } from './Icons.tsx';
 import { Text, type TextProps } from './Text.tsx';
 
 export type FieldRenderState = {
@@ -213,12 +212,12 @@ export function FieldError({
 
 export type FieldErrorIconProps = Omit<IconProps, 'as' | 'size'> & {
   as?: IconProps['as'];
-  size?: IconSize;
+  size?: number;
 };
 
 export function FieldErrorIcon({
-  as = CircleExclamationPoint,
-  size = 'sm',
+  as = Icons.CircleExclamationPoint,
+  size = 14,
   color,
   ...props
 }: FieldErrorIconProps) {

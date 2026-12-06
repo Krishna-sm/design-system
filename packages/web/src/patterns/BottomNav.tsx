@@ -1,6 +1,6 @@
 import type { RailItem } from './SidebarRail';
-import { Ellipsis } from 'lucide-react';
 import { createContext, type ReactNode, useState } from 'react';
+import { Icons } from '@/components/Icons';
 import { MobileDrawer } from '@/components/MobileDrawer';
 import { cn } from '@/lib/cn';
 
@@ -88,7 +88,7 @@ export function BottomNav({ items, activeId, onSelect, mark, footer }: BottomNav
       ))}
       <Tab
         label="More"
-        icon={Ellipsis}
+        icon={Icons.Ellipsis}
         active={moreActive}
         unread={rest.some((item) => item.unread)}
         onClick={() => setOpen(true)}

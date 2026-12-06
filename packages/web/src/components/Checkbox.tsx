@@ -1,9 +1,9 @@
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Field } from '@base-ui/react/field';
-import { Check, Minus } from 'lucide-react';
 import { type ComponentProps, createContext, useContext } from 'react';
 import { cn } from '@/lib/cn';
 import { createFieldErrorMessage, FieldInvalidContext } from './FieldError';
+import { Icons } from './Icons';
 
 /*
 <Checkbox checked={...} onChange={...}>
@@ -65,8 +65,8 @@ function CheckboxIndicator({ className, children, ...props }: IndicatorProps) {
     >
       {children ?? (
         <>
-          <Check className="size-3 group-data-indeterminate:hidden" />
-          <Minus className="size-3 hidden group-data-indeterminate:block" />
+          <Icons.Check className="size-3 group-data-indeterminate:hidden" />
+          <Icons.Minus className="size-3 hidden group-data-indeterminate:block" />
         </>
       )}
     </BaseCheckbox.Indicator>
@@ -177,7 +177,7 @@ export const Checkbox = Object.assign(CheckboxRoot, {
 });
 
 export const SingleSelectCheck = ({ active }: { active: boolean }) => (
-  <Check className={cn('size-3 text-accent shrink-0', !active && 'hidden')} />
+  <Icons.Check className={cn('size-3 text-accent shrink-0', !active && 'hidden')} />
 );
 
 /**
@@ -195,6 +195,6 @@ export const InlineCheckbox = ({ checked }: { checked: boolean }) => (
         : 'bg-transparent border-1 border-edge-muted text-transparent'
     )}
   >
-    <Check className="size-2.5" />
+    <Icons.Check className="size-2.5" />
   </span>
 );

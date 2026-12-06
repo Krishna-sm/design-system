@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ArrowRight, CircleCheck, Mail, Search } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
 import { ButtonGroup } from '@base-ds/web/components/ButtonGroup';
+import { Icons } from '@base-ds/web/components/Icons';
 import { InputGroup } from '@base-ds/web/components/InputGroup';
 
 /**
@@ -43,7 +43,7 @@ export const SearchAndClear: Story = {
           aria-label="Search documents"
         />
         <InputGroup.Addon align="inline-start">
-          <Search aria-hidden="true" />
+          <Icons.Search aria-hidden="true" />
         </InputGroup.Addon>
         <InputGroup.Addon align="inline-end">
           <InputGroup.ClearButton />
@@ -64,10 +64,10 @@ export const AddonsAndActions: Story = {
       <InputGroup>
         <InputGroup.Input type="email" defaultValue="team@example.com" aria-label="Team email" />
         <InputGroup.Addon align="inline-start">
-          <Mail aria-hidden="true" />
+          <Icons.Mail aria-hidden="true" />
         </InputGroup.Addon>
         <InputGroup.Addon align="inline-end">
-          <CircleCheck className="text-success" aria-hidden="true" />
+          <Icons.CircleCheck className="text-success" aria-hidden="true" />
         </InputGroup.Addon>
       </InputGroup>
 
@@ -76,7 +76,7 @@ export const AddonsAndActions: Story = {
         <InputGroup.Input placeholder="example.com" aria-label="Website" />
         <InputGroup.Addon align="inline-end">
           <InputGroup.Button aria-label="Open website" square>
-            <ArrowRight />
+            <Icons.ArrowRight />
           </InputGroup.Button>
         </InputGroup.Addon>
       </InputGroup>
@@ -100,12 +100,12 @@ export const ButtonGroupComposition: Story = {
       <InputGroup>
         <InputGroup.Input placeholder="Search documents" aria-label="Search query" />
         <InputGroup.Addon align="inline-start">
-          <Search aria-hidden="true" />
+          <Icons.Search aria-hidden="true" />
         </InputGroup.Addon>
       </InputGroup>
       <ButtonGroup.Divider />
       <Button aria-label="Submit search" square>
-        <ArrowRight />
+        <Icons.ArrowRight />
       </Button>
     </ButtonGroup>
   ),

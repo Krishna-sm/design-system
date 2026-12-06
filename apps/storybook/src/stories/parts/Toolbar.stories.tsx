@@ -1,17 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Copy,
-  Italic,
-  LetterB,
-  Link,
-  RotateCcw,
-  RotateCw,
-  Trash,
-  Underline,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
 import { useState } from 'react';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Toolbar } from '@base-ds/web/components/Toolbar';
 
 /**
@@ -40,21 +29,21 @@ export const Basic: Story = {
     <Toolbar size="icon-sm">
       <Toolbar.Group>
         <Toolbar.Button label="Undo">
-          <RotateCcw />
+          <Icons.RotateCcw />
         </Toolbar.Button>
       </Toolbar.Group>
       <Toolbar.Divider />
       <Toolbar.Group>
         <Toolbar.Button label="Copy">
-          <Copy />
+          <Icons.Copy />
         </Toolbar.Button>
         <Toolbar.Button label="Copy link">
-          <Link />
+          <Icons.Link />
         </Toolbar.Button>
       </Toolbar.Group>
       <Toolbar.Divider />
       <Toolbar.Button label="Delete" className="text-failure-ink">
-        <Trash />
+        <Icons.Trash />
       </Toolbar.Button>
     </Toolbar>
   ),
@@ -72,7 +61,7 @@ function ZoomToolbar() {
           label="Zoom out"
           onClick={() => setZoom((value) => Math.max(25, value - 25))}
         >
-          <ZoomOut />
+          <Icons.ZoomOut />
         </Toolbar.Button>
         <Toolbar.Button className="w-14 tabular-nums" onClick={() => setZoom(100)}>
           {zoom}%
@@ -82,7 +71,7 @@ function ZoomToolbar() {
           label="Zoom in"
           onClick={() => setZoom((value) => Math.min(200, value + 25))}
         >
-          <ZoomIn />
+          <Icons.ZoomIn />
         </Toolbar.Button>
       </Toolbar.Group>
     </Toolbar>
@@ -100,18 +89,18 @@ export const Vertical: Story = {
     <Toolbar size="icon-sm" orientation="vertical">
       <Toolbar.Group>
         <Toolbar.Button label="Bold">
-          <LetterB />
+          <Icons.LetterB />
         </Toolbar.Button>
         <Toolbar.Button label="Italic">
-          <Italic />
+          <Icons.Italic />
         </Toolbar.Button>
         <Toolbar.Button label="Underline">
-          <Underline />
+          <Icons.Underline />
         </Toolbar.Button>
       </Toolbar.Group>
       <Toolbar.Divider />
       <Toolbar.Button label="Delete" className="text-failure-ink">
-        <Trash />
+        <Icons.Trash />
       </Toolbar.Button>
     </Toolbar>
   ),
@@ -123,10 +112,10 @@ export const WithSpacer: Story = {
     <Toolbar size="icon-sm" className="w-80">
       <Toolbar.Group>
         <Toolbar.Button label="Undo">
-          <RotateCcw />
+          <Icons.RotateCcw />
         </Toolbar.Button>
         <Toolbar.Button label="Redo">
-          <RotateCw />
+          <Icons.RotateCw />
         </Toolbar.Button>
       </Toolbar.Group>
       <Toolbar.Spacer />

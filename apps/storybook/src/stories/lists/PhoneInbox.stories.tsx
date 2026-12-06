@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Check, Mail, MailOpen, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@base-ds/web/components/Button';
+import { Icons } from '@base-ds/web/components/Icons';
 import { Toolbar } from '@base-ds/web/components/Toolbar';
 import { EntityList, type EntityListItem } from '@base-ds/web/patterns/EntityList';
 import { SwipableRow } from '@base-ds/web/patterns/SwipableRow';
@@ -37,28 +37,28 @@ function Inbox({ initialSelected = [] }: { initialSelected?: string[] }) {
               setSelected(new Set());
             }}
           >
-            <Check />
+            <Icons.Check />
           </Toolbar.Button>
         }
         renderRow={(item, row) => (
           <SwipableRow
             leading={{
               label: item.unread ? 'Read' : 'Unread',
-              icon: item.unread ? <MailOpen /> : <Mail />,
+              icon: item.unread ? <Icons.MailOpen /> : <Icons.Mail />,
               tone: 'accent',
               onAction: () => toggleUnread(item.id),
             }}
             trailing={[
               {
                 label: 'Done',
-                icon: <Check />,
+                icon: <Icons.Check />,
                 tone: 'success',
                 dismiss: true,
                 onAction: () => remove(item.id),
               },
               {
                 label: 'Delete',
-                icon: <Trash />,
+                icon: <Icons.Trash />,
                 tone: 'failure',
                 dismiss: true,
                 onAction: () => remove(item.id),

@@ -1,9 +1,9 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { Ban, ChevronRight, MessageSquare, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@base-ds/web/components/Badge';
 import { Button } from '@base-ds/web/components/Button';
 import { Dropdown } from '@base-ds/web/components/Dropdown';
+import { Icons } from '@base-ds/web/components/Icons';
 import { cn } from '@base-ds/web/lib/cn';
 import { Property, PropertyGrid } from '@base-ds/web/patterns/PropertyGrid';
 import { type Enquiry, type Project, SOURCES, STAGE_LABEL, type Source } from './data';
@@ -37,7 +37,7 @@ function AddEnquiry({ onAdd }: { onAdd: (source: Source) => void }) {
   return (
     <Dropdown placement="bottom-end">
       <Dropdown.Trigger variant="outlined" size="sm">
-        <Plus />
+        <Icons.Plus />
         Add enquiry
       </Dropdown.Trigger>
       <Dropdown.Content>
@@ -74,7 +74,7 @@ function ProjectRow({
   return (
     <Collapsible.Root render={<li />} className="flex flex-col">
       <Collapsible.Trigger className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 text-left hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent touch:min-h-11">
-        <ChevronRight className="size-3 shrink-0 text-ink-subtle transition-transform in-data-panel-open:rotate-90" />
+        <Icons.ChevronRight className="size-3 shrink-0 text-ink-subtle transition-transform in-data-panel-open:rotate-90" />
         <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span className="text-sm font-medium text-ink">{project.name}</span>
           <span className="text-xs text-ink-subtle">
@@ -97,7 +97,7 @@ function ProjectRow({
       </Collapsible.Trigger>
       <Collapsible.Panel className="flex flex-col gap-3 pt-1 pb-4 pl-6">
         {closed?.closed && (
-          <TintRow tone="red" icon={<Ban />} label="Not interested">
+          <TintRow tone="red" icon={<Icons.Ban />} label="Not interested">
             {closed.closed.reason}
             <span className="text-ink-muted">
               {' '}
@@ -128,7 +128,7 @@ function ProjectRow({
           )}
           <span className="ml-auto flex">
             <Button variant="ghost" size="icon-md" label="Share on WhatsApp">
-              <MessageSquare />
+              <Icons.MessageSquare />
             </Button>
           </span>
           {closed ? (

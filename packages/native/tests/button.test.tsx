@@ -1,4 +1,4 @@
-import type { LucideProps } from 'lucide-react-native';
+import type { NativeIconProps } from '../src/components/Icons.tsx';
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getTokensForTheme } from '@base-ds/tokens/native';
@@ -9,7 +9,7 @@ const { Button, BUTTON_VARIANTS, ButtonIcon, ButtonSpinner, ButtonText, resolveB
   await import('../src/components/Button.tsx');
 const { ButtonGroup, ButtonGroupDivider } = await import('../src/components/ButtonGroup.tsx');
 
-function MockIcon({ size, color }: LucideProps) {
+function MockIcon({ size, color }: NativeIconProps) {
   return <svg data-icon="" data-size={String(size)} data-color={String(color)} />;
 }
 

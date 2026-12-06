@@ -21,7 +21,7 @@ import {
 import { type ResolvedThemeTokens, useTokens } from '@base-ds/tokens/react-native';
 import { createStyledContext } from '../lib/styled-context.tsx';
 import { useFieldContext } from './Field.tsx';
-import { Icon, type IconProps, type IconSize } from './Icon.tsx';
+import { Icon, type IconProps } from './Icons.tsx';
 
 export const INPUT_VARIANTS = ['outlined', 'ghost'] as const;
 export type InputVariant = (typeof INPUT_VARIANTS)[number];
@@ -56,9 +56,9 @@ type InputStyleContext = InputRenderState & {
 
 const [InputProvider, useInputStyle] = createStyledContext<InputStyleContext>('Input');
 
-const ICON_SIZE_BY_INPUT_SIZE: Record<InputSize, IconSize> = {
-  sm: 'xs',
-  md: 'sm',
+const ICON_SIZE_BY_INPUT_SIZE: Record<InputSize, number> = {
+  sm: 12,
+  md: 14,
 };
 
 /** Shared frame tokens for `Input` and `InputGroup`. */
@@ -245,7 +245,7 @@ export function InputField({
 }
 
 export type InputIconProps = Omit<IconProps, 'size'> & {
-  size?: IconSize;
+  size?: number;
 };
 
 export function InputIcon({ size: sizeProp, color, ...props }: InputIconProps) {

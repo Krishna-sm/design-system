@@ -1,9 +1,9 @@
 import type { ComponentType, CSSProperties, ReactNode } from 'react';
 import { Toast as Base } from '@base-ui/react/toast';
-import { Check, CircleExclamationPoint, LoaderCircle, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { isMobile } from '@/lib/mobile';
 import { Button } from './Button';
+import { Icons } from './Icons';
 import { Surface } from './Surface';
 
 export enum ToastType {
@@ -22,10 +22,10 @@ interface ToastStyle {
 }
 
 const TOAST_STYLES: Record<ToastType, ToastStyle> = {
-  [ToastType.SUCCESS]: { borderColor: 'var(--color-success)', icon: Check },
-  [ToastType.FAILURE]: { borderColor: 'var(--color-failure)', icon: CircleExclamationPoint },
-  [ToastType.ALERT]: { borderColor: 'var(--color-alert)', icon: CircleExclamationPoint },
-  [ToastType.LOADING]: { borderColor: 'var(--color-edge)', icon: LoaderCircle },
+  [ToastType.SUCCESS]: { borderColor: 'var(--color-success)', icon: Icons.Check },
+  [ToastType.FAILURE]: { borderColor: 'var(--color-failure)', icon: Icons.CircleExclamationPoint },
+  [ToastType.ALERT]: { borderColor: 'var(--color-alert)', icon: Icons.CircleExclamationPoint },
+  [ToastType.LOADING]: { borderColor: 'var(--color-edge)', icon: Icons.LoaderCircle },
 };
 
 /** A single entry in the actions row — icon and label rendered as a button */
@@ -322,7 +322,7 @@ function CloseButton({ className }: { className?: string }) {
       <Base.Close
         render={
           <Button variant="ghost" size="icon-sm">
-            <X />
+            <Icons.X />
           </Button>
         }
       />

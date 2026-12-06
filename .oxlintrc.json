@@ -1,7 +1,11 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "import"],
-  "jsPlugins": ["./.oxlint/react19-plugin.mjs", "./.oxlint/native-plugin.mjs"],
+  "jsPlugins": [
+    "./.oxlint/react19-plugin.mjs",
+    "./.oxlint/native-plugin.mjs",
+    "./.oxlint/icons-plugin.mjs"
+  ],
   "ignorePatterns": ["storybook-static/**", "apps/storybook/storybook-static/**"],
   "rules": {
     "no-restricted-imports": [
@@ -56,6 +60,7 @@
     "react/no-did-mount-set-state": "error",
     "react/no-did-update-set-state": "error",
     "react/no-will-update-set-state": "error",
-    "native/no-raw-rn-text": "error"
+    "native/no-raw-rn-text": "error",
+    "icons/no-direct-icon-import": "error"
   }
 }
