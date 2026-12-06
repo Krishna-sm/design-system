@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Button, ButtonIcon } from '@base-ds/native/components/Button';
 import { type IconName, Icons } from '@base-ds/native/components/Icons';
 import { Input, InputField, InputIcon } from '@base-ds/native/components/Input';
+import { InputGroup, InputGroupAddon } from '@base-ds/native/components/InputGroup';
 import { Surface } from '@base-ds/native/components/Surface';
 import { Text } from '@base-ds/native/components/Text';
 import { useTokens } from '@base-ds/tokens/react-native';
@@ -37,6 +39,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Full registry catalog with live filtering by icon name. */
 export const Catalog: Story = {
   render: function Render() {
     const tokens = useTokens();
@@ -47,17 +50,31 @@ export const Catalog: Story = {
       : ICON_NAMES;
 
     return (
-      <ScrollView contentContainerStyle={{ gap: tokens.spacing['3'], paddingBottom: 24 }}>
+      <View style={{ gap: tokens.spacing['4'] }}>
         <View style={{ gap: tokens.spacing['2'] }}>
-          <Input>
-            <InputIcon as={Icons.Search} />
-            <InputField
-              value={query}
-              onChangeText={setQuery}
-              placeholder="Filter icons…"
-              accessibilityLabel="Filter icons"
-            />
-          </Input>
+          <InputGroup>
+            <Input>
+              <InputIcon as={Icons.Search} />
+              <InputField
+                value={query}
+                onChangeText={setQuery}
+                placeholder="Filter icons…"
+                accessibilityLabel="Filter icons"
+              />
+            </Input>
+            {query.length > 0 ? (
+              <InputGroupAddon align="inline-end">
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  accessibilityLabel="Clear icon filter"
+                  onPress={() => setQuery('')}
+                >
+                  <ButtonIcon as={Icons.X} />
+                </Button>
+              </InputGroupAddon>
+            ) : null}
+          </InputGroup>
           <Text variant="mono" tone="ink-subtle">
             {visible.length} of {ICON_NAMES.length} icons
           </Text>
@@ -77,11 +94,21 @@ export const Catalog: Story = {
                     borderWidth: tokens.borderWidth.hairline,
                     borderRadius: tokens.radius.lg,
                     padding: tokens.spacing['3'],
-                    gap: tokens.spacing['1.5'],
+                    gap: tokens.spacing['2'],
                   },
                 ]}
               >
-                <Glyph size={20} tone="ink" />
+                <View
+                  style={[
+                    styles.glyphBox,
+                    {
+                      backgroundColor: tokens.surface(2),
+                      borderRadius: tokens.radius.md,
+                    },
+                  ]}
+                >
+                  <Glyph size={20} tone="ink" />
+                </View>
                 <Text variant="mono" tone="ink-muted" numberOfLines={2} style={styles.cardLabel}>
                   {name}
                 </Text>
@@ -89,7 +116,7 @@ export const Catalog: Story = {
             );
           })}
         </View>
-      </ScrollView>
+      </View>
     );
   },
 };
@@ -103,6 +130,12 @@ const styles = StyleSheet.create({
     width: '48%',
     minWidth: 120,
     alignItems: 'center',
+  },
+  glyphBox: {
+    width: 36,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   cardLabel: {
     textAlign: 'center',
